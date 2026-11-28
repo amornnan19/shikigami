@@ -1,7 +1,7 @@
 # Spec: routines
 
 - Milestone: M3 MVP: routines
-- Status: draft
+- Status: shipped (M3)
 
 ## Purpose
 
@@ -49,19 +49,25 @@ as any other turn, and they prefer the user's API key because unattended work is
 - If the routine's previous run is still running or still waiting in the queue, the new run is
   skipped and recorded as "Skipped: the last run had not finished."
 - Each run's outcome is recorded with the routine: started, completed, failed, stopped, interrupted
-  or skipped (with the reason), and the time. The routine shows its last 20 runs; each links to its
-  turn in the chat.
-- Editing a routine changes future runs only. Pausing it does not stop a run already started.
+  or skipped (with the reason), and the time. The routine shows its history (see below); each
+  run links to its turn in the chat.
+- Editing a routine changes future runs only. Pausing it does not stop a run already started. Editing a
+  run's message that is still queued keeps its "Routine: <name>" marker.
+- The history lists the runs still going plus the last 20 finished ones.
 
 ### Missed runs
 
 - Routines run only while Shikigami is open and the Mac is awake.
 - If Shikigami was closed or the Mac was asleep at a scheduled time:
   - a repeating routine skips the missed times and records one "Skipped: Shikigami was not running"
-    (or "the Mac was asleep") entry, then continues at its next time;
+    (or "the Mac was asleep" when Shikigami stayed open but the Mac slept through the time) entry, then
+    continues at its next time;
   - a once routine that was missed by less than 24 hours runs once when Shikigami opens or the Mac
     wakes, recorded as "Ran late"; missed by more, it is recorded as skipped and shows "Missed".
-- A change of the Mac's time zone keeps each routine's clock time in the new zone.
+- A change of the Mac's time zone keeps each routine's clock time in the new zone: the next run times
+  are recalculated at once.
+- If Shikigami is closing when a run falls due, no run starts and the time is recorded as "Skipped:
+  Shikigami was closing."
 
 ### Approvals with nobody present
 
@@ -91,9 +97,10 @@ as any other turn, and they prefer the user's API key because unattended work is
   normal turn would, and is recorded.
 - Shikigami is shutting down: no run starts.
 - Many routines due at the same moment: each is queued in order of its scheduled time, then name.
-- A schedule time that does not exist on a day (a daylight-saving jump) runs at the next valid
-  minute; a repeated hour runs once.
-- The system clock moves backwards: no run repeats a time it already ran.
+- A schedule time that does not exist on a day (a daylight-saving jump) runs at the moment the clocks
+  jump, which is the next valid minute; a repeated hour runs once, at its first occurrence.
+- The system clock moves backwards: no run repeats a time it already ran and no future run moves
+  earlier.
 
 ## Safety
 
