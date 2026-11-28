@@ -7,7 +7,7 @@ pub(crate) mod validate;
 
 use jiff::tz::TimeZone;
 use jiff::Timestamp;
-use rusqlite::Connection;
+use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager};
 
@@ -182,6 +182,15 @@ fn next_run(
     next.map(Timestamp::as_millisecond)
 }
 
+fn after_ran(
+    connection: &Connection,
+    routine_id: &str,
+    now: Timestamp,
+) -> Result<Timestamp, RoutineError> {
+    let last = runs::last_scheduled(connection, routine_id).map_err(RoutineError::database)?;
+    Ok(last.map(timestamp_of).map_or(now, |last| last.max(now)))
+}
+
 fn view(stored: Stored, zone: &TimeZone) -> Routine {
     let next_run_text = stored.next_run_at.map(|ms| {
         timestamp_of(ms)
@@ -307,7 +316,13 @@ pub fn update(
         let stored = Stored {
             name,
             task,
-            next_run_at: next_run(&schedule, existing.active, done, now, zone),
+            next_run_at: next_run(
+                &schedule,
+                existing.active,
+                done,
+                after_ran(connection, routine_id, now)?,
+                zone,
+            ),
             schedule,
             done,
             updated_at: now.as_millisecond(),
@@ -329,7 +344,13 @@ pub fn set_active(
         let existing = store::get(connection, routine_id)?.ok_or_else(RoutineError::not_found)?;
         let stored = Stored {
             active,
-            next_run_at: next_run(&existing.schedule, active, existing.done, now, zone),
+            next_run_at: next_run(
+                &existing.schedule,
+                active,
+                existing.done,
+                after_ran(connection, routine_id, now)?,
+                zone,
+            ),
             updated_at: now.as_millisecond(),
             ..existing
         };
@@ -351,10 +372,13 @@ pub fn delete(db: &Database, routine_id: &str) -> Result<(), RoutineError> {
     })
 }
 
+const ZONE_KEY: &str = "routines.time_zone";
+
 pub fn refresh_next_runs(
     db: &Database,
     zone: &TimeZone,
     now: Timestamp,
+    zone_changed: bool,
 ) -> Result<(), RoutineError> {
     db.with_connection(|connection: &Connection| {
         for routine in store::list_all(connection)? {
@@ -364,12 +388,45 @@ pub fn refresh_next_runs(
             {
                 continue;
             }
-            let next = next_run(&routine.schedule, routine.active, routine.done, now, zone);
-            if next != routine.next_run_at {
+            let base = after_ran(connection, &routine.id, now)?;
+            let next = next_run(&routine.schedule, routine.active, routine.done, base, zone);
+            let earlier = routine
+                .next_run_at
+                .zip(next)
+                .is_some_and(|(stored, next)| next < stored);
+            if next != routine.next_run_at && (zone_changed || !earlier) {
                 store::set_next_run(connection, &routine.id, next)?;
             }
         }
         Ok(())
+    })
+}
+
+pub fn sync_zone(db: &Database, zone: &TimeZone, now: Timestamp) -> Result<(), RoutineError> {
+    let name = zone_name(zone);
+    let stored: Option<String> = db.with_connection(|connection| {
+        connection
+            .query_row(
+                "SELECT value FROM settings WHERE key = ?1",
+                [ZONE_KEY],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(RoutineError::database)
+    })?;
+    if stored.as_deref() == Some(name.as_str()) {
+        return Ok(());
+    }
+    refresh_next_runs(db, zone, now, stored.is_some())?;
+    db.with_connection(|connection| {
+        connection
+            .execute(
+                "INSERT INTO settings (key, value) VALUES (?1, ?2)
+                 ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                params![ZONE_KEY, name],
+            )
+            .map(|_| ())
+            .map_err(RoutineError::database)
     })
 }
 

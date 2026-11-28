@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Routine, RoutineRun, Schedule } from "./api";
-import { formOf, inputOf, lastRunOf, outcomeOf, scheduleOf, statusOf } from "./form";
+import { formOf, inputOf, KIND_TEXT, lastRunOf, outcomeOf, scheduleOf, statusOf } from "./form";
 
 function routine(patch: Partial<Routine>, schedule: Schedule): Routine {
   return {
@@ -106,5 +106,9 @@ describe("routine form", () => {
     expect(lastRunOf(last({ outcome: "skipped", reason: "the Mac was asleep" }))).toBe(
       "Last run: Skipped: the Mac was asleep.",
     );
+  });
+
+  it("labels the kind of a run apart from its outcome", () => {
+    expect(KIND_TEXT).toEqual({ scheduled: "Scheduled", manual: "Run now", late: "Late" });
   });
 });

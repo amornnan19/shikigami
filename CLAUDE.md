@@ -48,6 +48,10 @@ foreign keys on only after the run and a clean `PRAGMA foreign_key_check`. SQLit
 `foreign_keys` inside a transaction, so a table rebuild with foreign keys on would cascade-delete
 every child row. Never edit a migration that has been merged; add a new one.
 
+A scheduled routine time is consumed only together with its run record: code that advances
+`next_run_at` or sets `done` must leave a `routine_runs` row (run, skipped or missed) on every path.
+Anything that recomputes `next_run_at` from `now` must not move it to or before a time that already ran.
+
 A workspace folder belongs to exactly one agent row. Code that creates, recreates, moves or trashes a
 workspace folder must check that no other agent row records that path.
 

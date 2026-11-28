@@ -305,12 +305,56 @@ fn a_closing_registry_records_nothing_even_when_the_provider_is_unavailable() {
 }
 
 #[test]
+fn a_run_refused_after_its_time_was_consumed_is_recorded_as_skipped_for_the_next_launch() {
+    let fx = Fixture::new();
+    let mark = fx.mark(RunKind::Scheduled);
+    fx.registry.kill_all(Duration::ZERO);
+    let error = fx.run_marked("go", &mark).err().expect("expected an error");
+    record_refusal(&fx.db, &mark, &error);
+    let runs = fx.runs();
+    assert_eq!(runs.len(), 1);
+    assert_eq!(runs[0].1, "skipped");
+    assert_eq!(runs[0].2.as_deref(), Some("Shikigami was closing"));
+    let listed = fx
+        .db
+        .with_connection(|c| {
+            runs::list(
+                c,
+                "r",
+                &jiff::tz::TimeZone::UTC,
+                jiff::Timestamp::from_millisecond(0).unwrap(),
+            )
+        })
+        .unwrap();
+    assert_eq!(listed[0].reason.as_deref(), Some("Shikigami was closing"));
+}
+
+#[test]
+fn another_refusal_records_its_message_and_never_a_second_row() {
+    let fx = Fixture::new();
+    let mark = fx.mark(RunKind::Scheduled);
+    let error = TurnError::database("disk full");
+    record_refusal(&fx.db, &mark, &error);
+    let runs = fx.runs();
+    assert_eq!(runs[0].1, "skipped");
+    assert_eq!(
+        runs[0].2.as_deref(),
+        Some("Could not save the message: disk full")
+    );
+    record_refusal(&fx.db, &mark, &error);
+    assert_eq!(fx.runs().len(), 1);
+}
+
+#[test]
 fn an_unavailable_provider_records_the_run_as_failed() {
     let fx = Fixture::new();
     fs::remove_file(fx.bin.path().join("claude")).unwrap();
-    let error = fx.run("go").err().expect("expected an error");
+    let mark = fx.mark(RunKind::Scheduled);
+    let error = fx.run_marked("go", &mark).err().expect("expected an error");
     assert_eq!(error.code, "provider-unavailable");
+    record_refusal(&fx.db, &mark, &error);
     let runs = fx.runs();
+    assert_eq!(runs.len(), 1);
     assert_eq!(runs[0].1, "failed");
     assert_eq!(
         runs[0].2.as_deref(),
@@ -377,8 +421,9 @@ fn the_history_keeps_the_last_twenty_runs_and_never_drops_one_still_going() {
             )
         })
         .unwrap();
-    assert_eq!(listed.len(), 20);
+    assert_eq!(listed.len(), 21);
     assert_eq!(listed[0].created_at, 39);
+    assert!(listed.iter().any(|run| run.outcome == "running"));
     assert!(runs_is_active(&fx));
 }
 
