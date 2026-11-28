@@ -9,19 +9,36 @@ const messageBox = 'textarea[aria-label="Message"]';
 const headerFigure = `${agentView} header [data-figure-state]`;
 const rowFigure = `${sidebar} section[aria-label="Shikigami list"] li [data-figure-state]`;
 const card = 'section[aria-label="Approval request"]';
-const settle = 900;
 
 async function state(selector: string, name: string, wait = 20000) {
   await expect($(selector)).toHaveAttribute("data-figure-state", name, { wait });
 }
 
-async function shot(name: string) {
-  await browser.pause(settle);
-  await browser.saveScreenshot(join(artifacts, `figure-${theme}-${name}.png`));
+async function animating(selector: string) {
+  await browser.waitUntil(
+    () =>
+      browser.execute((within) => {
+        const root = document.querySelector(within);
+        return (
+          root !== null &&
+          document.getAnimations().some((animation) => {
+            const target = (animation.effect as KeyframeEffect | null)?.target;
+            return (
+              animation.playState === "running" &&
+              Number(animation.currentTime ?? 0) > 0 &&
+              target instanceof Element &&
+              root.contains(target)
+            );
+          })
+        );
+      }, selector),
+    { timeout: 10000, timeoutMsg: `no animation is running inside ${selector}` },
+  );
 }
 
-async function running() {
-  return browser.execute(() => document.getAnimations().length);
+async function shot(name: string, selector: string) {
+  await animating(selector);
+  await browser.saveScreenshot(join(artifacts, `figure-${theme}-${name}.png`));
 }
 
 async function send(text: string) {
@@ -39,8 +56,7 @@ describe(`figure states ${theme}`, () => {
     await expect($(`${agentView} h2`)).toHaveText("Tsubame");
     await state(headerFigure, "idle");
     await state(rowFigure, "idle");
-    expect(await running()).toBeGreaterThan(0);
-    await shot("idle");
+    await shot("idle", headerFigure);
   });
 
   it("thinks with ink drops beside the name", async () => {
@@ -48,14 +64,14 @@ describe(`figure states ${theme}`, () => {
     await state(headerFigure, "thinking");
     await state(rowFigure, "thinking");
     await expect($(`${agentView} article [data-mark="drops"]`)).toBeDisplayed();
-    await shot("thinking");
+    await shot("thinking", `${agentView} article [data-mark="drops"]`);
   });
 
   it("writes with a brush tip trailing the reply", async () => {
     await state(headerFigure, "writing");
     await expect($(`${agentView} article .brush-trail`)).toExist();
     await expect($(`${agentView} article [data-mark="drops"]`)).not.toExist();
-    await shot("writing");
+    await shot("writing", `${agentView} article .brush-trail`);
   });
 
   it("works inside an ink ring while a tool runs", async () => {
@@ -63,7 +79,7 @@ describe(`figure states ${theme}`, () => {
     await state(rowFigure, "tool");
     await expect($(`${headerFigure} [data-mark="enso"]`)).toExist();
     await expect($(`${agentView} article .brush-trail`)).not.toExist();
-    await shot("tool");
+    await shot("tool", `${headerFigure} [data-mark="enso"]`);
   });
 
   it("raises a hand while an approval waits and the seal pulses", async () => {
@@ -71,13 +87,13 @@ describe(`figure states ${theme}`, () => {
     await state(rowFigure, "waiting");
     await expect($(`${headerFigure} [data-mark="enso"]`)).not.toExist();
     await expect($(`${agentView} ${card} .seal-pulse`)).toBeDisplayed();
-    await shot("waiting");
+    await shot("waiting", `${agentView} ${card} .seal-pulse`);
     await $(`${agentView} ${card}`).$("button=Allow once").click();
   });
 
   it("bows once when the turn completes, then rests", async () => {
     await state(headerFigure, "done");
-    await shot("done");
+    await shot("done", headerFigure);
     await state(headerFigure, "idle", 15000);
     await state(rowFigure, "idle");
   });
@@ -86,7 +102,7 @@ describe(`figure states ${theme}`, () => {
     await send("Try again");
     await state(headerFigure, "thinking");
     await state(headerFigure, "failed");
-    await shot("failed");
+    await shot("failed", headerFigure);
     await state(headerFigure, "idle", 15000);
   });
 

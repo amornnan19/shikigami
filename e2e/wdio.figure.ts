@@ -14,8 +14,8 @@ export function figureConfig(theme: "light" | "dark") {
   config.onPrepare = () => {
     prepare();
     prepareFakeProviders();
-    scriptFakeStream(1, figureStream(4));
-    scriptFakeStream(2, failingStream(3));
+    scriptFakeStream(1, figureStream(8));
+    scriptFakeStream(2, failingStream(6));
   };
   return config;
 }
