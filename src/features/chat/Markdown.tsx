@@ -4,9 +4,10 @@ import { Children, Fragment, isValidElement, type ReactNode, useMemo, useState }
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
-import { chipClass } from "@/features/agents/colors";
+import { chipClass, tintClass } from "@/features/agents/colors";
 import type { GroupMember } from "@/features/groups/api";
 import { findMentions } from "@/features/groups/mentions";
+import { Hitogata } from "@/features/shikigami/Hitogata";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -26,8 +27,8 @@ function CodeBlock({ children }: { children?: ReactNode }) {
   }
 
   return (
-    <div className="group relative my-3">
-      <pre className="overflow-x-auto rounded-md border border-border bg-muted p-3 pr-20 font-mono text-[13px] leading-relaxed">
+    <div className="group relative my-2">
+      <pre className="overflow-x-auto rounded-sm bg-paper-sunk p-2.5 pr-20 font-mono text-[12.5px] leading-5 shadow-xs">
         {children}
       </pre>
       <Button
@@ -76,9 +77,9 @@ export function MentionChip({ member }: { member: GroupMember }) {
   return (
     <span
       data-mention={member.agentId}
-      className={`rounded px-1 py-0.5 text-[0.9em] font-medium ${chipClass(member.color)}`}
+      className={`inline-flex items-center gap-[3px] rounded-full pr-[7px] pl-1 text-[0.93em] leading-[1.55] font-bold ${chipClass(member.color)}`}
     >
-      @{member.name}
+      <Hitogata className={`h-[11px] w-2 ${tintClass(member.color)}`} />@{member.name}
     </span>
   );
 }
@@ -109,7 +110,7 @@ function componentsFor(members: GroupMember[]): Components {
   if (members.length === 0) return components;
   return {
     ...components,
-    p: ({ children }) => <p className="my-2 leading-relaxed">{chipped(children, members)}</p>,
+    p: ({ children }) => <p className="my-2 leading-[22px]">{chipped(children, members)}</p>,
     li: ({ children }) => <li>{chipped(children, members)}</li>,
     td: ({ children }) => (
       <td className="border border-border px-2 py-1">{chipped(children, members)}</td>
@@ -128,12 +129,16 @@ const components: Components = {
   pre: CodeBlock,
   code: ({ className, children }) => (
     <code
-      className={className ? "font-mono" : "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]"}
+      className={
+        className
+          ? "font-mono"
+          : "rounded-sm bg-paper-sunk px-1 py-0.5 font-mono text-[0.9em] shadow-xs"
+      }
     >
       {children}
     </code>
   ),
-  p: ({ children }) => <p className="my-2 leading-relaxed">{children}</p>,
+  p: ({ children }) => <p className="my-2 leading-[22px]">{children}</p>,
   ul: ({ children }) => <ul className="my-2 list-disc pl-6">{children}</ul>,
   ol: ({ children }) => <ol className="my-2 list-decimal pl-6">{children}</ol>,
   h1: ({ children }) => <h3 className="mt-4 mb-2 text-xl font-semibold">{children}</h3>,
@@ -158,7 +163,7 @@ const components: Components = {
 export function Markdown({ text, members }: { text: string; members?: GroupMember[] }) {
   const mapped = useMemo(() => componentsFor(members ?? []), [members]);
   return (
-    <div className="min-w-0 break-words">
+    <div className="min-w-0 break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={mapped}>
         {text}
       </ReactMarkdown>

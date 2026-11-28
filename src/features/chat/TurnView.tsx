@@ -8,7 +8,7 @@ import {
   Square,
   X,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AgentAvatar } from "@/features/agents/AgentAvatar";
 import { tintClass } from "@/features/agents/colors";
 import type { GroupMember } from "@/features/groups/api";
@@ -37,7 +37,7 @@ const STATUS_LABEL: Record<StepStatus, string> = {
 };
 
 function StepIcon({ status }: { status: StepStatus }) {
-  const className = "mt-0.5 size-3.5 shrink-0";
+  const className = "mt-[3px] size-3 shrink-0";
   return (
     <span role="img" aria-label={STATUS_LABEL[status]}>
       {status === "running" && <LoaderCircle className={cn(className, "animate-spin")} />}
@@ -51,7 +51,7 @@ function StepIcon({ status }: { status: StepStatus }) {
 function StepDetail({ step }: { step: Step }) {
   if (!step.detail) return null;
   return (
-    <pre className="mt-1 max-h-60 overflow-auto rounded-md border border-border bg-muted p-2 font-mono text-xs whitespace-pre-wrap break-all">
+    <pre className="mt-1 max-h-60 overflow-auto rounded-sm bg-paper-sunk p-2 font-mono text-xs leading-5 whitespace-pre-wrap break-all text-foreground shadow-xs">
       {step.detail}
     </pre>
   );
@@ -59,7 +59,7 @@ function StepDetail({ step }: { step: Step }) {
 
 function StepRows({ nodes, tint, busy }: { nodes: StepNode[]; tint: string; busy: Set<string> }) {
   return (
-    <ul className="mt-1 flex flex-col gap-2">
+    <ul className="mt-1.5 flex flex-col gap-1.5">
       {nodes.map((node) =>
         isSubagent(node.step) ? (
           <SubagentGroup
@@ -71,7 +71,7 @@ function StepRows({ nodes, tint, busy }: { nodes: StepNode[]; tint: string; busy
           />
         ) : (
           <li key={node.step.id} className="min-w-0">
-            <div className="flex items-start gap-2">
+            <div className="flex w-fit max-w-full items-start gap-2 rounded-md bg-paper-raised px-[7px] py-px font-mono text-[11.5px] leading-[1.6] shadow-xs">
               <StepIcon status={node.step.status} />
               <span className="font-medium text-foreground">{node.step.kind}</span>
               <span className="min-w-0 truncate">{node.step.title}</span>
@@ -135,7 +135,7 @@ function SubagentGroup({
         type="button"
         aria-expanded={open}
         onClick={() => setChosen(!open)}
-        className="flex w-full items-start gap-2 rounded-md px-1 py-0.5 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex w-full items-start gap-2 rounded-md px-1 py-0.5 text-left outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Chevron className="mt-0.5 size-3.5 shrink-0" />
         <span aria-hidden="true" className="mt-px block h-[18px] w-3.5 shrink-0">
@@ -181,18 +181,18 @@ function Steps({ steps, tint }: { steps: Step[]; tint: string }) {
   const open = chosen ?? false;
   const Chevron = open ? ChevronDown : ChevronRight;
   return (
-    <div className="my-2 text-sm text-muted-foreground">
+    <div className="text-sm text-muted-foreground">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setChosen(!open)}
-        className="flex items-center gap-1 rounded-md px-1 py-0.5 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex items-center gap-1 rounded-md bg-paper-raised px-[7px] py-px font-mono text-[11.5px] leading-[1.6] shadow-xs outline-none hover:bg-wash focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <Chevron className="size-4" />
+        <Chevron className="size-3.5" />
         {stepsSummary(steps)}
       </button>
       {open && (
-        <div className="pl-5">
+        <div className="pl-1">
           <StepRows nodes={buildTree(steps)} tint={tint} busy={busy} />
         </div>
       )}
@@ -204,6 +204,14 @@ const FORMER_MEMBER: Pick<GroupMember, "name" | "color"> = {
   name: "Former member",
   color: "slate",
 };
+
+function Divider({ children }: { children: ReactNode }) {
+  return (
+    <p className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 font-mono text-[11.5px] text-muted-foreground before:h-px before:bg-border before:content-[''] after:h-px after:bg-border after:content-['']">
+      <span className="max-w-prose text-center break-words">{children}</span>
+    </p>
+  );
+}
 
 function HandOffMarkers({ turn, members }: { turn: Turn; members?: GroupMember[] }) {
   if (!members) return null;
@@ -217,7 +225,7 @@ function HandOffMarkers({ turn, members }: { turn: Turn; members?: GroupMember[]
             // biome-ignore lint/suspicious/noArrayIndexKey: a turn can hand the same task to one member twice
             key={index}
             data-hand-off={member.agentId}
-            className="my-1 flex items-start gap-1.5 text-xs text-muted-foreground"
+            className="flex items-start gap-1.5 text-xs leading-5 text-muted-foreground"
           >
             <ArrowRight className="mt-0.5 size-3.5 shrink-0" />
             <span className="min-w-0">
@@ -249,12 +257,13 @@ export function TurnView({
   const author = members
     ? (members.find((member) => member.agentId === turn.agentId) ?? FORMER_MEMBER)
     : null;
+  const identity = author ?? (name !== undefined && color !== undefined ? { name, color } : null);
   const reply = (
     <>
       {turn.items.map((item) => {
         if (item.type === "step") {
           return item.id === steps[0]?.id ? (
-            <Steps key="steps" steps={steps} tint={tintClass(author?.color ?? color ?? "slate")} />
+            <Steps key="steps" steps={steps} tint={tintClass(identity?.color ?? "slate")} />
           ) : null;
         }
         if (item.type === "text") {
@@ -265,8 +274,7 @@ export function TurnView({
             <ApprovalCard
               key={item.id}
               approval={item}
-              name={author?.name ?? name ?? "Shikigami"}
-              color={author?.color ?? color ?? "slate"}
+              name={identity?.name ?? "Shikigami"}
               showName={!author}
             />
           );
@@ -291,47 +299,49 @@ export function TurnView({
   );
   const sender = members?.find((member) => member.agentId === turn.fromAgentId);
   return (
-    <article data-turn-id={turn.id} className="flex flex-col gap-2">
+    <article
+      data-turn-id={turn.id}
+      data-figure-host=""
+      className="flex flex-col gap-[18px] text-sm leading-[22px]"
+    >
       {turn.routineName !== null && (
         <p
           data-part="routine-marker"
-          className="ml-auto flex items-center gap-1 text-xs text-muted-foreground"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-paper-raised px-[9px] py-1.5 text-xs leading-none font-medium text-muted-foreground shadow-xs"
         >
           <Clock className="size-3" aria-hidden="true" />
           Routine: {turn.routineName}
         </p>
       )}
       {turn.kind === "continuation" ? (
-        <p className="my-1 text-center text-xs text-muted-foreground">{turn.userMessage}</p>
+        <Divider>{turn.userMessage}</Divider>
       ) : turn.kind === "hand-off" ? (
-        <div className="max-w-[80%] rounded-2xl border border-border bg-muted px-4 py-2 text-sm whitespace-pre-wrap break-words">
+        <div className="max-w-[82%] self-start rounded-[14px_14px_14px_4px] bg-paper-raised px-3.5 py-[9px] break-words whitespace-pre-wrap shadow-xs">
           <span className="block text-xs text-muted-foreground">
             Task from {sender?.name ?? FORMER_MEMBER.name}
           </span>
           {members ? withMentions(turn.userMessage, members) : turn.userMessage}
         </div>
       ) : turn.userMessage === "" ? null : (
-        <div className="ml-auto max-w-[80%] rounded-2xl bg-primary px-4 py-2 whitespace-pre-wrap break-words text-primary-foreground">
+        <div className="ml-auto max-w-[82%] rounded-[14px_14px_4px_14px] bg-wash px-3.5 py-[9px] break-words whitespace-pre-wrap shadow-xs">
           {members ? withMentions(turn.userMessage, members) : turn.userMessage}
         </div>
       )}
       {notices.map((item) => (
-        <p key={item.id} className="my-1 text-center text-xs text-muted-foreground">
-          {item.text}
-        </p>
+        <Divider key={item.id}>{item.text}</Divider>
       ))}
-      {author ? (
-        <div className="flex gap-3">
-          <span data-figure-anchor="" className="relative shrink-0">
-            <FigureTray steps={steps} color={author.color} anchor={32} />
-            <span className="relative z-10 block">
-              <AgentAvatar name={author.name} color={author.color} className="size-8" />
-            </span>
+      {identity ? (
+        <div className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-2.5 gap-y-1.5">
+          <span data-figure-avatar="" className="block size-7">
+            <AgentAvatar color={identity.color} className="size-7" />
           </span>
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <span className="text-sm font-medium">{author.name}</span>
-            {reply}
+          <div className="flex min-h-7 items-center gap-2.5">
+            <span className="truncate font-heading text-[15px] leading-7 font-semibold">
+              {identity.name}
+            </span>
+            <FigureTray steps={steps} color={identity.color} />
           </div>
+          <div className="col-start-2 grid min-w-0 content-start gap-2">{reply}</div>
         </div>
       ) : (
         reply

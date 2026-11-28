@@ -172,6 +172,9 @@
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
   --color-shade: var(--shade);
+  --color-wash: var(--wash);
+  --color-hover: var(--hover);
+  --color-line-strong: var(--line-strong);
   --color-agent-blue: var(--agent-blue);
   --color-agent-green: var(--agent-green);
   --color-agent-amber: var(--agent-amber);
@@ -286,7 +289,45 @@
   animation: paper-dissolve 500ms ease-out 150ms forwards;
 }
 
+.ripple {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--ink-muted);
+  opacity: 0;
+  animation: ripple var(--m-dur-breath) var(--m-ease-ink) infinite;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(2.9);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ripple::after {
+    animation: none;
+    opacity: 0.35;
+    transform: scale(2);
+  }
+
   .paper-figure-working,
   .paper-figure-folding,
   .paper-figure-dissolving {

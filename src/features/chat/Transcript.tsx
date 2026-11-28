@@ -54,7 +54,7 @@ export function Transcript({
       }}
       className="flex-1 overflow-y-auto"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-6">
+      <div className="mx-auto flex max-w-[808px] flex-col gap-5 px-6 py-6">
         {hasMore && (
           <Button
             type="button"

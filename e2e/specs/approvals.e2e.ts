@@ -217,7 +217,7 @@ describe("approval cards", () => {
     expect(await open.$("span[title]").getAttribute("title")).toBe(pickedFolder);
     await expect($(`${groupList} ${waiting}`)).toBeExisting();
     await expect($(`${sidebar} section[aria-label="Shikigami list"] ${waiting}`)).not.toExist();
-    await expect(open).toHaveText(expect.stringMatching(/^Awants to run/));
+    await expect(open).toHaveText(expect.stringMatching(/^wants to run/));
     await expect($(`${groupList} li:nth-child(1)`)).toHaveText(
       expect.stringContaining("Needs you"),
     );

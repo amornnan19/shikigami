@@ -86,7 +86,9 @@ describe("agent settings", () => {
     await closeSettings();
     await $(messageBox).setValue("Reply with the word pong");
     await browser.keys("Enter");
-    await expect($(`${agentView} article`)).toHaveText(expect.stringMatching(/word pong\s*pong$/));
+    await expect($(`${agentView} article`)).toHaveText(
+      expect.stringMatching(/word pong[\s\S]+pong$/),
+    );
     expect(lastInvocation()).toContain("--model opus");
   });
 

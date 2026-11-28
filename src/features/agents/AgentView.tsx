@@ -35,20 +35,24 @@ export function AgentView({
 
   return (
     <section aria-label="Shikigami" className="flex h-screen min-w-0 flex-1 flex-col">
-      <header className="flex items-center gap-3 border-b border-border px-6 py-4">
-        <span data-figure-anchor="" className="relative shrink-0">
-          <FigureTray
-            steps={(last?.items ?? []).filter((item): item is Step => item.type === "step")}
-            color={agent.color}
-            anchor={36}
-          />
-          <span className="relative z-10 block">
-            <AgentAvatar name={agent.name} color={agent.color} className="size-9" />
-          </span>
+      <header
+        data-figure-host=""
+        className="flex min-h-[62px] items-center gap-3 border-b border-border px-6"
+      >
+        <span data-figure-avatar="" className="block shrink-0">
+          <AgentAvatar color={agent.color} className="size-7" />
         </span>
-        <h2 className="truncate text-lg font-semibold">{agent.name}</h2>
-        <span className="text-sm text-muted-foreground">{agent.model}</span>
-        <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+        <div className="grid min-w-0 leading-tight">
+          <h2 className="truncate font-heading text-lg font-semibold">{agent.name}</h2>
+          <span className="truncate font-mono text-[11.5px] text-muted-foreground">
+            {agent.model}
+          </span>
+        </div>
+        <FigureTray
+          steps={(last?.items ?? []).filter((item): item is Step => item.type === "step")}
+          color={agent.color}
+        />
+        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-paper-raised px-[9px] py-1.5 text-xs leading-none font-medium text-muted-foreground shadow-xs">
           {AUTH_MODE_LABELS[agent.effectiveAuthMode]}
         </span>
         <Button
@@ -56,7 +60,6 @@ export function AgentView({
           variant="ghost"
           size="icon"
           aria-label="Shikigami settings"
-          className="ml-auto"
           onClick={() => setSettingsOpen(true)}
         >
           <Settings />

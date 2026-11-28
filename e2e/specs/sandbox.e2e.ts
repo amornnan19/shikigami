@@ -52,7 +52,7 @@ describe("the sandbox", () => {
     await $(messageBox).setValue("Reply with the word pong");
     await browser.keys("Enter");
     const turn = $(`${agentView} article:nth-of-type(1)`);
-    await expect(turn).toHaveText(expect.stringMatching(/word pong\s*pong$/), { wait: 20000 });
+    await expect(turn).toHaveText(expect.stringMatching(/word pong[\s\S]+pong$/), { wait: 20000 });
     const [settings] = recordedSettings();
     const [folder] = folders();
     expect(settings).toBeDefined();

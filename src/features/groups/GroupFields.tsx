@@ -51,7 +51,7 @@ export function MembersField({
                 checked={memberIds.includes(agent.id)}
                 onChange={(event) => toggle(agent.id, event.target.checked)}
               />
-              <AgentAvatar name={agent.name} color={agent.color} className="size-5 text-xs" />
+              <AgentAvatar color={agent.color} className="size-5" />
               <span className="min-w-0 flex-1 truncate">{agent.name}</span>
             </label>
           </li>

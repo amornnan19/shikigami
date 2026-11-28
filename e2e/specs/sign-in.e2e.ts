@@ -41,7 +41,7 @@ describe("a sign-in failure after the provider started", () => {
     await expect(next).toHaveText(expect.stringContaining("queued after sign-in"), {
       wait: 20000,
     });
-    await expect(next).toHaveText(expect.stringMatching(/sign-in\s*pong$/), { wait: 20000 });
+    await expect(next).toHaveText(expect.stringMatching(/sign-in[\s\S]+pong$/), { wait: 20000 });
     await expect($(waiting)).not.toExist();
     await browser.saveScreenshot(join(artifacts, "sign-in-resumed.png"));
   });

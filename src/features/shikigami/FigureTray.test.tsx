@@ -7,13 +7,7 @@ const working = (id: string, type = "Explore"): TrayFigure => ({ id, type, phase
 
 function view(figures: TrayFigure[], reduced: boolean, running = figures.length) {
   return renderToStaticMarkup(
-    <FigureTrayView
-      figures={figures}
-      running={running}
-      tint="text-agent-red"
-      reduced={reduced}
-      anchor={36}
-    />,
+    <FigureTrayView figures={figures} running={running} tint="text-agent-red" reduced={reduced} />,
   );
 }
 

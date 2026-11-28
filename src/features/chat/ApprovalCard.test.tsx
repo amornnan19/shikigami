@@ -22,7 +22,7 @@ const card: Approval = {
 function html(approval: Approval, showName = true) {
   return renderToStaticMarkup(
     <QueryClientProvider client={new QueryClient()}>
-      <ApprovalCard approval={approval} name="Ada" color="red" showName={showName} />
+      <ApprovalCard approval={approval} name="Ada" showName={showName} />
     </QueryClientProvider>,
   );
 }
@@ -36,7 +36,8 @@ describe("ApprovalCard", () => {
     expect(text).toContain("italic");
     expect(text).toContain("Runs in the sandbox: no network, writes only in ada.");
     expect(text).toContain("Show full request");
-    expect(text).toContain("border-seal/50");
+    expect(text).toContain("shadow-md");
+    expect(text).toContain("No answer means Deny.");
     expect(text).toContain('title="/Users/me/Agents/ada"');
     expect(text).toContain(">ada<");
     expect(text).toContain("Allow once");
@@ -57,13 +58,14 @@ describe("ApprovalCard", () => {
     expect(text).not.toContain("Runs in the sandbox");
     expect(text).not.toContain("says:");
     const answered = html({ ...write, status: "denied", answeredBy: "user", answeredAt: 5 });
-    expect(answered).toContain("bg-muted/30");
-    expect(answered).not.toContain("border-seal/50");
+    expect(answered).toContain('data-status="denied"');
+    expect(answered).not.toContain("shadow-md");
+    expect(answered).not.toContain("Allow once");
   });
 
   it("leaves the agent name out of the header in a group chat", () => {
-    expect(html(card, false)).not.toContain('<span class="font-medium">Ada</span>');
-    expect(html(card, true)).toContain('<span class="font-medium">Ada</span>');
+    expect(html(card, false)).not.toContain("<span>Ada </span>");
+    expect(html(card, true)).toContain("<span>Ada </span>");
   });
 
   it("writes control and direction characters as visible escapes", () => {

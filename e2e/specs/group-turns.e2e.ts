@@ -127,7 +127,7 @@ describe("turns in a group chat", () => {
     await $(messageBox).setValue("hello private");
     await browser.keys("Enter");
     await expect($(`${agentView} article:nth-of-type(1)`)).toHaveText(
-      expect.stringMatching(/hello private\s*pong$/),
+      expect.stringMatching(/hello private[\s\S]+pong$/),
       { wait: 20000 },
     );
     const lines = invocations();
