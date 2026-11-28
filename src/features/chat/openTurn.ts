@@ -9,7 +9,7 @@ function showNotice(text: string) {
   notice.setAttribute("role", "status");
   notice.textContent = text;
   notice.className =
-    "fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-md border border-border bg-background px-4 py-2 text-sm shadow";
+    "fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-md border border-border bg-background px-4 py-2 text-sm shadow-md";
   document.body.appendChild(notice);
   setTimeout(() => notice.remove(), NOTICE_MS);
 }

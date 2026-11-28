@@ -32,8 +32,8 @@ async function figureCount(selector: string) {
 
 describe("subagents as paper figures", () => {
   before(async () => {
-    await createAgent("Ada", "Violet");
-    await createAgent("Bo", "Teal");
+    await createAgent("Ada", "Fuji");
+    await createAgent("Bo", "Sabi");
     await $(sidebar).$("button*=Ada").click();
     await expect($(`${agentView} h2`)).toHaveText("Ada");
   });

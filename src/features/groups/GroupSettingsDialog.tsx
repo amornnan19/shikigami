@@ -152,7 +152,7 @@ function DeleteGroupDialog({
           </DialogDescription>
         </DialogHeader>
         {remove.isError && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-destructive">
             {asAgentError(remove.error).message}
           </p>
         )}

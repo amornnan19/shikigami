@@ -208,7 +208,7 @@ function SignInChoice({ auth }: { auth: ClaudeAuth }) {
         </div>
       </RadioGroup.Root>
       {choose.isError && (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="text-destructive">
           Could not save the choice.
         </p>
       )}

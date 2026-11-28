@@ -53,7 +53,7 @@ function DeleteRoutineDialog({
           </DialogDescription>
         </DialogHeader>
         {remove.isError && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-destructive">
             {asAgentError(remove.error).message}
           </p>
         )}
@@ -233,7 +233,7 @@ export function RoutinesSection({
   return (
     <>
       {routines.isError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {asAgentError(routines.error).message}
         </p>
       )}
@@ -253,7 +253,7 @@ export function RoutinesSection({
         ))}
       </ul>
       {failure && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {failure}
         </p>
       )}

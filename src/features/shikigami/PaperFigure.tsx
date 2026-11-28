@@ -11,7 +11,7 @@ export function PaperFigure({ tintClass, className }: { tintClass: string; class
       className={cn("size-full overflow-visible", className)}
     >
       <g transform="skewX(-4) translate(1.5 0)" strokeLinejoin="round" strokeLinecap="round">
-        <path d={OUTLINE} fill="#fbf8f1" stroke="#2f2a26" strokeWidth="0.9" />
+        <path d={OUTLINE} className="fill-paper-raised stroke-ink" strokeWidth="0.9" />
         <path
           d={OUTLINE}
           transform="translate(12 19) scale(0.8) translate(-12 -19)"
@@ -22,7 +22,7 @@ export function PaperFigure({ tintClass, className }: { tintClass: string; class
         <path
           d="M8.2 15.4 L15.8 15"
           fill="none"
-          stroke="#2f2a26"
+          className="stroke-ink"
           strokeOpacity="0.55"
           strokeWidth="0.6"
         />

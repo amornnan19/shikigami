@@ -107,7 +107,7 @@ function AddApiKey({
         }}
       />
       {error && (
-        <p id="api-key-error" role="alert" className="text-sm text-red-600">
+        <p id="api-key-error" role="alert" className="text-sm text-destructive">
           {error.message}
         </p>
       )}
@@ -158,7 +158,7 @@ function RemoveApiKey({ provider }: { provider: string }) {
             </DialogDescription>
           </DialogHeader>
           {error && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-destructive">
               {error.message}
             </p>
           )}

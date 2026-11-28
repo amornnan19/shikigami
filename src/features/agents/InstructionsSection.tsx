@@ -46,17 +46,17 @@ function InstructionsEditor({
         className="w-full resize-y rounded-md border border-border bg-background px-3 py-2 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
       {conflict && (
-        <p role="alert" id="instructions-conflict" className="text-sm text-amber-700">
+        <p role="alert" id="instructions-conflict" className="text-sm text-warning">
           {CONFLICT_MESSAGE}
         </p>
       )}
       {failure && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {failure}
         </p>
       )}
       {reveal.isError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {asAgentError(reveal.error).message}
         </p>
       )}
@@ -101,7 +101,7 @@ export function InstructionsSection({ agentId }: { agentId: string }) {
       </p>
       {instructions.isPending && <p className="text-sm text-muted-foreground">Loading...</p>}
       {instructions.isError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {asAgentError(instructions.error).message}
         </p>
       )}

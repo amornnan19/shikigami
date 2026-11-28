@@ -1,40 +1,147 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource/shippori-mincho/latin-600.css";
+@import "@fontsource/shippori-mincho/latin-700.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-400.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-500.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-700.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --border: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --paper: #f2ecdf;
+  --paper-raised: #fbf8f1;
+  --paper-sunk: #e8e0cf;
+  --ink: #1f1e24;
+  --ink-muted: #6a6459;
+  --line: #d9cfbc;
+  --edge: #c9bca3;
+  --shu: #c2391f;
+  --on-shu: #fff7ee;
+  --ok: #3e7348;
+  --warn: #94610f;
+  --danger: #a12340;
+  --shade: rgba(74, 52, 24, 0.2);
+  --a-ai: #3b5a8c;
+  --a-matcha: #58793a;
+  --a-kincha: #a9741c;
+  --a-fuji: #76599a;
+  --a-sabi: #3a7a75;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 .34 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --ring: oklch(0.556 0 0);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #13151e;
+    --paper-raised: #1b1e2a;
+    --paper-sunk: #0e1017;
+    --ink: #ece4d3;
+    --ink-muted: #9d978a;
+    --line: #2b2f3f;
+    --edge: #07080d;
+    --shu: #e5573a;
+    --on-shu: #13151e;
+    --ok: #86b98a;
+    --warn: #ddaa4f;
+    --danger: #ee7a90;
+    --shade: rgba(0, 0, 0, 0.55);
+    --a-ai: #86a3d6;
+    --a-matcha: #9bbe79;
+    --a-kincha: #e0ae5a;
+    --a-fuji: #b49ad6;
+    --a-sabi: #7dc0b8;
+    --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .88 0 0 0 0 .80 .14 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+
+:root {
+  --wash: color-mix(in oklab, var(--ink) 6%, var(--paper-raised));
+  --hover: color-mix(in oklab, var(--ink) 5%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 22%, var(--line));
+  --e0: 0 0 0 1px var(--line);
+  --e1: 0 0 0 1px var(--line), 0 1px 0 var(--edge);
+  --e2: 0 0 0 1px var(--line), 0 1px 0 var(--edge), 0 8px 16px -10px var(--shade);
+  --e3: 0 0 0 1px var(--line), 0 2px 0 var(--edge), 0 22px 40px -18px var(--shade);
+
+  --f-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --f-ui: "Zen Kaku Gothic New", "Hiragino Sans", -apple-system, "Helvetica Neue", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 8px;
+  --r-4: 14px;
+  --r-pill: 999px;
+
+  --m-dur-stroke: 200ms;
+  --m-step-word: 180ms;
+  --m-dur-settle: 600ms;
+  --m-dur-brush: 1600ms;
+  --m-dur-breath: 2400ms;
+  --m-dur-flutter: 2800ms;
+  --m-dur-ring: 3200ms;
+  --m-dur-drift: 3600ms;
+  --m-dur-work: 4000ms;
+  --m-dur-think: 4800ms;
+  --m-dur-bow: 4800ms;
+  --m-dur-crumple: 4800ms;
+  --m-dur-sway: 5600ms;
+  --m-ease-paper: cubic-bezier(0.37, 0, 0.63, 1);
+  --m-ease-settle: cubic-bezier(0.33, 1, 0.68, 1);
+  --m-ease-ink: cubic-bezier(0.12, 0.6, 0.3, 1);
+  --m-ease-lift: cubic-bezier(0.55, 0, 0.75, 0.25);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper-raised);
+  --secondary: var(--paper-sunk);
+  --secondary-foreground: var(--ink);
+  --muted: var(--wash);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--wash);
+  --accent-foreground: var(--ink);
+  --accent-seal: var(--shu);
+  --accent-seal-foreground: var(--on-shu);
+  --success: var(--ok);
+  --warning: var(--warn);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--on-shu);
+  --border: var(--line);
+  --ring: var(--ink);
+
+  --agent-blue: var(--a-ai);
+  --agent-green: var(--a-matcha);
+  --agent-amber: var(--a-kincha);
+  --agent-violet: var(--a-fuji);
+  --agent-teal: var(--a-sabi);
+  --agent-slate: var(--ink-muted);
+  --agent-red: var(--danger);
+  --agent-orange: color-mix(in oklab, var(--a-kincha) 60%, var(--danger));
+  --agent-pink: color-mix(in oklab, var(--a-fuji) 55%, var(--danger));
+  --agent-blue-text: color-mix(in oklab, var(--agent-blue) 60%, var(--ink));
+  --agent-green-text: color-mix(in oklab, var(--agent-green) 60%, var(--ink));
+  --agent-amber-text: color-mix(in oklab, var(--agent-amber) 60%, var(--ink));
+  --agent-violet-text: color-mix(in oklab, var(--agent-violet) 60%, var(--ink));
+  --agent-teal-text: color-mix(in oklab, var(--agent-teal) 60%, var(--ink));
+  --agent-slate-text: color-mix(in oklab, var(--agent-slate) 60%, var(--ink));
+  --agent-red-text: color-mix(in oklab, var(--agent-red) 60%, var(--ink));
+  --agent-orange-text: color-mix(in oklab, var(--agent-orange) 60%, var(--ink));
+  --agent-pink-text: color-mix(in oklab, var(--agent-pink) 60%, var(--ink));
 }
 
 @theme inline {
@@ -50,13 +157,68 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-seal: var(--accent-seal);
+  --color-seal-foreground: var(--accent-seal-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-shade: var(--shade);
+  --color-agent-blue: var(--agent-blue);
+  --color-agent-green: var(--agent-green);
+  --color-agent-amber: var(--agent-amber);
+  --color-agent-violet: var(--agent-violet);
+  --color-agent-teal: var(--agent-teal);
+  --color-agent-slate: var(--agent-slate);
+  --color-agent-red: var(--agent-red);
+  --color-agent-orange: var(--agent-orange);
+  --color-agent-pink: var(--agent-pink);
+  --color-agent-blue-text: var(--agent-blue-text);
+  --color-agent-green-text: var(--agent-green-text);
+  --color-agent-amber-text: var(--agent-amber-text);
+  --color-agent-violet-text: var(--agent-violet-text);
+  --color-agent-teal-text: var(--agent-teal-text);
+  --color-agent-slate-text: var(--agent-slate-text);
+  --color-agent-red-text: var(--agent-red-text);
+  --color-agent-orange-text: var(--agent-orange-text);
+  --color-agent-pink-text: var(--agent-pink-text);
+  --font-heading: var(--f-display);
+  --font-sans: var(--f-ui);
+  --font-mono: var(--f-mono);
+  --radius-sm: var(--r-1);
+  --radius-md: var(--r-2);
+  --radius-lg: var(--r-3);
+  --radius-xl: var(--r-4);
+  --shadow-xs: var(--e0);
+  --shadow-sm: var(--e1);
+  --shadow-md: var(--e2);
+  --shadow-lg: var(--e3);
+  --ease-paper: var(--m-ease-paper);
+  --ease-settle: var(--m-ease-settle);
+  --ease-ink: var(--m-ease-ink);
+  --ease-lift: var(--m-ease-lift);
 }
 
 @layer base {
   body {
-    @apply bg-background text-foreground;
+    background: var(--paper) var(--grain-img);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--f-display);
+    text-wrap: balance;
   }
 }
 

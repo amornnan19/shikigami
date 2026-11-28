@@ -12,18 +12,18 @@ function StateDot({ state }: { state: AgentState }) {
       <span
         role="img"
         aria-label="Working"
-        className="size-2 shrink-0 animate-pulse rounded-full bg-green-500"
+        className="size-2 shrink-0 animate-pulse rounded-full bg-success"
       />
     );
   }
   if (state === "waiting-for-you") {
     return (
-      <span className="flex shrink-0 items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400">
+      <span className="flex shrink-0 items-center gap-1.5 text-xs text-seal">
         Needs you
         <span
           role="img"
           aria-label="Waiting for you"
-          className="size-2 shrink-0 animate-pulse rounded-full bg-amber-500"
+          className="size-2 shrink-0 animate-pulse rounded-full bg-seal"
         />
       </span>
     );
@@ -33,7 +33,7 @@ function StateDot({ state }: { state: AgentState }) {
       <span
         role="img"
         aria-label="Needs attention"
-        className="size-2 shrink-0 rounded-full bg-amber-500"
+        className="size-2 shrink-0 rounded-full bg-warning"
       />
     );
   }

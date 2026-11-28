@@ -41,8 +41,8 @@ function StepIcon({ status }: { status: StepStatus }) {
   return (
     <span role="img" aria-label={STATUS_LABEL[status]}>
       {status === "running" && <LoaderCircle className={cn(className, "animate-spin")} />}
-      {status === "done" && <Check className={cn(className, "text-green-600")} />}
-      {status === "failed" && <X className={cn(className, "text-red-600")} />}
+      {status === "done" && <Check className={cn(className, "text-success")} />}
+      {status === "failed" && <X className={cn(className, "text-destructive")} />}
       {status === "stopped" && <Square className={cn(className, "text-muted-foreground")} />}
     </span>
   );
@@ -139,13 +139,13 @@ function SubagentGroup({
       >
         <Chevron className="mt-0.5 size-3.5 shrink-0" />
         <span aria-hidden="true" className="mt-px block h-[18px] w-3.5 shrink-0">
-          <PaperFigure tintClass={step.status === "failed" ? "text-red-600" : tint} />
+          <PaperFigure tintClass={step.status === "failed" ? "text-destructive" : tint} />
         </span>
         <span className="font-medium text-foreground">{label.type}</span>
         <span className="min-w-0 flex-1 truncate">{label.task}</span>
         <span
           data-subagent-status=""
-          className={cn("shrink-0 text-xs", step.status === "failed" && "text-red-600")}
+          className={cn("shrink-0 text-xs", step.status === "failed" && "text-destructive")}
         >
           {groupStatusLabel(status, inBackground(step))}
         </span>
@@ -282,7 +282,7 @@ export function TurnView({
             Working…
           </p>
         )}
-      {turn.error && <p className="text-sm text-red-600/80">{turn.error}</p>}
+      {turn.error && <p className="text-sm text-destructive">{turn.error}</p>}
       {turn.status === "stopped" && <p className="text-sm text-muted-foreground">Stopped</p>}
       {turn.status === "interrupted" && (
         <p className="text-sm text-muted-foreground">This reply was interrupted.</p>

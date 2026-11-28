@@ -57,11 +57,11 @@ describe("agent settings", () => {
     await openSettings();
     await browser.saveScreenshot(join(artifacts, "settings-open.png"));
     await $("#settings-name").setValue("Renamed Agent");
-    await $(`${settings} button[aria-label="Red"]`).click();
+    await $(`${settings} button[aria-label="Akane"]`).click();
     await $("button=Save identity").click();
     await expect($(`${agentView} h2`)).toHaveText("Renamed Agent");
     await expect($(sidebar)).toHaveText(expect.stringContaining("Renamed Agent"));
-    await expect($(`${sidebar} [class*="bg-red-500"]`)).toExist();
+    await expect($(`${sidebar} [class*="bg-agent-red"]`)).toExist();
     await expect($("button=Save identity")).toBeDisabled();
     await browser.saveScreenshot(join(artifacts, "settings-renamed.png"));
     expect(existsSync(join(workspacesRoot, "editable", "CLAUDE.md"))).toBe(true);

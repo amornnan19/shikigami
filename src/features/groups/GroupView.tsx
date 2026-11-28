@@ -72,19 +72,19 @@ export function GroupView({
         <div
           role="alert"
           aria-label="Group problem"
-          className="flex items-center gap-3 border-b border-border bg-amber-50 px-6 py-3 text-sm text-amber-900"
+          className="flex items-center gap-3 border-b border-border bg-warning/10 px-6 py-3 text-sm text-foreground"
         >
           <TriangleAlert className="size-4 shrink-0" />
           <p>{group.attention.message}</p>
         </div>
       )}
       {notice && (
-        <p role="status" className="border-b border-border px-6 py-3 text-sm text-amber-800">
+        <p role="status" className="border-b border-border px-6 py-3 text-sm text-foreground">
           {notice}
         </p>
       )}
       {query.isError && (
-        <p role="alert" className="px-6 py-3 text-sm text-red-600">
+        <p role="alert" className="px-6 py-3 text-sm text-destructive">
           Could not load the conversation.
         </p>
       )}

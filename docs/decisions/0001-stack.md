@@ -111,6 +111,16 @@ The desktop shell (Tauri 2), the UI framework (React with TypeScript, Vite) and 
   builds (the `e2e` feature) do not open the picker: `SHIKIGAMI_E2E_PICK_FOLDER` names the folder
   the command returns. Version 3 is an alpha and is not used.
 
+### Fonts: bundled Fontsource packages
+
+- Chosen: `@fontsource/shippori-mincho` 5.3.0 (headings), `@fontsource/zen-kaku-gothic-new` 5.3.1 (UI
+  text) and `@fontsource/ibm-plex-mono` 5.3.0 (code), the Latin subsets only, in the weights the
+  design tokens use.
+- Why: the design direction (#111) names these three families. The app connects to no network
+  except agent providers, so the font files ship inside the app and are never loaded from a font
+  service. The Japanese subsets are left out because they add tens of megabytes; macOS system fonts
+  cover those characters through the font stack.
+
 ## Licenses
 
 | Dependency | License |
@@ -147,6 +157,7 @@ The desktop shell (Tauri 2), the UI framework (React with TypeScript, Vite) and 
 | `rfd` 0.17.2 and `tauri-plugin-fs` 2.7.1 (pulled in by `tauri-plugin-dialog`) | Apache-2.0 or MIT (`rfd`), MIT (`tauri-plugin-fs`) |
 | `uuid` feature `v4` (random session ids for Claude Code; same crate as before) | MIT or Apache-2.0 |
 | `jiff` 1.0.3 (time zones and daylight-saving rules for routine schedules; chosen over chrono plus chrono-tz, which needs two crates and bundled zone data) | MIT or Unlicense |
+| `@fontsource/shippori-mincho`, `@fontsource/zen-kaku-gothic-new`, `@fontsource/ibm-plex-mono` (bundled fonts for headings, UI text and code) | OFL-1.1 (the packages declare the font license; no code is executed from them) |
 
 All listed licenses are permissive and compatible with PolyForm Noncommercial 1.0.0. Their notices
 go into the shipped app's third-party notices (M5).

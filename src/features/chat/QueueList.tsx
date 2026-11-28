@@ -36,7 +36,7 @@ function QueueRow({ message, scope }: { message: QueuedMessage; scope: ChatScope
           className="min-h-14 resize-y rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         {save.isError && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-destructive">
             {asAgentError(save.error).message}
           </p>
         )}

@@ -36,7 +36,7 @@ export function ResumeBar({
           ? `The app closed while the shikigami was working. ${waiting} Send a message or press Resume to continue.`
           : waiting}
         {resume.isError && (
-          <span className="ml-2 text-red-600">{asAgentError(resume.error).message}</span>
+          <span className="ml-2 text-destructive">{asAgentError(resume.error).message}</span>
         )}
       </p>
       <Button type="button" size="sm" disabled={resume.isPending} onClick={() => resume.mutate()}>
