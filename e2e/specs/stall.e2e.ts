@@ -27,6 +27,8 @@ describe("a provider that goes silent", () => {
     await $(messageBox).setValue("Reply with the word pong");
     await browser.keys("Enter");
     const turn = $(`${agentView} article:nth-of-type(2)`);
-    await expect(turn).toHaveText(expect.stringMatching(/word pong[\s\S]+pong$/), { wait: 20000 });
+    await expect(turn).toHaveText(expect.stringMatching(/word pong\s*Quiet Agent\s*pong$/), {
+      wait: 20000,
+    });
   });
 });

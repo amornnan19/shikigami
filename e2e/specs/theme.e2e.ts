@@ -156,7 +156,7 @@ describe(`theme ${theme}`, () => {
     await expect($(`${agentView} ${open}`)).toBeDisplayed({ wait: 20000 });
     await selectAgent("Fuji");
     await expect($(`${sidebar} [aria-label="Waiting for you"]`)).toBeExisting();
-    await expect($(`${sidebar} [aria-label="Working"]`)).toBeExisting();
+    await expect($(`${sidebar} [data-sidebar-state="working"]`)).toBeExisting();
     await shot("sidebar");
     await selectAgent("Tsubame");
     await $(`${agentView} ${open}`).$("button=Allow once").click();

@@ -51,7 +51,9 @@ describe("after a restart", () => {
     await expect(next).toHaveText(expect.stringContaining("queued before restart"), {
       wait: 20000,
     });
-    await expect(next).toHaveText(expect.stringMatching(/restart[\s\S]+pong$/), { wait: 20000 });
+    await expect(next).toHaveText(expect.stringMatching(/restart\s*Test Agent\s*pong$/), {
+      wait: 20000,
+    });
     await expect($('section[aria-label="Queue"]')).not.toExist();
     await expect($('[aria-label="Queue waiting"]')).not.toExist();
     await browser.execute(() => {

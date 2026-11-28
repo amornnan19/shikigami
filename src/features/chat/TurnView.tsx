@@ -339,7 +339,7 @@ export function TurnView({
             <span className="truncate font-heading text-[15px] leading-7 font-semibold">
               {identity.name}
             </span>
-            <FigureTray steps={steps} color={identity.color} />
+            {members && <FigureTray steps={steps} color={identity.color} />}
           </div>
           <div className="col-start-2 grid min-w-0 content-start gap-2">{reply}</div>
         </div>

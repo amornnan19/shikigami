@@ -1,7 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ApprovalCard, folderName, outcomeLabel, visibleText } from "./ApprovalCard";
+import {
+  ApprovalCard,
+  folderName,
+  outcomeBy,
+  outcomeLabel,
+  outcomeStamp,
+  visibleText,
+} from "./ApprovalCard";
 import type { Approval } from "./api";
 
 const card: Approval = {
@@ -106,6 +113,22 @@ describe("ApprovalCard", () => {
     expect(outcomeLabel({ ...card, status: "denied", answeredBy: "shutdown" })).toBe(
       "Denied because Shikigami closed",
     );
+  });
+
+  it("keeps the stamp to one word and puts who answered beside it", () => {
+    const denied = (answeredBy: Approval["answeredBy"]): Approval => ({
+      ...card,
+      status: "denied",
+      answeredBy,
+    });
+    expect(outcomeStamp({ ...card, status: "allowed", answeredBy: "user" })).toBe("Allowed");
+    expect(outcomeStamp({ ...card, status: "timed-out", answeredBy: "timeout" })).toBe("Timed out");
+    expect(outcomeStamp(denied("stop"))).toBe("Denied");
+    expect(outcomeBy(denied("user"))).toBe("You");
+    expect(outcomeBy({ ...card, status: "timed-out", answeredBy: "timeout" })).toBe("No answer");
+    expect(outcomeBy(denied("stop"))).toBe("Turn stopped");
+    expect(outcomeBy(denied("relay"))).toBe("Request interrupted");
+    expect(outcomeBy(denied("shutdown"))).toBe("Shikigami closed");
   });
 
   it("shows the last part of the folder path", () => {

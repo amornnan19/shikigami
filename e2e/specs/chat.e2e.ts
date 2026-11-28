@@ -45,7 +45,7 @@ describe("chat", () => {
     await send("Reply with the word pong");
     const turn = $(`${agentView} article:nth-of-type(1)`);
     await expect(turn).toHaveText(expect.stringContaining("Reply with the word pong"));
-    await expect(turn).toHaveText(expect.stringMatching(/word pong[\s\S]+pong$/));
+    await expect(turn).toHaveText(expect.stringMatching(/word pong\s*Test Agent\s*pong$/));
     await expect($(messageBox)).toHaveValue("");
     await expect($(sendButton)).toBeDisabled();
     await browser.saveScreenshot(join(artifacts, "chat-pong.png"));
@@ -134,7 +134,9 @@ describe("chat", () => {
     const next = $(`${agentView} article:nth-of-type(5)`);
     await expect(next).toHaveText(expect.stringContaining("queued one edited"), { wait: 20000 });
     await expect($(queue)).not.toExist();
-    await expect(next).toHaveText(expect.stringMatching(/edited[\s\S]+pong$/), { wait: 20000 });
+    await expect(next).toHaveText(expect.stringMatching(/edited\s*Test Agent\s*pong$/), {
+      wait: 20000,
+    });
     await expect($(messageBox)).toHaveAttribute("placeholder", "Message", { wait: 20000 });
     await expect($(agentView)).not.toHaveText(expect.stringContaining("queued two"));
     await expect($$(`${agentView} article`)).toBeElementsArrayOfSize(5);

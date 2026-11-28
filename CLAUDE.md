@@ -175,6 +175,10 @@ Run the narrowest check for what changed, one at a time, narrowest first:
 7. `bun run check` runs every check above except `bun run e2e` (it is slow), in sequence. Run it
    before you ask to ship an issue.
 
+When a change puts text or a status mark on a different surface token (paper, raised, sunk, wash, a
+tint), re-measure that pair and update docs/design/contrast.md in the same change: 4.5:1 for text,
+3:1 for marks, including hover. `bun scripts/contrast.ts` measures the sidebar pairs.
+
 The pre-commit hook (`.githooks/pre-commit`) runs automatically on every commit. It checks staged
 files with Biome and, when a staged file is under `src-tauri/`, runs `cargo fmt --check` and
 `cargo clippy`. It never changes files. `bun install` turns the hook on. Never bypass it: fix the

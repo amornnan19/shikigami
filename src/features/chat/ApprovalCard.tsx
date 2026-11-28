@@ -21,6 +21,20 @@ export function outcomeLabel(approval: Approval): string {
   return "Denied";
 }
 
+export function outcomeStamp(approval: Approval): string {
+  if (approval.status === "allowed") return "Allowed";
+  if (approval.status === "timed-out") return "Timed out";
+  return "Denied";
+}
+
+export function outcomeBy(approval: Approval): string {
+  if (approval.status === "timed-out" || approval.answeredBy === "timeout") return "No answer";
+  if (approval.answeredBy === "stop") return "Turn stopped";
+  if (approval.answeredBy === "relay") return "Request interrupted";
+  if (approval.answeredBy === "shutdown") return "Shikigami closed";
+  return "You";
+}
+
 export function folderName(path: string): string {
   const parts = path.split("/").filter(Boolean);
   return parts[parts.length - 1] ?? path;
@@ -117,21 +131,28 @@ export function ApprovalCard({
           >
             {visibleText(approval.summary)}
           </code>
+          {toggle}
           <span className="flex-1" />
-          <p data-approval-outcome="" className="flex items-center gap-2">
+          <p
+            data-approval-outcome=""
+            title={outcomeLabel(approval)}
+            className="flex items-center gap-2"
+          >
             <span
               className={cn(
-                "inline-block -rotate-[4deg] rounded-[3px] border-[1.5px] border-current px-1.5 pt-1 pb-[3px] text-[10.5px] leading-none font-bold tracking-[0.06em]",
+                "inline-block -rotate-[4deg] rounded-[3px] border-[1.5px] border-current px-1.5 pt-1 pb-[3px] text-[10.5px] leading-none font-bold tracking-[0.06em] whitespace-nowrap",
                 approval.status === "allowed" && "text-success",
                 approval.status === "denied" && "text-destructive",
               )}
             >
-              {outcomeLabel(approval)}
+              {outcomeStamp(approval)}
             </span>
-            {approval.answeredAt !== null && <span>{timeOf(approval.answeredAt)}</span>}
+            <span>
+              {outcomeBy(approval)}
+              {approval.answeredAt !== null && ` · ${timeOf(approval.answeredAt)}`}
+            </span>
           </p>
         </div>
-        <div>{toggle}</div>
         {expanded && (
           <div className="grid gap-2">
             {details}
@@ -170,9 +191,6 @@ export function ApprovalCard({
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <span className="text-xs text-muted-foreground">No answer means Deny.</span>
         <div className="flex items-center gap-2">
-          <Button size="sm" disabled={answer.isPending} onClick={() => answer.mutate(true)}>
-            Allow once
-          </Button>
           <Button
             size="sm"
             variant="outline"
@@ -180,6 +198,9 @@ export function ApprovalCard({
             onClick={() => answer.mutate(false)}
           >
             Deny
+          </Button>
+          <Button size="sm" disabled={answer.isPending} onClick={() => answer.mutate(true)}>
+            Allow once
           </Button>
         </div>
       </div>

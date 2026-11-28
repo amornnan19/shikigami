@@ -185,7 +185,7 @@ describe("approval cards", () => {
     const open = $(`${agentView} article:nth-of-type(5) ${card}`);
     await expect(open).toBeDisplayed({ wait: 20000 });
     await $('button[aria-label="Stop"]').click();
-    await expect(open).toHaveText(expect.stringContaining("Denied because the turn stopped"), {
+    await expect(open).toHaveText(expect.stringContaining("Turn stopped"), {
       wait: 20000,
     });
     await expect($(`${agentView} article:nth-of-type(5)`)).toHaveText(
