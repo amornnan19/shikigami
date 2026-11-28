@@ -16,15 +16,17 @@ describe("approval cards after a restart", () => {
     const outcomes = await $$(`${agentView} ${card} [data-approval-outcome]`).map((outcome) =>
       outcome.getText(),
     );
-    expect(outcomes.map((text) => text.replace(/\s*\d{1,2}:\d{2}\s?[AP]M$/, ""))).toEqual([
-      "Allowed",
-      "Denied",
-      "Denied",
-      "Allowed",
-      "Timed out",
-      "Denied because the turn stopped",
-      "Allowed",
-      "Denied because Shikigami closed",
+    expect(
+      outcomes.map((text) => text.replace(/\s+/g, " ").replace(/ · \d{1,2}:\d{2}\s?[AP]M$/, "")),
+    ).toEqual([
+      "AllowedYou",
+      "DeniedYou",
+      "DeniedYou",
+      "AllowedYou",
+      "Timed outNo answer",
+      "DeniedTurn stopped",
+      "AllowedYou",
+      "DeniedShikigami closed",
     ]);
     for (const text of outcomes) {
       expect(text).toMatch(/\d{1,2}:\d{2}\s?[AP]M$/);

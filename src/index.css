@@ -19,6 +19,7 @@
   --line: #d9cfbc;
   --edge: #c9bca3;
   --shu: #c2391f;
+  --seal-text: color-mix(in oklab, var(--ink) 30%, var(--shu));
   --on-shu: #fff7ee;
   --ok: #3e7348;
   --warn: #94610f;
@@ -43,6 +44,7 @@
     --line: #2b2f3f;
     --edge: #07080d;
     --shu: #e5573a;
+    --seal-text: color-mix(in oklab, var(--ink) 20%, var(--shu));
     --on-shu: #13151e;
     --ok: #86b98a;
     --warn: #ddaa4f;
@@ -62,6 +64,7 @@
   --wash: color-mix(in oklab, var(--ink) 6%, var(--paper-raised));
   --hover: color-mix(in oklab, var(--ink) 5%, transparent);
   --line-strong: color-mix(in oklab, var(--ink) 22%, var(--line));
+  --ink-muted-side: color-mix(in oklab, var(--ink) 15%, var(--ink-muted));
   --e0: 0 0 0 1px var(--line);
   --e1: 0 0 0 1px var(--line), 0 1px 0 var(--edge);
   --e2: 0 0 0 1px var(--line), 0 1px 0 var(--edge), 0 8px 16px -10px var(--shade);
@@ -173,6 +176,8 @@
   --color-line: var(--line);
   --color-shade: var(--shade);
   --color-wash: var(--wash);
+  --color-seal-text: var(--seal-text);
+  --color-muted-side: var(--ink-muted-side);
   --color-hover: var(--hover);
   --color-line-strong: var(--line-strong);
   --color-agent-blue: var(--agent-blue);

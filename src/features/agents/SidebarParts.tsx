@@ -4,16 +4,14 @@ import { cn } from "@/lib/utils";
 
 export function rowClass(selected: boolean) {
   return cn(
-    "flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-sm text-foreground outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring",
-    selected && "bg-paper-raised shadow-sm",
+    "flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    selected ? "bg-paper-raised shadow-sm" : "hover:bg-hover",
   );
 }
 
 export function SectionHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="px-2.5 pb-1 text-xs font-bold tracking-[0.02em] text-muted-foreground">
-      {children}
-    </h2>
+    <h2 className="px-2.5 pb-1 text-xs font-bold tracking-[0.02em] text-muted-side">{children}</h2>
   );
 }
 
@@ -22,7 +20,7 @@ export function NewRow({ label, onClick }: { label: string; onClick: () => void 
     <button
       type="button"
       onClick={onClick}
-      className="mb-1.5 flex h-10 w-full items-center gap-2.5 rounded-md border border-dashed border-line-strong px-2.5 text-left text-[13.5px] font-medium text-muted-foreground outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring"
+      className="mb-1.5 flex h-10 w-full items-center gap-2.5 rounded-md border border-dashed border-line-strong px-2.5 text-left text-[13.5px] font-medium text-muted-side outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="grid size-8 shrink-0 place-items-center text-foreground">
         <Plus className="size-4" />
@@ -34,7 +32,7 @@ export function NewRow({ label, onClick }: { label: string; onClick: () => void 
 
 export function NeedsYou() {
   return (
-    <span className="flex shrink-0 items-center gap-1.5 rounded-[3px] border border-seal/60 bg-seal/10 px-1.5 pt-1 pb-[3px] text-[11px] leading-none font-bold tracking-[0.03em] text-seal">
+    <span className="flex shrink-0 items-center gap-1.5 rounded-[3px] border border-seal/60 bg-seal/10 px-1.5 pt-1 pb-[3px] text-[11px] leading-none font-bold tracking-[0.03em] text-seal-text">
       Needs you
       <span
         role="img"
@@ -57,8 +55,11 @@ export function NeedsAttention() {
 
 export function Running() {
   return (
-    <span className="inline-flex shrink-0 items-center gap-2 text-xs whitespace-nowrap text-muted-foreground">
-      <span role="img" aria-label="Working" className="ripple" />
+    <span
+      data-sidebar-state="working"
+      className="inline-flex shrink-0 items-center gap-2 text-xs whitespace-nowrap text-muted-side"
+    >
+      <span aria-hidden="true" className="ripple" />
       Running
     </span>
   );

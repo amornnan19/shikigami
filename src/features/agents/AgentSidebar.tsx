@@ -54,32 +54,34 @@ export function AgentSidebar({
         </span>
         <h1 className="ml-1.5 font-heading text-base leading-none font-bold">Shikigami</h1>
       </div>
-      <section aria-label="Shikigami list" className="flex min-h-0 shrink flex-col">
-        <SectionHeading>Shikigami</SectionHeading>
-        <NewRow label="New shikigami" onClick={onNew} />
-        <ul className="flex min-h-0 flex-col gap-px overflow-y-auto">
-          {agents.map((agent) => (
-            <li key={agent.id}>
-              <button
-                type="button"
-                aria-current={agent.id === selectedId ? "true" : undefined}
-                onClick={() => onSelect(agent.id)}
-                className={rowClass(agent.id === selectedId)}
-              >
-                <AgentAvatar color={agent.color} />
-                <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>
-                <StateMark state={agent.state} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <GroupList
-        groups={groups}
-        selectedId={selectedGroupId}
-        onSelect={onSelectGroup}
-        onNew={onNewGroup}
-      />
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+        <section aria-label="Shikigami list" className="flex shrink-0 flex-col">
+          <SectionHeading>Shikigami</SectionHeading>
+          <NewRow label="New shikigami" onClick={onNew} />
+          <ul className="flex flex-col gap-px">
+            {agents.map((agent) => (
+              <li key={agent.id}>
+                <button
+                  type="button"
+                  aria-current={agent.id === selectedId ? "true" : undefined}
+                  onClick={() => onSelect(agent.id)}
+                  className={rowClass(agent.id === selectedId)}
+                >
+                  <AgentAvatar color={agent.color} />
+                  <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>
+                  <StateMark state={agent.state} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <GroupList
+          groups={groups}
+          selectedId={selectedGroupId}
+          onSelect={onSelectGroup}
+          onNew={onNewGroup}
+        />
+      </div>
     </aside>
   );
 }
