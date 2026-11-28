@@ -517,8 +517,8 @@ fn relay_executable() -> PathBuf {
 
 fn begin_error(error: BeginError) -> TurnError {
     match error {
-        BeginError::NotFound => TurnError::new("not-found", "This agent no longer exists."),
-        BeginError::Busy => TurnError::new("busy", "This agent is already working."),
+        BeginError::NotFound => TurnError::new("not-found", "This shikigami no longer exists."),
+        BeginError::Busy => TurnError::new("busy", "This shikigami is already working."),
         BeginError::Refused { code, message } => TurnError::new(code, message),
         BeginError::Database(error) => TurnError::database(error),
     }
@@ -541,14 +541,14 @@ fn executable_of(db: &Database, dirs: &[PathBuf], agent_id: &str) -> Result<Path
     let agent = db
         .with_connection(|connection| store::agent(connection, agent_id))
         .map_err(TurnError::database)?
-        .ok_or_else(|| TurnError::new("not-found", "This agent no longer exists."))?;
+        .ok_or_else(|| TurnError::new("not-found", "This shikigami no longer exists."))?;
     (agent.provider == CLAUDE_CODE_ID)
         .then(|| providers::executable_path(&agent.provider, dirs))
         .flatten()
         .ok_or_else(|| {
             TurnError::new(
                 "provider-unavailable",
-                "This agent's provider is not available.",
+                "This shikigami's provider is not available.",
             )
         })
 }

@@ -4,7 +4,7 @@ import { $, $$, browser, expect } from "@wdio/globals";
 import { fakeClaudeInvocations, fakeClaudeSessionId } from "../fake-providers";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const messageBox = 'textarea[aria-label="Message"]';
 const sendButton = 'button[aria-label="Send"]';
 const stopButton = 'button[aria-label="Stop"]';
@@ -18,7 +18,7 @@ async function send(text: string) {
 
 async function scrollToEnd() {
   await browser.execute(() => {
-    const scroller = document.querySelector('section[aria-label="Agent"] .overflow-y-auto');
+    const scroller = document.querySelector('section[aria-label="Shikigami"] .overflow-y-auto');
     if (scroller) scroller.scrollTop = scroller.scrollHeight;
   });
 }
@@ -98,7 +98,7 @@ describe("chat", () => {
     await expect(turn).toHaveText(expect.stringContaining("Counting slowly."), { wait: 15000 });
     await expect($(messageBox)).toBeEnabled();
     await expect($(agentView)).toHaveText(
-      expect.stringContaining("Messages you send now will wait until the agent finishes."),
+      expect.stringContaining("Messages you send now will wait until the shikigami finishes."),
     );
     await scrollToEnd();
     await browser.saveScreenshot(join(artifacts, "chat-running-stop.png"));

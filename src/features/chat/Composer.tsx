@@ -104,7 +104,7 @@ export function Composer({
       )}
       {running && (
         <p className="mb-2 text-xs text-muted-foreground">
-          Messages you send now will wait until the agent finishes.
+          Messages you send now will wait until the shikigami finishes.
         </p>
       )}
       <div className="relative flex items-end gap-2">

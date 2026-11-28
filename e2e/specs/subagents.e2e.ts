@@ -3,16 +3,16 @@ import { $, $$, browser, expect } from "@wdio/globals";
 import { pickedFolder } from "../wdio.shared";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
 const groupList = 'section[aria-label="Group chats"]';
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const groupView = 'section[aria-label="Group"]';
 const newGroup = '[role="dialog"]:has(#new-group-description)';
 const messageBox = 'textarea[aria-label="Message"]';
 const figures = `${agentView} header [data-figure]`;
 
 async function createAgent(name: string, color: string) {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $(`[role="radio"][aria-label="${color}"]`).click();
   await $("button=Create").click();

@@ -64,7 +64,7 @@ impl RoutineError {
             {
                 Self::new(
                     "name-taken",
-                    "This agent already has a routine with this name.",
+                    "This shikigami already has a routine with this name.",
                 )
             }
             rusqlite::Error::SqliteFailure(failure, _)
@@ -77,7 +77,7 @@ impl RoutineError {
     }
 
     fn agent_not_found() -> Self {
-        Self::new("agent-not-found", "This agent no longer exists.")
+        Self::new("agent-not-found", "This shikigami no longer exists.")
     }
 }
 
@@ -275,7 +275,7 @@ pub fn create(
         {
             return Err(RoutineError::new(
                 "too-many-routines",
-                format!("An agent can have at most {ROUTINES_PER_AGENT} routines."),
+                format!("A shikigami can have at most {ROUTINES_PER_AGENT} routines."),
             ));
         }
         let created = now.as_millisecond();

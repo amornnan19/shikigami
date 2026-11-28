@@ -59,20 +59,20 @@ impl AgentError {
     }
 
     pub fn name_taken() -> Self {
-        Self::new("name-taken", "An agent with this name already exists.")
+        Self::new("name-taken", "A shikigami with this name already exists.")
     }
 
     pub fn database(error: impl std::fmt::Display) -> Self {
         Self::new(
             "database-failed",
-            format!("Could not save the agent: {error}"),
+            format!("Could not save the shikigami: {error}"),
         )
     }
 
     fn folder(error: impl std::fmt::Display) -> Self {
         Self::new(
             "folder-failed",
-            format!("Could not make the agent's folder: {error}"),
+            format!("Could not make the shikigami's folder: {error}"),
         )
     }
 }
@@ -168,7 +168,7 @@ fn derive_attention(facts: &Facts) -> Option<Attention> {
     match facts.newest_turn_status {
         Some("interrupted") => Some(Attention {
             code: "last-turn-interrupted",
-            message: "The app closed while the agent was working.".to_owned(),
+            message: "The app closed while the shikigami was working.".to_owned(),
         }),
         Some("failed") => Some(Attention {
             code: "last-turn-failed",
@@ -349,7 +349,7 @@ fn recreate(
     let (name, path) = db
         .with_connection(|connection| store::workspace_of(connection, agent_id))
         .map_err(AgentError::database)?
-        .ok_or_else(|| AgentError::new("not-found", "This agent no longer exists."))?;
+        .ok_or_else(|| AgentError::new("not-found", "This shikigami no longer exists."))?;
     let shared = db
         .with_connection(|connection| store::path_used_by_other(connection, agent_id, &path))
         .map_err(AgentError::database)?;
@@ -379,7 +379,7 @@ fn find(
     list(db, dirs, app)?
         .into_iter()
         .find(|agent| agent.id == agent_id)
-        .ok_or_else(|| AgentError::new("not-found", "This agent no longer exists."))
+        .ok_or_else(|| AgentError::new("not-found", "This shikigami no longer exists."))
 }
 
 fn set_auth_mode(
@@ -393,7 +393,10 @@ fn set_auth_mode(
         .with_connection(|connection| store::set_auth_mode(connection, agent_id, mode))
         .map_err(AgentError::database)?;
     if changed == 0 {
-        return Err(AgentError::new("not-found", "This agent no longer exists."));
+        return Err(AgentError::new(
+            "not-found",
+            "This shikigami no longer exists.",
+        ));
     }
     find(db, dirs, app, agent_id)
 }
@@ -418,7 +421,10 @@ fn update(
         )
     })?;
     if changed == 0 {
-        return Err(AgentError::new("not-found", "This agent no longer exists."));
+        return Err(AgentError::new(
+            "not-found",
+            "This shikigami no longer exists.",
+        ));
     }
     find(db, dirs, app, agent_id)
 }
@@ -427,7 +433,7 @@ fn folder_of(db: &Database, agent_id: &str) -> Result<PathBuf, AgentError> {
     db.with_connection(|connection| store::workspace_of(connection, agent_id))
         .map_err(AgentError::database)?
         .map(|(_, path)| PathBuf::from(path))
-        .ok_or_else(|| AgentError::new("not-found", "This agent no longer exists."))
+        .ok_or_else(|| AgentError::new("not-found", "This shikigami no longer exists."))
 }
 
 #[cfg(not(feature = "e2e"))]
@@ -859,7 +865,7 @@ mod tests {
         assert_eq!(
             error.message,
             format!(
-                "An agent with this name already exists. The folder {} could not be removed.",
+                "A shikigami with this name already exists. The folder {} could not be removed.",
                 folder.display()
             )
         );
@@ -872,10 +878,13 @@ mod tests {
         let folder = fx.workspaces.path().join("gone");
         fs::create_dir(&folder).unwrap();
         let error = discard_folder(&folder, AgentError::name_taken());
-        assert_eq!(error.message, "An agent with this name already exists.");
+        assert_eq!(error.message, "A shikigami with this name already exists.");
         assert!(!folder.exists());
         let missing = discard_folder(&folder, AgentError::name_taken());
-        assert_eq!(missing.message, "An agent with this name already exists.");
+        assert_eq!(
+            missing.message,
+            "A shikigami with this name already exists."
+        );
     }
 
     #[test]
@@ -1012,7 +1021,7 @@ mod tests {
         assert_eq!(interrupted.code, "last-turn-interrupted");
         assert_eq!(
             interrupted.message,
-            "The app closed while the agent was working."
+            "The app closed while the shikigami was working."
         );
         let failed = derive_attention(&Facts {
             newest_turn_status: Some("failed"),
@@ -1359,7 +1368,7 @@ mod tests {
         assert!(outcome.folder_kept);
         assert_eq!(
             outcome.reason.as_deref(),
-            Some("Another agent uses this folder.")
+            Some("Another shikigami uses this folder.")
         );
         assert_eq!(fx.agent_count(), 1);
         assert!(fx
@@ -1387,7 +1396,7 @@ mod tests {
         let outcome = delete_agent_of(&fx, &outer, true, &never_trash).unwrap();
         assert_eq!(
             outcome.reason.as_deref(),
-            Some("Another agent uses this folder.")
+            Some("Another shikigami uses this folder.")
         );
         assert!(nested.is_dir());
     }
@@ -1409,7 +1418,7 @@ mod tests {
         let outcome = delete_agent_of(&fx, &inner, true, &never_trash).unwrap();
         assert_eq!(
             outcome.reason.as_deref(),
-            Some("Another agent uses this folder.")
+            Some("Another shikigami uses this folder.")
         );
         assert!(nested.is_dir());
         assert_eq!(fx.agent_count(), 1);
@@ -1435,7 +1444,7 @@ mod tests {
         share_path(&fx, &first, &second);
         let error = recreate(&fx.db, &fx.dirs(), &APP_AUTH, &second.id).unwrap_err();
         assert_eq!(error.code, "folder-in-use");
-        assert_eq!(error.message, "Another agent uses this folder.");
+        assert_eq!(error.message, "Another shikigami uses this folder.");
         assert!(fx
             .workspaces
             .path()
@@ -1750,7 +1759,7 @@ mod tests {
         for trash in [false, true] {
             let error = delete_agent_of(&fx, &agent, trash, &never_trash).unwrap_err();
             assert_eq!(error.code, "busy");
-            assert_eq!(error.message, "Stop the agent before deleting it.");
+            assert_eq!(error.message, "Stop the shikigami before deleting it.");
         }
         assert_eq!(fx.agent_count(), 1);
         assert_eq!(count_rows(&fx, "turns"), 1);

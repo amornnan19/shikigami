@@ -5,8 +5,8 @@ import { approvalStream } from "../approval-stream";
 import { fakeClaudeApprovals, scriptFakeStream } from "../fake-providers";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
-const agentView = 'section[aria-label="Agent"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const settings = '[role="dialog"]:has(#agent-settings-description)';
 const editor = '[role="dialog"]:has(#routine-editor-description)';
 const card = 'section[aria-label="Approval request"]';
@@ -29,11 +29,11 @@ describe("routine run that needs approval", () => {
         { tool: "Bash", input: { command: "ls -la", description: "List the files in the folder" } },
       ]),
     );
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Watcher");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Watcher");
-    await $('button[aria-label="Agent settings"]').click();
+    await $('button[aria-label="Shikigami settings"]').click();
     await browser.execute(() => {
       document
         .querySelector('[role="dialog"] section[aria-label="Routines"]')

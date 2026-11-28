@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { $, $$, browser, expect } from "@wdio/globals";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const messageBox = 'textarea[aria-label="Message"]';
 const stopButton = 'button[aria-label="Stop"]';
 const queue = 'section[aria-label="Queue"]';
@@ -10,7 +10,7 @@ const waiting = '[aria-label="Queue waiting"]';
 
 describe("a sign-in failure after the provider started", () => {
   it("holds the queued message and shows the sign-in guidance", async () => {
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Signed Out Agent");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Signed Out Agent");

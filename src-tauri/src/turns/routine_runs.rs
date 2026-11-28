@@ -358,7 +358,7 @@ fn an_unavailable_provider_records_the_run_as_failed() {
     assert_eq!(runs[0].1, "failed");
     assert_eq!(
         runs[0].2.as_deref(),
-        Some("This agent's provider is not available.")
+        Some("This shikigami's provider is not available.")
     );
 }
 

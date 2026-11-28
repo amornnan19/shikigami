@@ -161,7 +161,7 @@ pub(crate) fn derive_attention(folder_exists: bool, member_count: usize) -> Opti
     if member_count < MEMBERS_MIN {
         return Some(Attention {
             code: "too-few-members",
-            message: "Add another agent to use this group.".to_owned(),
+            message: "Add another shikigami to use this group.".to_owned(),
         });
     }
     None
@@ -215,14 +215,14 @@ fn check_members(
     if members.len() < MEMBERS_MIN {
         return Err(GroupError::new(
             "members-too-few",
-            "Choose at least two agents.",
+            "Choose at least two shikigami.",
         ));
     }
     for id in &members {
         if !store::agent_exists(connection, id)? {
             return Err(GroupError::new(
                 "member-not-found",
-                "One of the chosen agents no longer exists.",
+                "One of the chosen shikigami no longer exists.",
             ));
         }
     }

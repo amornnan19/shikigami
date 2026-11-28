@@ -10,17 +10,17 @@ import {
 import { pickedFolder } from "../wdio.shared";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const groupView = 'section[aria-label="Group"]';
 const newGroup = '[role="dialog"]:has(#new-group-description)';
 const messageBox = 'textarea[aria-label="Message"]';
 const stopButton = 'button[aria-label="Stop"]';
 const queue = 'section[aria-label="Queue"]';
 const suggestions = '[role="listbox"][aria-label="Members"]';
-const limitNotice = "Hand-off limit reached. Mention an agent to continue.";
+const limitNotice = "Hand-off limit reached. Mention a shikigami to continue.";
 
 async function createAgent(name: string) {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $("button=Create").click();
   await expect($(`${agentView} h2`)).toHaveText(name);

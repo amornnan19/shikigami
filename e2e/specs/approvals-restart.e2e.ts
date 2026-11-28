@@ -2,9 +2,9 @@ import { join } from "node:path";
 import { $, $$, browser, expect } from "@wdio/globals";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
 const groupList = 'section[aria-label="Group chats"]';
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const groupView = 'section[aria-label="Group"]';
 const card = 'section[aria-label="Approval request"]';
 
@@ -39,7 +39,7 @@ describe("approval cards after a restart", () => {
     expect(open).toBe(0);
     await expect($(`${sidebar} [aria-label="Waiting for you"]`)).not.toExist();
     await browser.execute(() => {
-      const scroller = document.querySelector('section[aria-label="Agent"] .overflow-y-auto');
+      const scroller = document.querySelector('section[aria-label="Shikigami"] .overflow-y-auto');
       if (scroller) scroller.scrollTop = scroller.scrollHeight;
     });
     await browser.saveScreenshot(join(artifacts, "approvals-after-restart.png"));

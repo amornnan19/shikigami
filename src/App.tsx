@@ -82,7 +82,7 @@ function Workspace() {
     setSelectedId(null);
     setNotice(
       askedForTrash && outcome.folderKept
-        ? `The agent was deleted, but its folder was not moved to the Trash. ${outcome.reason ?? ""}`.trim()
+        ? `The shikigami was deleted, but its folder was not moved to the Trash. ${outcome.reason ?? ""}`.trim()
         : null,
     );
   }
@@ -116,9 +116,9 @@ function Workspace() {
         <main className="flex flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-6">
           <div className="flex flex-col items-center gap-2">
             <h2 className="text-4xl font-semibold">Shikigami</h2>
-            <p className="text-muted-foreground">Coding agents on your Mac.</p>
+            <p className="text-muted-foreground">Coding shikigami on your Mac.</p>
           </div>
-          {agents.isError && <p role="alert">Could not load agents.</p>}
+          {agents.isError && <p role="alert">Could not load shikigami.</p>}
           {groups.isError && <p role="alert">Could not load group chats.</p>}
           {notice && (
             <p role="status" className="max-w-md text-center text-sm text-amber-800">

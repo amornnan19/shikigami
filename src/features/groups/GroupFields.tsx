@@ -40,7 +40,7 @@ export function MembersField({
       <legend className="text-sm font-medium">Members</legend>
       <ul className="flex max-h-40 flex-col gap-1 overflow-y-auto rounded-md border border-border p-2">
         {agents.length === 0 && (
-          <li className="text-sm text-muted-foreground">Create agents first.</li>
+          <li className="text-sm text-muted-foreground">Create shikigami first.</li>
         )}
         {agents.map((agent) => (
           <li key={agent.id}>

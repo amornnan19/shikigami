@@ -2,12 +2,12 @@ import { join } from "node:path";
 import { $, browser, expect } from "@wdio/globals";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const messageBox = 'textarea[aria-label="Message"]';
 
 describe("a provider that goes silent", () => {
   it("ends the turn with the stall message", async () => {
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Quiet Agent");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Quiet Agent");
@@ -19,7 +19,7 @@ describe("a provider that goes silent", () => {
       { wait: 30000 },
     );
     await expect($(messageBox)).toHaveAttribute("placeholder", "Message", { wait: 10000 });
-    await expect($('aside[aria-label="Agents"] [aria-label="Needs attention"]')).toBeExisting();
+    await expect($('aside[aria-label="Shikigami"] [aria-label="Needs attention"]')).toBeExisting();
     await browser.saveScreenshot(join(artifacts, "recovery-stalled.png"));
   });
 

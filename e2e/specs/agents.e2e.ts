@@ -6,7 +6,7 @@ import { workspacesRoot } from "../wdio.shared";
 const artifacts = join(import.meta.dirname, "..", "artifacts");
 
 async function openDialog() {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await expect($('[role="dialog"]')).toBeDisplayed();
 }
 
@@ -18,11 +18,11 @@ describe("agents", () => {
     await browser.saveScreenshot(join(artifacts, "agents-dialog.png"));
     await $("button=Create").click();
 
-    const row = $('aside[aria-label="Agents"] li:nth-child(1) button');
+    const row = $('aside[aria-label="Shikigami"] li:nth-child(1) button');
     await expect(row).toHaveText(expect.stringContaining("Test Agent"));
     await expect(row).toHaveAttribute("aria-current", "true");
-    await expect($('section[aria-label="Agent"] h2')).toHaveText("Test Agent");
-    await expect($('section[aria-label="Agent"]')).toHaveText(
+    await expect($('section[aria-label="Shikigami"] h2')).toHaveText("Test Agent");
+    await expect($('section[aria-label="Shikigami"]')).toHaveText(
       expect.stringContaining("No messages yet."),
     );
     await browser.saveScreenshot(join(artifacts, "agents-list.png"));
@@ -43,7 +43,7 @@ describe("agents", () => {
     await $("button=Cancel").click();
     await expect($('[role="dialog"]')).not.toBeDisplayed();
     expect(existsSync(join(workspacesRoot, "test-agent-2"))).toBe(false);
-    await expect($$('aside[aria-label="Agents"] li')).toBeElementsArrayOfSize(1);
+    await expect($$('aside[aria-label="Shikigami"] li')).toBeElementsArrayOfSize(1);
   });
 
   it("explains an invalid name under the field as soon as it is typed", async () => {

@@ -5,7 +5,7 @@ use super::{enqueue_at, AccessLevel, EntryKind, Origin};
 use crate::groups::{self, mentions};
 
 pub const MAX_TURNS: i64 = 8;
-pub const LIMIT_NOTICE: &str = "Hand-off limit reached. Mention an agent to continue.";
+pub const LIMIT_NOTICE: &str = "Hand-off limit reached. Mention a shikigami to continue.";
 const PING_PONG_RUN: usize = 3;
 
 #[derive(Debug, Clone, PartialEq, Eq)]

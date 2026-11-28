@@ -5,8 +5,8 @@ import { fakeClaudeInvocations } from "../fake-providers";
 import { revealLog, trashDir, workspacesRoot } from "../wdio.shared";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
-const agentView = 'section[aria-label="Agent"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const settings = '[role="dialog"]:has(#agent-settings-description)';
 const confirm = '[role="dialog"]:has(#delete-agent-description)';
 const instructions = `${settings} textarea[aria-label="Instructions"]`;
@@ -14,7 +14,7 @@ const messageBox = 'textarea[aria-label="Message"]';
 const stopButton = 'button[aria-label="Stop"]';
 
 async function createAgent(name: string) {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $("button=Create").click();
   await expect($(`${agentView} h2`)).toHaveText(name);
@@ -26,7 +26,7 @@ async function selectAgent(name: string) {
 }
 
 async function openSettings() {
-  await $('button[aria-label="Agent settings"]').click();
+  await $('button[aria-label="Shikigami settings"]').click();
 }
 
 async function closeSettings() {
@@ -143,7 +143,7 @@ describe("agent settings", () => {
   it("deletes without the checkbox and keeps the folder", async () => {
     await openSettings();
     await scrollSettingsTo("Delete");
-    await $("button=Delete agent").click();
+    await $("button=Delete shikigami").click();
     await expect($(confirm)).toHaveText(expect.stringContaining("Delete Renamed Agent?"));
     await expect($(confirm)).toHaveText(
       expect.stringContaining("Its conversation is removed from Shikigami."),
@@ -162,7 +162,7 @@ describe("agent settings", () => {
     await selectAgent("Other");
     await openSettings();
     await scrollSettingsTo("Delete");
-    await $("button=Delete agent").click();
+    await $("button=Delete shikigami").click();
     await $(`${confirm} input[type="checkbox"]`).click();
     await expect($(confirm)).toHaveText(
       expect.stringContaining(`Also move the folder ${join(workspacesRoot, "other")} to the Trash`),
@@ -183,17 +183,17 @@ describe("agent settings", () => {
     await expect($(stopButton)).toBeEnabled({ wait: 15000 });
     await openSettings();
     await scrollSettingsTo("Delete");
-    await expect($("button=Delete agent")).toBeDisabled();
-    await expect($("#delete-hint")).toHaveText("Stop the agent before deleting it.");
+    await expect($("button=Delete shikigami")).toBeDisabled();
+    await expect($("#delete-hint")).toHaveText("Stop the shikigami before deleting it.");
     await browser.saveScreenshot(join(artifacts, "settings-delete-busy.png"));
     await closeSettings();
     await $(stopButton).click();
     await expect($(messageBox)).toHaveAttribute("placeholder", "Message", { wait: 5000 });
     await openSettings();
     await scrollSettingsTo("Delete");
-    await expect($("button=Delete agent")).toBeEnabled();
+    await expect($("button=Delete shikigami")).toBeEnabled();
     await expect($("#delete-hint")).not.toExist();
-    await $("button=Delete agent").click();
+    await $("button=Delete shikigami").click();
     await $(confirm).$("button=Delete").click();
     await expect($$(`${sidebar} li`)).toBeElementsArrayOfSize(0);
     expect(existsSync(join(workspacesRoot, "busy", "CLAUDE.md"))).toBe(true);

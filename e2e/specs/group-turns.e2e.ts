@@ -11,9 +11,9 @@ import {
 import { pickedFolder, workspacesRoot } from "../wdio.shared";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
 const groupList = 'section[aria-label="Group chats"]';
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const groupView = 'section[aria-label="Group"]';
 const newGroup = '[role="dialog"]:has(#new-group-description)';
 const messageBox = 'textarea[aria-label="Message"]';
@@ -21,7 +21,7 @@ const stopButton = 'button[aria-label="Stop"]';
 const queue = 'section[aria-label="Queue"]';
 
 async function createAgent(name: string) {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $("button=Create").click();
   await expect($(`${agentView} h2`)).toHaveText(name);

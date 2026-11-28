@@ -3,7 +3,7 @@ import { $, $$, browser, expect } from "@wdio/globals";
 import { setFakeClock } from "../fake-clock";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const settings = '[role="dialog"]:has(#agent-settings-description)';
 const editor = '[role="dialog"]:has(#routine-editor-description)';
 const confirm = '[role="dialog"]:has(#delete-routine-description)';
@@ -32,7 +32,7 @@ async function scrollToRoutines() {
 }
 
 async function openRoutines() {
-  await $('button[aria-label="Agent settings"]').click();
+  await $('button[aria-label="Shikigami settings"]').click();
   await scrollToRoutines();
 }
 
@@ -56,14 +56,14 @@ async function addRoutine(name: string, task: string, once?: { date: string; tim
 
 async function scrollChatToEnd() {
   await browser.execute(() => {
-    const scroller = document.querySelector('section[aria-label="Agent"] .overflow-y-auto');
+    const scroller = document.querySelector('section[aria-label="Shikigami"] .overflow-y-auto');
     if (scroller) scroller.scrollTop = scroller.scrollHeight;
   });
 }
 
 describe("routine runs", () => {
   before(async () => {
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Runner");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Runner");

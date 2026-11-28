@@ -153,8 +153,8 @@ function RemoveApiKey({ provider }: { provider: string }) {
           <DialogHeader>
             <DialogTitle>Remove API key</DialogTitle>
             <DialogDescription>
-              Remove the saved API key? Agents that sign in with an API key will fail until you add
-              one or switch them to your Claude subscription.
+              Remove the saved API key? Shikigami that sign in with an API key will fail until you
+              add one or switch them to your Claude subscription.
             </DialogDescription>
           </DialogHeader>
           {error && (

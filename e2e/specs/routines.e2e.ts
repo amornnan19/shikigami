@@ -2,8 +2,8 @@ import { join } from "node:path";
 import { $, $$, browser, expect } from "@wdio/globals";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
-const agentView = 'section[aria-label="Agent"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const settings = '[role="dialog"]:has(#agent-settings-description)';
 const editor = '[role="dialog"]:has(#routine-editor-description)';
 const confirm = '[role="dialog"]:has(#delete-routine-description)';
@@ -31,7 +31,7 @@ async function scrollToRoutines() {
 }
 
 async function openRoutines() {
-  await $('button[aria-label="Agent settings"]').click();
+  await $('button[aria-label="Shikigami settings"]').click();
   await scrollToRoutines();
 }
 
@@ -41,7 +41,7 @@ function row(name: string) {
 
 describe("routines", () => {
   before(async () => {
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Routiner");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Routiner");
@@ -50,7 +50,7 @@ describe("routines", () => {
 
   it("starts with an empty list", async () => {
     await expect($(settings)).toHaveText(
-      expect.stringContaining("This agent has no routines yet."),
+      expect.stringContaining("This shikigami has no routines yet."),
     );
     await browser.saveScreenshot(join(artifacts, "routines-empty.png"));
   });
@@ -65,7 +65,7 @@ describe("routines", () => {
       ),
     );
     await expect($("#routine-api-key-notice")).toHaveText(
-      "Routines run without you. Anthropic expects heavy automated use to use an API key. Consider switching this agent to an API key. Change sign-in",
+      "Routines run without you. Anthropic expects heavy automated use to use an API key. Consider switching this shikigami to an API key. Change sign-in",
     );
     await $("#routine-api-key-notice").scrollIntoView({ block: "end" });
     await browser.saveScreenshot(join(artifacts, "routines-editor-notice.png"));
@@ -133,7 +133,7 @@ describe("routines", () => {
     await $("#routine-task").setValue("Something else");
     await $("button=Save routine").click();
     await expect($("#routine-name-error")).toHaveText(
-      "This agent already has a routine with this name.",
+      "This shikigami already has a routine with this name.",
     );
     await browser.saveScreenshot(join(artifacts, "routines-name-taken.png"));
   });
@@ -182,14 +182,14 @@ describe("routines", () => {
   it("keeps routines per agent", async () => {
     await browser.keys("Escape");
     await expect($(settings)).not.toExist();
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Other");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Other");
     await openRoutines();
     await expect($$(`${settings} li[data-routine]`)).toBeElementsArrayOfSize(0);
     await expect($(settings)).toHaveText(
-      expect.stringContaining("This agent has no routines yet."),
+      expect.stringContaining("This shikigami has no routines yet."),
     );
     await browser.keys("Escape");
     await $(sidebar).$("button*=Routiner").click();

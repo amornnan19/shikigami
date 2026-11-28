@@ -192,11 +192,11 @@ function DeleteSection({
           disabled={running}
           onClick={() => setConfirming(true)}
         >
-          Delete agent
+          Delete shikigami
         </Button>
         {running && (
           <span id="delete-hint" className="text-sm text-muted-foreground">
-            Stop the agent before deleting it.
+            Stop the shikigami before deleting it.
           </span>
         )}
       </div>
@@ -238,7 +238,7 @@ export function AgentSettingsDialog({
         className="max-h-[90vh] max-w-2xl overflow-y-auto"
       >
         <DialogHeader>
-          <DialogTitle>Agent settings</DialogTitle>
+          <DialogTitle>Shikigami settings</DialogTitle>
           <DialogDescription id="agent-settings-description">
             Changes keep the conversation and the folder.
           </DialogDescription>

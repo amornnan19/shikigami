@@ -33,7 +33,7 @@ export function ResumeBar({
     >
       <p className="min-w-0 flex-1">
         {interrupted
-          ? `The app closed while the agent was working. ${waiting} Send a message or press Resume to continue.`
+          ? `The app closed while the shikigami was working. ${waiting} Send a message or press Resume to continue.`
           : waiting}
         {resume.isError && (
           <span className="ml-2 text-red-600">{asAgentError(resume.error).message}</span>
