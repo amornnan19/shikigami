@@ -104,6 +104,9 @@
   --m-dur-bow: 4800ms;
   --m-dur-crumple: 4800ms;
   --m-dur-sway: 5600ms;
+  /* Opening (v7): plays once on a cold launch. */
+  --m-dur-open: 2500ms;
+  --m-dur-open-reduce: 300ms;
   --m-ease-paper: cubic-bezier(.37, 0, .63, 1);
   --m-ease-settle: cubic-bezier(.33, 1, .68, 1);
   --m-ease-ink: cubic-bezier(.12, .6, .3, 1);
@@ -535,6 +538,66 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
 @media (max-width: 640px) { .log li { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; } }
 
 .foot { padding-block: var(--s-6) var(--s-7); font-size: 13px; color: var(--ink-muted); border-top: 1px solid var(--line); }
+
+/* Opening animation (v6 draft, issue #115). Its own controls; only approved tokens and motifs. */
+#opening { border-top: 1px solid var(--line); scroll-margin-top: 112px; }
+.op-head { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.op-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: var(--s-3); }
+.op-time { font: 12px var(--f-mono); color: var(--ink-muted); font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap; }
+.op-scrub { display: block; width: 100%; margin: 0; accent-color: var(--ink); }
+.op-beats { display: flex; gap: 4px; margin: 6px 0 var(--s-4); }
+.op-beat { flex: var(--w) 1 0px; min-width: 0; display: grid; gap: 2px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--paper-sunk); border: 0; border-top: 2px solid var(--line-strong); border-radius: 0 0 var(--r-2) var(--r-2); padding: 7px 9px 8px; }
+.op-beat b { font: 700 12.5px/1.3 var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.op-beat span { font: 11.5px/1.3 var(--f-mono); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.op-beat:hover { background: var(--wash); }
+.op-beat[aria-pressed="true"] { background: var(--paper-raised); border-top-color: var(--ink); box-shadow: var(--e1); }
+.op-beat:disabled { opacity: .45; cursor: default; }
+@media (max-width: 720px) { .op-beats { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); } .op-beat { border-radius: var(--r-2); } }
+.op-fit { overflow-x: auto; border-radius: 12px; }
+.op-fit.scaled { overflow: hidden; position: relative; }
+.op-fit.scaled .op-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.op-under { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--ink-muted); }
+.op-status { color: var(--ink); }
+.op-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); margin-top: var(--s-6); }
+@media (max-width: 860px) { .op-notes { grid-template-columns: 1fr; } }
+.op-notes h3 { font-size: 17px; font-weight: 600; margin-bottom: var(--s-3); }
+.op-notes ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; max-width: 66ch; }
+
+.op-stage { position: relative; width: 1280px; height: 800px; border-radius: 12px; overflow: hidden; box-shadow: var(--e3);
+  background: var(--paper-sunk); cursor: pointer; isolation: isolate; font-size: 14px; line-height: 22px; }
+.op-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.op-app, .op-skip, .op-sheet, .op-paper, .op-still { position: absolute; inset: 0; }
+.op-app .win { box-shadow: none; border-radius: 0; }
+.op-sheet { background: var(--paper-sunk); transform-origin: 50% 0; }
+.op-paper { background: var(--paper) var(--grain-img); }
+.op-fibres { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; overflow: visible; }
+.op-fibres path { fill: none; stroke: var(--edge); stroke-width: .8; stroke-linecap: round; opacity: .45; }
+.op-fibres path.thick { stroke-width: 1.3; }
+.op-glint { position: absolute; left: 0; top: 0; width: 520px; height: 800px; overflow: hidden;
+  background: linear-gradient(100deg, transparent 15%, color-mix(in oklab, var(--op-glint, var(--paper-raised)) 55%, transparent) 50%, transparent 85%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 38%, black 62%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 38%, black 62%, transparent); }
+.op-glint .op-fibres path { stroke: var(--op-glint, var(--paper-raised)); stroke-width: 1.1; opacity: .95; }
+.op-glint .op-fibres path.thick { stroke-width: 1.6; }
+@supports (color: oklch(from red l c h)) { .op-stage { --op-glint: oklch(from var(--paper) calc(l + .1) calc(c * .7) h); } }
+.op-brush { position: absolute; left: 310px; top: 395px; width: 660px; height: 70px; overflow: visible; }
+.op-ink, .op-bleed { fill: var(--ink); }
+.op-bleed { transform-box: fill-box; transform-origin: center; }
+.op-dry { fill: none; stroke: var(--paper); stroke-linecap: round; opacity: .8; }
+.op-fig { position: absolute; left: 584px; top: 276px; width: 112.5px; height: 150px; transform-origin: 56.25px 145.3px; color: var(--c, var(--a-ai)); }
+.op-fig svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 0 var(--edge)); }
+.op-cut { fill: none; stroke: var(--ink); stroke-width: .4; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.op-wm { position: absolute; left: 0; right: 0; top: 466px; display: flex; justify-content: center; align-items: center; gap: 18px; color: var(--ink); }
+.op-sealbox { position: relative; width: 60px; height: 60px; flex: none; }
+.op-seal { position: absolute; inset: 0; display: block; width: 60px; height: 60px; }
+.op-ring { position: absolute; inset: 0; border: 1.5px solid var(--shu); border-radius: 13%; }
+.op-halo { position: absolute; left: -10px; top: -10px; width: 80px; height: 80px; overflow: visible; }
+.op-words { display: grid; gap: 8px; }
+.op-words .k { font: 800 52px/1 var(--f-display); letter-spacing: .02em; }
+.op-words .l { font: 600 26px/1 var(--f-display); letter-spacing: .01em; }
+.op-still { background: var(--paper) var(--grain-img); }
+.op-lights { position: absolute; left: 10px; top: 0; z-index: 3; pointer-events: none; }
 </style>
 
 <!-- Shared shapes. Hidden with zero size, not display:none, so the fold gradient still renders. -->
@@ -564,7 +627,7 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
   <div class="wrap r1">
     <div class="mini-mark"><svg aria-hidden="true"><use href="#seal"/></svg><span>式神 Shikigami</span><span class="job">Washi design direction</span></div>
     <div class="hside">
-      <span class="meta">v5 · 28 Nov 2026 · Approved</span>
+      <span class="meta">v7 · 29 Nov 2026 · Approved</span>
       <div class="seg" role="group" aria-label="Page theme">
         <button type="button" id="th-light" data-set="light" aria-pressed="false">Light</button>
         <button type="button" id="th-dark" data-set="dark" aria-pressed="false">Dark</button>
@@ -620,8 +683,8 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
         <dl class="facts">
           <div><dt>Goal</dt><dd>One visual direction for the Shikigami desktop app, concrete enough to build the theme, the main window and the agent figure from it.</dd></div>
           <div><dt>Builds on</dt><dd>Shikigami as built so far (Tauri 2, React, shadcn/ui on Radix, Tailwind). Token names are written to become CSS custom properties in the app theme.</dd></div>
-          <div><dt>Status</dt><dd>Approved by the user in v5. Every open question is decided.</dd></div>
-          <div><dt>Where to look</dt><dd>Design system for tokens and the export block, Motion for the animated figure, Decisions for what was settled and why.</dd></div>
+          <div><dt>Status</dt><dd>Approved by the user in v7, including the opening animation (issue #115). Every open question is decided. <button type="button" class="linkbtn" id="op-jump">Open the opening animation</button></dd></div>
+          <div><dt>Where to look</dt><dd>Design system for tokens and the export block, Motion for the animated figure and, at the end, the opening animation. Decisions for what was settled and why.</dd></div>
         </dl>
       </div>
     </section>
@@ -727,7 +790,7 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
       <div class="wrap">
         <div class="sec-head">
           <h2 id="mot-h">Motion</h2>
-          <p>New in v4. Every duration and easing the Motion tab uses, by name. Values are read from the live tokens; bars are to scale against the longest loop.</p>
+          <p>New in v4; the two opening durations were added in v7. Every duration and easing the Motion tab uses, by name. Values are read from the live tokens; bars are to scale against the longest loop.</p>
         </div>
         <div class="mot-grid">
           <div><h3>Durations</h3><div class="dur-list" id="dur-list"></div></div>
@@ -741,6 +804,7 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
           <li><b>No jumps.</b> Entering a state eases from the current pose over <code>--m-dur-settle</code> with <code>--m-ease-settle</code>.</li>
           <li><b>CSS, SVG and the Web Animations API only.</b> No video, GIF or animation runtime.</li>
           <li><b>Reduce motion.</b> When macOS Reduce motion is on, every loop stops and each state holds a still pose; the marks stay as still ink so the state still reads.</li>
+          <li><b>The opening is the one exception (v7).</b> On a cold launch the sheet, the brush stroke and the vermilion seal move, once, for <code>--m-dur-open</code>. Everywhere else the rules above hold.</li>
         </ul>
       </div>
     </section>
@@ -935,6 +999,138 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
         </div>
       </section>
     </div>
+
+    <!-- Opening animation: v6 draft in review (issue #115). Outside #mroot, so the bar at the top does not drive it. -->
+    <section class="band" id="opening" aria-labelledby="op-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="op-head"><h2 id="op-h">Opening animation</h2><span class="tag">Approved · v7 · issue #115</span></div>
+          <p>What a cold launch shows before the main window is ready: about 2.5 seconds on one sheet of washi, in five beats, then the sheet lifts away and the window is underneath. The prototype is the whole 1280 × 800 window, scaled to fit. It has its own controls below; the bar at the top of this tab drives only the sections above.</p>
+          <p class="os-note" id="op-os-note" hidden>Your Mac has Reduce motion turned on, so this preview starts with the Reduce motion version.</p>
+        </div>
+
+        <div class="op-ctl" role="group" aria-label="Opening animation playback">
+          <button type="button" class="cbtn" id="op-play" aria-label="Play"><svg viewBox="0 0 10 10" aria-hidden="true"><path id="op-play-ico" d="M2 1l7 4-7 4z" fill="currentColor"/></svg><span id="op-play-txt">Play</span></button>
+          <button type="button" class="cbtn" id="op-replay"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5A3.5 3.5 0 1 1 1.6 5.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5 0v3.2L7 1.6z" fill="currentColor"/></svg>Replay</button>
+          <button type="button" class="cbtn" id="op-skipbtn"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1.5l4 3.5-4 3.5zM5 1.5l4 3.5-4 3.5z" fill="currentColor"/></svg>Skip</button>
+          <div class="seg sm" role="group" aria-label="Opening speed">
+            <button type="button" id="op-sp-05" data-op-rate="0.5" aria-pressed="false">0.5×</button>
+            <button type="button" id="op-sp-1" data-op-rate="1" aria-pressed="true">1×</button>
+            <button type="button" id="op-sp-2" data-op-rate="2" aria-pressed="false">2×</button>
+          </div>
+          <button type="button" class="cbtn switch" id="op-reduce" aria-pressed="false"><i aria-hidden="true"></i>Reduce motion</button>
+          <div class="seg sm" role="group" aria-label="Prototype theme">
+            <button type="button" id="op-th-page" data-op-theme="page" aria-pressed="true">Page theme</button>
+            <button type="button" id="op-th-light" data-op-theme="light" aria-pressed="false">Light</button>
+            <button type="button" id="op-th-dark" data-op-theme="dark" aria-pressed="false">Dark</button>
+          </div>
+          <span class="op-time" id="op-time">2.10 s / 2.50 s</span>
+        </div>
+        <input type="range" class="op-scrub" id="op-scrub" min="0" max="2500" step="5" value="2095" aria-label="Playhead">
+        <div class="op-beats" role="group" aria-label="Step to a beat">
+          <button type="button" class="op-beat" id="op-beat-1" style="--w:600" aria-pressed="false"><b>1 · Paper</b><span>0–650 ms</span></button>
+          <button type="button" class="op-beat" id="op-beat-2" style="--w:500" aria-pressed="false"><b>2 · Brush</b><span>600–1200 ms</span></button>
+          <button type="button" class="op-beat" id="op-beat-3" style="--w:700" aria-pressed="false"><b>3 · Hitogata</b><span>1100–1860 ms</span></button>
+          <button type="button" class="op-beat" id="op-beat-4" style="--w:300" aria-pressed="true"><b>4 · Seal</b><span>1800–2150 ms</span></button>
+          <button type="button" class="op-beat" id="op-beat-5" style="--w:400" aria-pressed="false"><b>5 · Lift</b><span>2100–2500 ms</span></button>
+        </div>
+
+        <div class="mock-bar">
+          <span id="op-scale">1280 × 800</span>
+          <button type="button" class="linkbtn" id="op-scale-toggle">View at 100%</button>
+        </div>
+        <div class="op-fit" id="op-fit">
+          <div class="op-stage" id="op-stage" tabindex="0" role="group" aria-roledescription="prototype" aria-label="Opening animation at 1280 by 800. Click it, or press a key while it has focus, to skip.">
+            <div class="op-app" id="op-app"></div>
+            <div class="op-skip" id="op-skip">
+              <div class="op-sheet" id="op-sheet">
+                <div class="op-paper" id="op-paper">
+                  <svg class="op-fibres" id="op-fibres" viewBox="0 0 1280 800" aria-hidden="true"></svg>
+                  <div class="op-glint" id="op-glint" aria-hidden="true"><svg class="op-fibres" id="op-fibres-lit" viewBox="0 0 1280 800"></svg></div>
+                </div>
+                <svg class="op-brush" id="op-brush" viewBox="310 395 660 70" aria-hidden="true">
+                  <defs>
+                    <filter id="op-rough" x="-2%" y="-40%" width="104%" height="180%">
+                      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="11" result="n"/>
+                      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+                    </filter>
+                    <filter id="op-bleed-f" x="-4%" y="-80%" width="108%" height="260%">
+                      <feMorphology in="SourceGraphic" operator="dilate" radius="2.5" result="d"/>
+                      <feTurbulence type="fractalNoise" baseFrequency=".9 .25" numOctaves="2" seed="4" result="n"/>
+                      <feDisplacementMap in="d" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="m"/>
+                      <feGaussianBlur in="m" stdDeviation="1.8"/>
+                    </filter>
+                  </defs>
+                  <path class="op-bleed" id="op-bleed" filter="url(#op-bleed-f)" d="M318 430C322 419 338 416 356 419C450 425 560 421 660 420C760 419 860 418 930 421C946 422 958 424 962 427C950 430 936 431 920 432C840 434 760 434 660 434C560 435 450 440 360 441C336 442 320 438 318 430Z"/>
+                  <path class="op-ink" filter="url(#op-rough)" d="M318 430C322 419 338 416 356 419C450 425 560 421 660 420C760 419 860 418 930 421C946 422 958 424 962 427C950 430 936 431 920 432C840 434 760 434 660 434C560 435 450 440 360 441C336 442 320 438 318 430Z"/>
+                  <path class="op-dry" stroke-width=".9" d="M690 425.5C770 425 850 424.2 925 424.6"/>
+                  <path class="op-dry" stroke-width="1.1" d="M650 430.2C740 430.5 820 430.8 905 430.6"/>
+                  <path class="op-dry" stroke-width=".7" d="M770 427.8C830 427.4 880 427.4 940 427.2"/>
+                </svg>
+                <div class="op-fig" id="op-k3" style="--c:var(--a-fuji)"><svg viewBox="0 0 48 64" aria-hidden="true"><use href="#hg"/></svg></div>
+                <div class="op-fig" id="op-k4" style="--c:var(--a-sabi)"><svg viewBox="0 0 48 64" aria-hidden="true"><use href="#hg"/></svg></div>
+                <div class="op-fig" id="op-k1" style="--c:var(--a-matcha)"><svg viewBox="0 0 48 64" aria-hidden="true"><use href="#hg"/></svg></div>
+                <div class="op-fig" id="op-k2" style="--c:var(--a-kincha)"><svg viewBox="0 0 48 64" aria-hidden="true"><use href="#hg"/></svg></div>
+                <div class="op-fig" id="op-hero"><svg viewBox="0 0 48 64" aria-hidden="true"><g id="op-hero-fill"><use href="#hg"/></g><path class="op-cut" id="op-cut" pathLength="100" d=""/></svg></div>
+                <div class="op-wm">
+                  <span class="op-sealbox">
+                    <svg class="op-halo" id="op-halo" viewBox="0 0 80 80" aria-hidden="true"><defs><filter id="op-spread" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceGraphic" operator="dilate" radius="1.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="d" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="m"/><feGaussianBlur in="m" stdDeviation="1.4"/></filter></defs><rect x="10" y="10" width="60" height="60" rx="8" filter="url(#op-spread)" style="fill:var(--shu)"/></svg>
+                    <span class="op-ring" id="op-ring"></span>
+                    <svg class="op-seal" id="op-seal" viewBox="0 0 40 40" aria-hidden="true"><use href="#seal"/></svg>
+                  </span>
+                  <span class="op-words" id="op-words"><span class="k">式神</span><span class="l">Shikigami</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="op-still" id="op-still" hidden>
+              <div class="op-wm">
+                <span class="op-sealbox"><svg class="op-seal" viewBox="0 0 40 40" aria-hidden="true"><use href="#seal"/></svg></span>
+                <span class="op-words"><span class="k">式神</span><span class="l">Shikigami</span></span>
+              </div>
+            </div>
+            <div class="lights op-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="op-under"><span class="op-status" id="op-status" aria-live="polite">Paused · beat 4 of 5, Seal.</span><span>Click the window, or press a key while it has focus, to skip as you would in the app.</span></div>
+
+        <div class="tbl-wrap">
+          <table class="spec">
+            <thead><tr><th>Beat</th><th>What happens</th><th>Start–end</th><th>Easing</th><th>If skipped here</th></tr></thead>
+            <tbody>
+              <tr><td>1 · Paper</td><td>Warm washi fades in over the window's plain ground. A band of light crosses the sheet and the long kozo fibres catch it as it passes.</td><td><code>0–650 ms</code><code>fade 0–450</code><code>light 150–650</code></td><td><code>--m-ease-settle</code><code>--m-ease-paper</code></td><td>The sheet lifts away as it is; no stroke, figure or seal is drawn.</td></tr>
+              <tr><td>2 · Brush</td><td>One sumi stroke sweeps left to right, heavy where the brush lands and dry at the tail. Ink then bleeds a little into the fibres around it.</td><td><code>600–1200 ms</code><code>sweep 600–1000</code><code>bleed 800–1200</code></td><td><code>--m-ease-ink</code><code>--m-ease-settle</code></td><td>The stroke stops where it is and lifts with the sheet.</td></tr>
+              <tr><td>3 · Hitogata</td><td>A cut line traces a figure lying on the sheet. The cut piece takes the ai colour, folds up at the feet and stands on the stroke. Four smaller figures, one per agent colour, peel off behind it and drift aside.</td><td><code>1100–1860 ms</code><code>cut 1100–1350</code><code>stand 1300–1600</code><code>split 1560–1860</code></td><td><code>--m-ease-paper</code><code>--m-ease-settle</code></td><td>The figures stop mid-move and lift with the sheet; they do not finish standing.</td></tr>
+              <tr><td>4 · Seal</td><td>The vermilion seal comes down beside the wordmark, presses in a little and springs back. A ring of ink spreads from its edge, and 式神 Shikigami prints in at the moment of contact. If the app is not ready yet, the sheet holds here, still, until it is.</td><td><code>1800–2150 ms</code><code>descent 1800–1900</code><code>press 1900–1980</code><code>spread 1900–2150</code></td><td><code>--m-ease-lift</code><code>--m-ease-settle</code><code>--m-ease-ink</code></td><td>Seal and wordmark lift with the sheet as they are.</td></tr>
+              <tr><td>5 · Lift</td><td>The whole sheet lifts toward you from its lower edge and fades, and the main window shows underneath, ready to use.</td><td><code>2100–2500 ms</code><code>or 400 ms from ready</code></td><td><code>--m-ease-lift</code></td><td>The lift is under way; Skip finishes it in what is left, at most 200 ms.</td></tr>
+              <tr><td>Skip</td><td>A click anywhere or any key, at any point before the end, including while the sheet holds for the app to be ready. Everything stops where it is and the sheet lifts away. The click or key does not reach the window.</td><td><code data-tok="--m-dur-stroke"></code></td><td><code>--m-ease-lift</code></td><td>Not applicable</td></tr>
+              <tr><td>Reduce motion</td><td>The still wordmark on paper, then a plain fade to the window. No stroke, figures, stamp or lift.</td><td><code data-tok="--m-dur-open-reduce"></code></td><td><code>--m-ease-paper</code></td><td>The fade ends at once.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="op-notes">
+          <div>
+            <h3>In the app</h3>
+            <ul>
+              <li>Plays on a cold launch only: the first window after Shikigami starts. Reopening a window, waking the Mac or switching chats shows no opening.</li>
+              <li>The sheet is a layer over the real main window, which is already rendered underneath. Nothing reaches the window until the sheet has lifted.</li>
+              <li>A click anywhere or any key skips. The key is not typed into the composer.</li>
+              <li>With macOS Reduce motion on, the app shows only the fade of the still wordmark, <code>--m-dur-open-reduce</code> (300ms).</li>
+              <li>Built like the rest of the motion, from CSS, SVG and the Web Animations API, as one <code>--m-dur-open</code> (2500ms) timeline, so a skip stops every part at the same moment.</li>
+              <li>The four smaller figures use the agent colours in a fixed order (fuji, matcha, kincha, sabi), not the colours of the user's own shikigami.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Decided in v7</h3>
+            <ul>
+              <li><b>The opening is the one exception.</b> The sheet, the stroke and the vermilion seal move here, once per cold launch. Everywhere else, only the shikigami moves and vermilion moves only when you are needed.</li>
+              <li><b>The sheet waits for the app.</b> If the app is not ready at 2.1 s, the sheet holds on the stamped wordmark until it is, then lifts. A click or key still skips during the hold.</li>
+              <li><b>Two new tokens.</b> <code>--m-dur-open</code> 2500ms and <code>--m-dur-open-reduce</code> 300ms are in Design system and in Tokens for code. Skip reuses <code>--m-dur-stroke</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- ============ Decisions ============ -->
@@ -954,6 +1150,9 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
           <li><span class="v">v5</span><span class="d"><b>Sidebar avatars are 32 px.</b><span>At 32 px the figure's motion reads; the Screens mock and the component sheet now use it.</span><span class="rej">Ruled out: keeping 24 px with a still figure and only the ripple.</span></span></li>
           <li><span class="v">v5</span><span class="d"><b>Done and Failed do not play when that chat is off screen.</b><span>The sidebar row shows the state instead, so nothing moves where you are not looking.</span><span class="rej">Ruled out: playing anyway, or saving the gesture to play when you open the chat.</span></span></li>
           <li><span class="v">v5</span><span class="d"><b>The chat-header avatar animates.</b><span>It is the avatar you are watching while the shikigami works.</span><span class="rej">Ruled out: a still header avatar, with motion only in the sidebar and the author row.</span></span></li>
+          <li><span class="v">v7</span><span class="d"><b>The opening is the one exception to the motion rules.</b><span>The sheet, the stroke and the vermilion seal move once, on a cold launch, as the app mark arriving. Everywhere else only the shikigami moves and vermilion moves only when you are needed.</span><span class="rej">Ruled out: an opening of the figure alone with a still seal, and loosening the rules for the rest of the app.</span></span></li>
+          <li><span class="v">v7</span><span class="d"><b>If the app is not ready at 2.1 s, the sheet holds on the wordmark until it is, then lifts.</b><span>The window is never shown half loaded behind a finished opening, and a click or key still skips at any time.</span><span class="rej">Ruled out: lifting on time and letting the window show its own loading state.</span></span></li>
+          <li><span class="v">v7</span><span class="d"><b>The opening has its own duration tokens.</b><span><code>--m-dur-open</code> (2500ms) and <code>--m-dur-open-reduce</code> (300ms) sit with the other motion tokens, so code and design read the same values.</span><span class="rej">Ruled out: timings written only into the opening's code.</span></span></li>
         </ol>
       </div>
     </section>
@@ -968,6 +1167,8 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
           <p>What changed in each round of this direction, newest first.</p>
         </div>
         <ol class="log" reversed>
+          <li><span class="v">v7</span><span>Opening animation approved; open questions decided. The opening is the one exception to the motion rules, the sheet holds on the wordmark until the app is ready, and <code>--m-dur-open</code> and <code>--m-dur-open-reduce</code> join the motion tokens and the token export. Asked by the user.</span></li>
+          <li><span class="v">v6</span><span>Opening animation draft for review (issue #115): a playable 2.5 s cold-launch prototype at 1280 × 800 at the end of the Motion tab, in both themes, with play, speed, beat stepping, Skip, a Reduce motion preview and a beat table. Status is In review for this addition only; everything approved in v5 is unchanged. Asked by the user.</span></li>
           <li><span class="v">v5</span><span>Approved by the user; open questions decided. Sidebar avatars are 32 px in the Screens mock and the component sheet, Done and Failed play only when that chat is on screen, and the chat-header avatar animates.</span></li>
           <li><span class="v">v4</span><span>Page organised into tabs. New Motion tab: the hitogata animated for seven agent states at 160 px and at 32 px in both themes, the four working-state marks, playback controls and a Reduce motion preview. Motion tokens and a token export added to Design system, and a Decisions tab. The sidebar working dot is now an ink ripple. Asked by the user.</span></li>
           <li><span class="v">v3</span><span>Shikigami wording throughout the main window, and a New shikigami button under the Shikigami heading.</span></li>
@@ -1171,9 +1372,11 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
   var DUR = [
     ['--m-dur-stroke', 'One word or brush stroke drawn in. A single gesture, never looped on its own.'],
     ['--m-step-word', 'Gap between streamed words in the writing demo.'],
+    ['--m-dur-open-reduce', 'Opening with Reduce motion: the still wordmark fades out. Plays once per cold launch.'],
     ['--m-dur-settle', 'Moving into a new pose when the state changes.'],
     ['--m-dur-brush', 'One brush sweep; the bob of the brush tip. The shortest loop.'],
     ['--m-dur-breath', 'Ink drops, ink ripple, seal pulse, the raised hand.'],
+    ['--m-dur-open', 'The opening: paper, brush, hitogata, seal, lift. Plays once per cold launch; holds on the seal if the app is not ready.'],
     ['--m-dur-flutter', 'Paper edge flutter on the arms while idle.'],
     ['--m-dur-ring', 'Enso drawn, held and lifted.'],
     ['--m-dur-drift', 'One ink drop drifting up while thinking.'],
@@ -1239,7 +1442,7 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
     var durs = DUR.map(function (d) { return d[0]; });
     var eases = EASE.map(function (e) { return e[0]; });
     function v(cs, n) { return cs.getPropertyValue(n).trim(); }
-    var css = ['/* Shikigami washi tokens · v5 */', ':root {'];
+    var css = ['/* Shikigami washi tokens · v7 */', ':root {'];
     css.push('  /* colour, light */');
     colorNames.forEach(function (n) { css.push('  ' + n + ': ' + v(light, n) + ';'); });
     css.push('  /* derived: same formula in both themes */');
@@ -1638,5 +1841,267 @@ table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size
   refreshStreams();
   paintControls();
   fit();
+
+  /* ---------- Opening animation (v6 draft, issue #115) ---------- */
+  (function opening() {
+    function $(id) { return document.getElementById(id); }
+    var stage = $('op-stage');
+    if (!stage) return;
+    var T = ms('--m-dur-open') || 2500, TR = ms('--m-dur-open-reduce') || 300;
+    // Beats for stepping: where each one starts on the playhead and the frame that shows it complete.
+    var BEATS = [
+      { n: 'Paper', from: 0, key: 595 },
+      { n: 'Brush', from: 600, key: 1095 },
+      { n: 'Hitogata', from: 1100, key: 1795 },
+      { n: 'Seal', from: 1800, key: 2095 },
+      { n: 'Lift', from: 2100, key: 2500 }
+    ];
+
+    // The approved main window, underneath the sheet.
+    var src = document.querySelector('#panel-screens .win');
+    if (src) {
+      var w = src.cloneNode(true);
+      w.removeAttribute('role'); w.removeAttribute('aria-label'); w.setAttribute('aria-hidden', 'true'); w.style.transform = '';
+      $('op-app').appendChild(w);
+    }
+
+    // Kozo fibres: the same seeded strands twice, dim on the sheet and lit inside the moving band of light.
+    var seed = 115;
+    function rnd() { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }
+    var thin = '', thick = '';
+    for (var i = 0; i < 130; i++) {
+      var x = rnd() * 1280, y = rnd() * 800, len = 18 + rnd() * 66, ang = rnd() * Math.PI, bend = (rnd() - .5) * len * .5;
+      var dx = Math.cos(ang) * len, dy = Math.sin(ang) * len;
+      var cx = x + dx / 2 - Math.sin(ang) * bend, cy = y + dy / 2 + Math.cos(ang) * bend;
+      var seg = 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + (x + dx).toFixed(1) + ' ' + (y + dy).toFixed(1);
+      if (i % 3) thin += seg; else thick += seg;
+    }
+    var fib = '<path d="' + thin + '"/><path class="thick" d="' + thick + '"/>';
+    $('op-fibres').innerHTML = fib;
+    $('op-fibres-lit').innerHTML = fib;
+    $('op-cut').setAttribute('d', $('hg-path').getAttribute('d'));
+
+    // Fit the 1280 x 800 stage to the column, or show it at 100%.
+    var fitBox = $('op-fit'), scaleLabel = $('op-scale'), scaleBtn = $('op-scale-toggle'), actual = false;
+    function opFit() {
+      if (actual) {
+        fitBox.classList.remove('scaled'); stage.style.transform = ''; fitBox.style.height = '';
+        scaleLabel.textContent = '1280 × 800 at 100%';
+        return;
+      }
+      var cw = fitBox.clientWidth;
+      if (!cw) return;
+      var s = Math.min(1, cw / 1280);
+      fitBox.classList.add('scaled');
+      stage.style.transform = 'scale(' + s + ')';
+      fitBox.style.height = Math.ceil(800 * s) + 'px';
+      scaleLabel.textContent = '1280 × 800' + (s < 1 ? ' shown at ' + Math.round(s * 100) + '%' : '');
+      scaleBtn.hidden = s >= 1;
+    }
+    scaleBtn.addEventListener('click', function () { actual = !actual; scaleBtn.textContent = actual ? 'Fit to width' : 'View at 100%'; opFit(); });
+    if (window.ResizeObserver) new ResizeObserver(opFit).observe(fitBox); else window.addEventListener('resize', opFit);
+
+    // Theme of the prototype: follow the page, or pin light or dark.
+    var opThemeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-op-theme]'));
+    opThemeBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-op-theme');
+        stage.classList.toggle('t-light', v === 'light');
+        stage.classList.toggle('t-dark', v === 'dark');
+        opThemeBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      });
+    });
+
+    $('op-jump').addEventListener('click', function () {
+      showTab('motion', { hash: true });
+      requestAnimationFrame(function () { $('opening').scrollIntoView({ block: 'start' }); });
+    });
+
+    var playBtn2 = $('op-play'), playTxt2 = $('op-play-txt'), playIco2 = $('op-play-ico');
+    var replayBtn2 = $('op-replay'), skipBtn = $('op-skipbtn'), reduceBtn2 = $('op-reduce');
+    var scrub = $('op-scrub'), timeEl = $('op-time'), statusEl = $('op-status');
+    var rateBtns = Array.prototype.slice.call(document.querySelectorAll('[data-op-rate]'));
+    var beatBtns = Array.prototype.slice.call(document.querySelectorAll('.op-beat'));
+
+    if (!canAnimate) {
+      $('op-skip').hidden = true;
+      [playBtn2, replayBtn2, skipBtn, reduceBtn2, scrub].concat(rateBtns, beatBtns).forEach(function (el) { el.disabled = true; });
+      statusEl.textContent = 'This browser cannot play the prototype; it shows the window as it is after the opening.';
+      return;
+    }
+
+    // One timeline per version. Every animation runs the full length and holds its value outside its own
+    // window, so seeking, speed and skip act on all parts at once.
+    function timeline(total) {
+      var tl = { T: total, anims: [] };
+      tl.add = function (el, stops) {
+        var kf = [Object.assign({ offset: 0 }, stops[0][1])];
+        stops.forEach(function (s) {
+          var k = Object.assign({ offset: s[0] / total }, s[1]);
+          if (s[2]) k.easing = ease('--m-ease-' + s[2]);
+          kf.push(k);
+        });
+        kf.push(Object.assign({ offset: 1 }, stops[stops.length - 1][1]));
+        var a = el.animate(kf, { duration: total, fill: 'both' });
+        a.pause();
+        tl.anims.push(a);
+        return a;
+      };
+      return tl;
+    }
+    var F = timeline(T), R = timeline(TR);
+
+    // 1 Paper: the sheet fades in, then a band of light crosses it and the fibres catch it.
+    F.add($('op-paper'), [[0, { opacity: 0 }, 'settle'], [450, { opacity: 1 }]]);
+    F.add($('op-glint'), [[150, { transform: 'translateX(-520px)' }, 'paper'], [650, { transform: 'translateX(1280px)' }]]);
+    F.add($('op-fibres-lit'), [[150, { transform: 'translateX(520px)' }, 'paper'], [650, { transform: 'translateX(-1280px)' }]]);
+    // 2 Brush: the sweep, then the bleed into the fibres.
+    F.add($('op-brush'), [[600, { clipPath: 'inset(0 100% 0 0)' }, 'ink'], [1000, { clipPath: 'inset(0 0% 0 0)' }]]);
+    F.add($('op-bleed'), [[800, { opacity: 0, transform: 'scale(1, .9)' }, 'settle'], [1200, { opacity: .34, transform: 'scale(1, 1.12)' }]]);
+    // 3 Hitogata: cut line, the piece takes colour, folds up at the feet and stands; four figures split off.
+    F.add($('op-cut'), [[1100, { strokeDashoffset: 100, opacity: 1 }, 'paper'], [1350, { strokeDashoffset: 0, opacity: 1 }], [1450, { strokeDashoffset: 0, opacity: 1 }, 'settle'], [1650, { strokeDashoffset: 0, opacity: 0 }]]);
+    F.add($('op-hero-fill'), [[1300, { opacity: 0 }, 'settle'], [1480, { opacity: 1 }]]);
+    F.add($('op-hero'), [
+      [1300, { transform: 'translateY(-56px) rotate(-90deg) scale(1, 1)' }, 'paper'],
+      [1480, { transform: 'translateY(-12px) rotate(-24deg) scale(.88, 1.03)' }, 'settle'],
+      [1600, { transform: 'translateY(0px) rotate(0deg) scale(1, 1)' }]
+    ]);
+    function kin(x, y, r) { return 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg) scale(.62)'; }
+    [['op-k1', -150, 1560, 1840], ['op-k2', 150, 1560, 1840], ['op-k3', -262, 1590, 1860], ['op-k4', 262, 1590, 1860]].forEach(function (k) {
+      var d = k[1], tilt = d < 0 ? -4 : 4;
+      F.add($(k[0]), [
+        [k[2], { opacity: 0, transform: kin(0, 0, 0) }, 'settle'],
+        [k[2] + 110, { opacity: 1, transform: kin(d * .3, -8, tilt) }, 'settle'],
+        [k[3], { opacity: 1, transform: kin(d, 0, 0) }]
+      ]);
+    });
+    // 4 Seal: descent, press and spring back; ring and ink spread; the wordmark prints in on contact.
+    F.add($('op-seal'), [[1800, { opacity: 0, transform: 'translateY(-10px) scale(1.28)' }, 'lift'], [1900, { opacity: 1, transform: 'translateY(0px) scale(.93)' }, 'settle'], [1980, { opacity: 1, transform: 'translateY(0px) scale(1)' }]]);
+    F.add($('op-ring'), [[1899, { opacity: 0, transform: 'scale(1)' }], [1900, { opacity: .6, transform: 'scale(1)' }, 'ink'], [2150, { opacity: 0, transform: 'scale(1.65)' }]]);
+    F.add($('op-halo'), [[1900, { opacity: 0, transform: 'scale(.86)' }, 'ink'], [2100, { opacity: .3, transform: 'scale(1)' }]]);
+    F.add($('op-words'), [[1900, { opacity: 0, transform: 'scale(.985)' }, 'ink'], [2100, { opacity: 1, transform: 'scale(1)' }]]);
+    // 5 Lift: the sheet lifts from its lower edge and fades, revealing the window.
+    F.add($('op-sheet'), [
+      [2100, { opacity: 1, transform: 'perspective(1400px) translateY(0px) rotateX(0deg) scale(1)' }, 'lift'],
+      [2500, { opacity: 0, transform: 'perspective(1400px) translateY(-28px) rotateX(10deg) scale(1.035)' }]
+    ]);
+    // Reduce motion: the still wordmark sheet fades out.
+    R.add($('op-still'), [[0, { opacity: 1 }, 'paper'], [TR, { opacity: 0 }]]);
+
+    var mode = 'full', playing = false, rate = 1, skipAnim = null, skippedAt = null, skipDur = 0, touched = false, raf = 0, lastStatus = '';
+    var PLAY = 'M2 1l7 4-7 4z', PAUSE = 'M2 1h2v8H2zM6 1h2v8H6z';
+    function cur() { return mode === 'reduce' ? R : F; }
+    function now() { var t = cur().anims[0].currentTime; return t == null ? 0 : Math.max(0, Math.min(t, cur().T)); }
+    function beatAt(t) { for (var j = BEATS.length - 1; j >= 0; j--) { if (t >= BEATS[j].from) return j; } return 0; }
+    function sec(t) { return (t / 1000).toFixed(2) + ' s'; }
+
+    function paint() {
+      var x = cur(), t = now(), done = t >= x.T - .5;
+      scrub.max = String(x.T);
+      scrub.value = String(Math.round(t));
+      scrub.setAttribute('aria-valuetext', sec(t) + ' of ' + sec(x.T));
+      timeEl.textContent = sec(t) + ' / ' + sec(x.T);
+      playTxt2.textContent = playing ? 'Pause' : 'Play';
+      playBtn2.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      playIco2.setAttribute('d', playing ? PAUSE : PLAY);
+      skipBtn.disabled = done || !!skipAnim;
+      var b = beatAt(t);
+      beatBtns.forEach(function (btn, j) { btn.disabled = mode === 'reduce'; btn.setAttribute('aria-pressed', String(mode === 'full' && j === b)); });
+      rateBtns.forEach(function (btn) { btn.setAttribute('aria-pressed', String(parseFloat(btn.getAttribute('data-op-rate')) === rate)); });
+      reduceBtn2.setAttribute('aria-pressed', String(mode === 'reduce'));
+      var s;
+      if (skipAnim) s = 'Skipping: the sheet lifts away in ' + skipDur + ' ms.';
+      else if (skippedAt != null) s = mode === 'reduce' ? 'Skipped at ' + sec(skippedAt) + '. The fade ended at once.' : 'Skipped at ' + sec(skippedAt) + '. The sheet lifted in ' + skipDur + ' ms and the window is ready.';
+      else if (done) s = 'Finished. The window is ready.';
+      else if (mode === 'reduce') s = (playing ? 'Playing at ' + rate + '×' : 'Paused') + ' · Reduce motion: the still wordmark fades out.';
+      else s = (playing ? 'Playing at ' + rate + '×' : 'Paused') + ' · beat ' + (b + 1) + ' of 5, ' + BEATS[b].n + '.';
+      if (s !== lastStatus) { statusEl.textContent = s; lastStatus = s; }
+    }
+    function loop() {
+      cancelAnimationFrame(raf);
+      (function step() {
+        if (playing && now() >= cur().T - .5) playing = false;
+        paint();
+        if (playing || skipAnim) raf = requestAnimationFrame(step);
+      })();
+    }
+    function cancelSkip() { if (skipAnim) { skipAnim.onfinish = null; skipAnim.cancel(); skipAnim = null; } }
+    function seek(t) {
+      cancelSkip();
+      playing = false; skippedAt = null;
+      cur().anims.forEach(function (a) { a.pause(); a.currentTime = t; });
+      paint();
+    }
+    function play() {
+      cancelSkip();
+      var x = cur();
+      if (now() >= x.T - .5) seek(0);
+      skippedAt = null;
+      x.anims.forEach(function (a) { a.playbackRate = rate; a.play(); });
+      playing = true;
+      loop();
+    }
+    function pause() { cur().anims.forEach(function (a) { a.pause(); }); playing = false; paint(); }
+    function replay() { seek(0); play(); }
+    // Skip, as a click or key in the app: stop every part where it is and lift the sheet away.
+    function skip() {
+      var x = cur(), t = now();
+      touched = true;
+      if (skipAnim || t >= x.T - .5) return;
+      x.anims.forEach(function (a) { a.pause(); });
+      playing = false;
+      if (mode === 'reduce') { seek(x.T); skippedAt = t; skipDur = 0; paint(); return; }
+      skipDur = Math.round(Math.min(ms('--m-dur-stroke') || 200, x.T - t));
+      skipAnim = $('op-skip').animate([
+        { opacity: 1, transform: 'translateY(0px) scale(1)' },
+        { opacity: 0, transform: 'translateY(-14px) scale(1.015)' }
+      ], { duration: skipDur, easing: ease('--m-ease-lift'), fill: 'forwards' });
+      skipAnim.playbackRate = rate;
+      skipAnim.onfinish = function () { var d = skipDur; seek(x.T); skippedAt = t; skipDur = d; paint(); };
+      loop();
+    }
+    function setMode(m) {
+      cancelSkip();
+      cur().anims.forEach(function (a) { a.pause(); });
+      mode = m;
+      $('op-skip').hidden = m === 'reduce';
+      $('op-still').hidden = m !== 'reduce';
+    }
+
+    F.anims[0].onfinish = R.anims[0].onfinish = function () { playing = false; paint(); };
+    playBtn2.addEventListener('click', function () { touched = true; if (playing) pause(); else play(); });
+    replayBtn2.addEventListener('click', function () { touched = true; replay(); });
+    skipBtn.addEventListener('click', skip);
+    rateBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        rate = parseFloat(b.getAttribute('data-op-rate'));
+        cur().anims.forEach(function (a) { a.playbackRate = rate; });
+        if (skipAnim) skipAnim.playbackRate = rate;
+        paint();
+      });
+    });
+    reduceBtn2.addEventListener('click', function () { touched = true; setMode(mode === 'reduce' ? 'full' : 'reduce'); replay(); });
+    scrub.addEventListener('input', function () { touched = true; seek(parseFloat(scrub.value) || 0); });
+    beatBtns.forEach(function (b, j) { b.addEventListener('click', function () { touched = true; seek(BEATS[j].key); }); });
+    stage.addEventListener('click', skip);
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' || e.metaKey || e.ctrlKey || e.altKey || ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock'].indexOf(e.key) >= 0) return;
+      if (now() < cur().T - .5) { e.preventDefault(); skip(); }
+    });
+
+    // Start: Reduce motion version when macOS asks for it; otherwise held on the stamped wordmark,
+    // then played once from the start the first time the prototype comes into view.
+    if (osReduce && osReduce.matches) { $('op-os-note').hidden = false; setMode('reduce'); seek(0); }
+    else { setMode('full'); seek(BEATS[3].key); }
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !touched) { touched = true; io.disconnect(); replay(); }
+        });
+      }, { threshold: .45 });
+      io.observe(fitBox);
+    }
+    opFit();
+  })();
 })();
 </script>

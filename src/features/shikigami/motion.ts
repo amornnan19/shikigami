@@ -10,6 +10,15 @@ function subscribeReduced(notify: () => void) {
   return () => media.removeEventListener("change", notify);
 }
 
+export async function readReducedMotion() {
+  if (window.matchMedia(REDUCED_QUERY).matches) return true;
+  try {
+    return (await invoke<boolean>("reduce_motion_override")) === true;
+  } catch {
+    return false;
+  }
+}
+
 export function useReducedMotion() {
   const system = useSyncExternalStore(
     subscribeReduced,

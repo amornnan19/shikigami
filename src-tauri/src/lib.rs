@@ -6,6 +6,7 @@ mod auth;
 mod commands;
 pub mod db;
 mod groups;
+mod opening;
 mod providers;
 mod routines;
 mod sandbox;
@@ -117,6 +118,7 @@ pub fn run() {
                     app.manage(AppStartupError(message));
                 }
             }
+            app.manage(opening::OpeningPlayed::default());
             app.manage(secrets::select_store());
             app.manage(api_key::StatusCache::default());
             app.manage(turns::TurnRegistry::with_temp_dir(data_dir.join("tmp")));
@@ -146,6 +148,9 @@ pub fn run() {
             #[cfg(feature = "e2e")]
             about::e2e_choose_about_menu,
             commands::app_status,
+            opening::opening_plan,
+            opening::get_opening_enabled,
+            opening::set_opening_enabled,
             commands::reduce_motion_override,
             auth::get_claude_auth,
             auth::set_claude_auth_mode,

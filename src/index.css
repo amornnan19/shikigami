@@ -102,6 +102,8 @@
   --m-dur-bow: 4800ms;
   --m-dur-crumple: 4800ms;
   --m-dur-sway: 5600ms;
+  --m-dur-open: 2500ms;
+  --m-dur-open-reduce: 300ms;
   --m-ease-paper: cubic-bezier(0.37, 0, 0.63, 1);
   --m-ease-settle: cubic-bezier(0.33, 1, 0.68, 1);
   --m-ease-ink: cubic-bezier(0.12, 0.6, 0.3, 1);
@@ -618,4 +620,215 @@
 :root.rm .brush-trail > p:last-child::after,
 :root.rm .brush-trail > :is(ul, ol):last-child > li:last-child::after {
   transform: rotate(18deg);
+}
+
+.op-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  cursor: default;
+}
+
+.op-fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 800px;
+  margin: -400px 0 0 -640px;
+  transform: scale(var(--op-scale, 1));
+  isolation: isolate;
+  font-size: 14px;
+  line-height: 22px;
+  --op-glint: var(--paper-raised);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .op-fit {
+    --op-glint: oklch(from var(--paper) calc(l + 0.1) calc(c * 0.7) h);
+  }
+}
+
+.op-sheet,
+.op-paper,
+.op-still {
+  position: absolute;
+  inset: 0;
+}
+
+.op-sheet {
+  background: var(--paper-sunk);
+  transform-origin: 50% 0;
+}
+
+.op-paper {
+  background: var(--paper) var(--grain-img);
+}
+
+.op-still {
+  background: var(--paper) var(--grain-img);
+}
+
+.op-fibres {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 800px;
+  overflow: visible;
+}
+
+.op-fibres path {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+.op-fibres path.thick {
+  stroke-width: 1.3;
+}
+
+.op-glint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 800px;
+  overflow: hidden;
+  background: linear-gradient(
+    100deg,
+    transparent 15%,
+    color-mix(in oklab, var(--op-glint) 55%, transparent) 50%,
+    transparent 85%
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 38%, black 62%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 38%, black 62%, transparent);
+}
+
+.op-glint .op-fibres path {
+  stroke: var(--op-glint);
+  stroke-width: 1.1;
+  opacity: 0.95;
+}
+
+.op-glint .op-fibres path.thick {
+  stroke-width: 1.6;
+}
+
+.op-brush {
+  position: absolute;
+  left: 310px;
+  top: 395px;
+  width: 660px;
+  height: 70px;
+  overflow: visible;
+}
+
+.op-ink,
+.op-bleed {
+  fill: var(--ink);
+}
+
+.op-bleed {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.op-dry {
+  fill: none;
+  stroke: var(--paper);
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.op-fig {
+  position: absolute;
+  left: 584px;
+  top: 276px;
+  width: 112.5px;
+  height: 150px;
+  transform-origin: 56.25px 145.3px;
+  color: var(--c, var(--a-ai));
+}
+
+.op-fig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 0 var(--edge));
+}
+
+.op-cut {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.op-wm {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 466px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  color: var(--ink);
+}
+
+.op-sealbox {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex: none;
+}
+
+.op-seal {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
+.op-ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--shu);
+  border-radius: 13%;
+}
+
+.op-halo {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 80px;
+  height: 80px;
+  overflow: visible;
+}
+
+.op-halo rect {
+  fill: var(--shu);
+}
+
+.op-words {
+  display: grid;
+  gap: 8px;
+}
+
+.op-words .k {
+  font: 800 52px / 1 var(--f-display);
+  letter-spacing: 0.02em;
+}
+
+.op-words .l {
+  font: 600 26px / 1 var(--f-display);
+  letter-spacing: 0.01em;
 }

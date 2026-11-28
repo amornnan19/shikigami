@@ -18,6 +18,9 @@ import {
 } from "@/features/groups/api";
 import { GroupView } from "@/features/groups/GroupView";
 import { NewGroupDialog } from "@/features/groups/NewGroupDialog";
+import { loadOpeningPlan, NO_OPENING, type OpeningPlan } from "@/features/opening/api";
+import { Opening } from "@/features/opening/Opening";
+import { OpeningToggle } from "@/features/opening/OpeningToggle";
 import { ClaudeSection } from "@/features/providers/ClaudeSection";
 import { EmptyState } from "@/features/shikigami/EmptyState";
 import { useReducedMotionClass } from "@/features/shikigami/motion";
@@ -38,7 +41,7 @@ function ErrorScreen({ message, dataDir }: { message: string; dataDir: string })
   );
 }
 
-function Workspace() {
+function Workspace({ opening }: { opening: OpeningPlan }) {
   useTurnEvents();
   useReducedMotionClass();
   const agents = useQuery({
@@ -163,9 +166,12 @@ function Workspace() {
             </EmptyState>
           )}
           <ClaudeSection />
-          <Button type="button" variant="ghost" size="sm" onClick={() => setAboutOpen(true)}>
-            About
-          </Button>
+          <div className="flex items-center gap-4">
+            <OpeningToggle />
+            <Button type="button" variant="ghost" size="sm" onClick={() => setAboutOpen(true)}>
+              About
+            </Button>
+          </div>
         </main>
       )}
       <NewAgentDialog
@@ -180,16 +186,22 @@ function Workspace() {
         onCreated={groupCreated}
       />
       <AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} />
+      <Opening plan={opening} ready={!agents.isPending && !groups.isPending} />
     </div>
   );
 }
 
 function App() {
   const [status, setStatus] = useState<AppStatus | null>(null);
+  const [opening, setOpening] = useState<OpeningPlan>(NO_OPENING);
 
   useEffect(() => {
-    invoke<AppStatus>("app_status").then(setStatus, (error) =>
-      setStatus({ status: "error", message: String(error), data_dir: "" }),
+    Promise.all([invoke<AppStatus>("app_status"), loadOpeningPlan()]).then(
+      ([appStatus, plan]) => {
+        setOpening(plan);
+        setStatus(appStatus);
+      },
+      (error) => setStatus({ status: "error", message: String(error), data_dir: "" }),
     );
   }, []);
 
@@ -201,7 +213,7 @@ function App() {
     return <ErrorScreen message={status.message} dataDir={status.data_dir} />;
   }
 
-  return <Workspace />;
+  return <Workspace opening={opening} />;
 }
 
 export default App;
