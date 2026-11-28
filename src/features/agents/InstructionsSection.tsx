@@ -1,6 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Section } from "@/components/ui/section";
+import { Textarea } from "@/components/ui/textarea";
 import { asAgentError, readInstructions, revealWorkspace, writeInstructions } from "./api";
 
 const CONFLICT_CODE = "changed-on-disk";
@@ -37,13 +39,13 @@ function InstructionsEditor({
 
   return (
     <div className="flex flex-col gap-2">
-      <textarea
+      <Textarea
         aria-label="Instructions"
         value={text}
         spellCheck={false}
         rows={10}
         onChange={(event) => setText(event.target.value)}
-        className="w-full resize-y rounded-md border border-border bg-background px-3 py-2 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="font-mono text-[13px]"
       />
       {conflict && (
         <p role="alert" id="instructions-conflict" className="text-sm text-warning">
@@ -94,8 +96,7 @@ export function InstructionsSection({ agentId }: { agentId: string }) {
     refetchOnReconnect: false,
   });
   return (
-    <section aria-label="Instructions" className="flex flex-col gap-3">
-      <h3 className="text-sm font-semibold">Instructions</h3>
+    <Section label="Instructions">
       <p className="text-sm text-muted-foreground">
         The shikigami reads this file, CLAUDE.md, from its folder.
       </p>
@@ -112,6 +113,6 @@ export function InstructionsSection({ agentId }: { agentId: string }) {
           initialModifiedAt={instructions.data.modifiedAt}
         />
       )}
-    </section>
+    </Section>
   );
 }

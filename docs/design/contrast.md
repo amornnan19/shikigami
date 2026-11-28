@@ -295,6 +295,55 @@ The sidebar is now `paper-sunk` (the wash-over-paper sidebar rows above are supe
 | ripple (muted ink) on paper | 6.26 | 3.0 | pass |
 | success mark on paper | 8.08 | 3.0 | pass |
 
+## Dialogs, forms and banners
+
+Dialogs, form fields and banners (issue 113). A field is raised paper with a hairline edge: `--field-edge` is ink at 40% mixed into the line colour, which is the least ink that keeps the edge at 3:1 on raised in both themes. A routine row is wash (ink at 6% over raised); a warning banner or notice is the warning colour at 10% over paper or raised. Regenerate with `bun scripts/contrast.ts`.
+
+
+### light: field edge #88827b
+
+| Pair | Ratio | Needs | Result |
+| --- | --- | --- | --- |
+| field edge on raised (input, select, textarea, day toggle) | 3.58 | 3.0 | pass |
+| focus ring (ink) on raised | 15.60 | 3.0 | pass |
+| placeholder (muted ink) on raised | 5.53 | 4.5 | pass |
+| ink on wash (routine row, highlighted option, code) | 13.67 | 4.5 | pass |
+| muted ink on wash (routine row detail) | 4.85 | 4.5 | pass |
+| error text (danger) on raised | 7.00 | 4.5 | pass |
+| error text (danger) on paper | 6.30 | 4.5 | pass |
+| error text (danger) on warning banner (10% over paper) | 5.56 | 4.5 | pass |
+| ink on warning banner (10% over paper) | 12.39 | 4.5 | pass |
+| ink on warning notice (10% over raised) | 13.66 | 4.5 | pass |
+| warning icon on warning banner (10% over paper) | 3.96 | 3.0 | pass |
+| warning icon on raised | 4.98 | 3.0 | pass |
+| success icon on raised | 5.28 | 3.0 | pass |
+| raised on ink (primary button, selected day) | 15.60 | 4.5 | pass |
+| raised on ink at 90% over raised (primary button, hovered) | 12.31 | 4.5 | pass |
+| on-seal on danger (destructive button) | 6.99 | 4.5 | pass |
+| on-seal on danger at 90% over raised (destructive button, hovered) | 5.57 | 4.5 | pass |
+
+### dark: field edge #727277
+
+| Pair | Ratio | Needs | Result |
+| --- | --- | --- | --- |
+| field edge on raised (input, select, textarea, day toggle) | 3.46 | 3.0 | pass |
+| focus ring (ink) on raised | 13.12 | 3.0 | pass |
+| placeholder (muted ink) on raised | 5.71 | 4.5 | pass |
+| ink on wash (routine row, highlighted option, code) | 11.62 | 4.5 | pass |
+| muted ink on wash (routine row detail) | 5.06 | 4.5 | pass |
+| error text (danger) on raised | 6.18 | 4.5 | pass |
+| error text (danger) on paper | 6.78 | 4.5 | pass |
+| error text (danger) on warning banner (10% over paper) | 5.88 | 4.5 | pass |
+| ink on warning banner (10% over paper) | 12.49 | 4.5 | pass |
+| ink on warning notice (10% over raised) | 11.16 | 4.5 | pass |
+| warning icon on warning banner (10% over paper) | 7.47 | 3.0 | pass |
+| warning icon on raised | 7.85 | 3.0 | pass |
+| success icon on raised | 7.36 | 3.0 | pass |
+| raised on ink (primary button, selected day) | 13.12 | 4.5 | pass |
+| raised on ink at 90% over raised (primary button, hovered) | 10.57 | 4.5 | pass |
+| on-seal on danger (destructive button) | 6.78 | 4.5 | pass |
+| on-seal on danger at 90% over raised (destructive button, hovered) | 5.68 | 4.5 | pass |
+
 ## Notes
 
 - The artifact's own warning text colour is 4.49 on paper in the light theme, just under AA, so warning colour is used for text only on raised surfaces; banners and notices on paper use ink text on a warning tint.

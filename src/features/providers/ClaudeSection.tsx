@@ -1,10 +1,10 @@
-import * as RadioGroup from "@radix-ui/react-radio-group";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Check, CircleAlert, Copy, ExternalLink, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { RadioGroup, RadioItem } from "@/components/ui/radio-group";
 import { CLAUDE_CODE } from "@/features/agents/models";
 import { ApiKeyBlock } from "./ApiKeyBlock";
 import {
@@ -39,7 +39,7 @@ function SignInCommand({ command }: { command: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <code className="min-w-0 break-all rounded-md bg-muted px-2 py-1 font-mono text-sm">
+      <code className="min-w-0 rounded-md bg-muted px-2 py-1 font-mono text-[13px] break-all">
         {command}
       </code>
       <Button variant="ghost" size="sm" aria-label={`Copy ${command}`} onClick={copy}>
@@ -83,7 +83,7 @@ function CliStatus({ subscription }: { subscription: ClaudeAuth["subscription"] 
     return (
       <div className="flex items-center gap-3 text-sm">
         <span className="flex items-center gap-1.5">
-          <CircleAlert className="size-4" />
+          <CircleAlert className="size-4 text-warning" />
           Not installed
         </span>
         <InstallLink url={subscription.installHint} />
@@ -92,7 +92,7 @@ function CliStatus({ subscription }: { subscription: ClaudeAuth["subscription"] 
   }
   return (
     <div className="flex items-center gap-2 text-sm">
-      <Check className="size-4" />
+      <Check className="size-4 text-success" />
       <span>Ready</span>
       {subscription.version && (
         <span className="text-muted-foreground">{subscription.version}</span>
@@ -168,7 +168,7 @@ function SignInChoice({ auth }: { auth: ClaudeAuth }) {
       <span id="claude-sign-in-label" className="font-medium">
         Sign in with
       </span>
-      <RadioGroup.Root
+      <RadioGroup
         aria-labelledby="claude-sign-in-label"
         value={pendingApiKey ? "api-key" : auth.appMode}
         onValueChange={change}
@@ -176,11 +176,7 @@ function SignInChoice({ auth }: { auth: ClaudeAuth }) {
       >
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <RadioGroup.Item
-              id="auth-mode-subscription"
-              value="subscription"
-              className="size-4 rounded-full border border-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:bg-foreground"
-            />
+            <RadioItem id="auth-mode-subscription" value="subscription" />
             <label htmlFor="auth-mode-subscription">Claude subscription</label>
           </div>
           <div className="pl-6">
@@ -189,11 +185,7 @@ function SignInChoice({ auth }: { auth: ClaudeAuth }) {
         </div>
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <RadioGroup.Item
-              id="auth-mode-api-key"
-              value="api-key"
-              className="size-4 rounded-full border border-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:bg-foreground"
-            />
+            <RadioItem id="auth-mode-api-key" value="api-key" />
             <label htmlFor="auth-mode-api-key">API key</label>
           </div>
           <div className="pl-6">
@@ -206,7 +198,7 @@ function SignInChoice({ auth }: { auth: ClaudeAuth }) {
             />
           </div>
         </div>
-      </RadioGroup.Root>
+      </RadioGroup>
       {choose.isError && (
         <p role="alert" className="text-destructive">
           Could not save the choice.
@@ -234,7 +226,9 @@ export function ClaudeSection() {
           </Button>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          {auth.isError && <span className="text-sm">Could not check Claude.</span>}
+          {auth.isError && (
+            <span className="text-sm text-destructive">Could not check Claude.</span>
+          )}
           {auth.data && <CliStatus subscription={auth.data.subscription} />}
           {auth.data?.subscription.installed && <SignInChoice auth={auth.data} />}
         </CardContent>

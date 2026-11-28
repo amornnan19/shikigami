@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -10,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Section } from "@/components/ui/section";
 import { openTurn } from "@/features/chat/openTurn";
 import { RoutinesSection } from "@/features/routines/RoutinesSection";
 import {
@@ -34,15 +36,6 @@ import {
 import { DeleteAgentDialog } from "./DeleteAgentDialog";
 import { InstructionsSection } from "./InstructionsSection";
 import { nameProblem } from "./models";
-
-function Section({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <section aria-label={label} className="flex flex-col gap-3 border-t border-border pt-4">
-      <h3 className="text-sm font-semibold">{label}</h3>
-      {children}
-    </section>
-  );
-}
 
 function useAgentsRefresh() {
   const client = useQueryClient();
@@ -233,31 +226,30 @@ export function AgentSettingsDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        aria-describedby="agent-settings-description"
-        className="max-h-[90vh] max-w-2xl overflow-y-auto"
-      >
+      <DialogContent aria-describedby="agent-settings-description" className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Shikigami settings</DialogTitle>
           <DialogDescription id="agent-settings-description">
             Changes keep the conversation and the folder.
           </DialogDescription>
         </DialogHeader>
-        <IdentitySection agent={agent} />
-        <ModelSection agent={agent} />
-        <SignInSection agent={agent} />
-        <Section label="Routines">
-          <RoutinesSection
-            agent={agent}
-            onChangeSignIn={focusSignIn}
-            onOpenTurn={(turnId) => {
-              onOpenChange(false);
-              openTurn(turnId);
-            }}
-          />
-        </Section>
-        <InstructionsSection agentId={agent.id} />
-        <DeleteSection agent={agent} running={running} onDeleted={onDeleted} />
+        <DialogBody className="gap-5">
+          <IdentitySection agent={agent} />
+          <ModelSection agent={agent} />
+          <SignInSection agent={agent} />
+          <Section label="Routines">
+            <RoutinesSection
+              agent={agent}
+              onChangeSignIn={focusSignIn}
+              onOpenTurn={(turnId) => {
+                onOpenChange(false);
+                openTurn(turnId);
+              }}
+            />
+          </Section>
+          <InstructionsSection agentId={agent.id} />
+          <DeleteSection agent={agent} running={running} onDeleted={onDeleted} />
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );

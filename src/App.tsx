@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { AgentSidebar } from "@/features/agents/AgentSidebar";
 import { AgentView } from "@/features/agents/AgentView";
 import { type Deleted, listAgents } from "@/features/agents/api";
@@ -15,14 +16,15 @@ import {
 import { GroupView } from "@/features/groups/GroupView";
 import { NewGroupDialog } from "@/features/groups/NewGroupDialog";
 import { ClaudeSection } from "@/features/providers/ClaudeSection";
+import { EmptyState } from "@/features/shikigami/EmptyState";
 
 type AppStatus = { status: "ok" } | { status: "error"; message: string; data_dir: string };
 
 function ErrorScreen({ message, dataDir }: { message: string; dataDir: string }) {
   return (
     <main className="flex h-screen flex-col items-center justify-center gap-3 p-8 text-center text-foreground">
-      <h1 className="text-3xl font-semibold">Shikigami could not start</h1>
-      <p role="alert" className="max-w-xl break-words">
+      <h1 className="text-3xl font-bold">Shikigami could not start</h1>
+      <p role="alert" className="max-w-xl break-words text-destructive">
         {message}
       </p>
       <p className="max-w-xl break-all text-sm text-muted-foreground">
@@ -115,15 +117,38 @@ function Workspace() {
       ) : (
         <main className="flex flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-6">
           <div className="flex flex-col items-center gap-2">
-            <h2 className="text-4xl font-semibold">Shikigami</h2>
+            <h2 className="text-4xl font-bold">Shikigami</h2>
             <p className="text-muted-foreground">Coding shikigami on your Mac.</p>
           </div>
-          {agents.isError && <p role="alert">Could not load shikigami.</p>}
-          {groups.isError && <p role="alert">Could not load group chats.</p>}
+          {agents.isError && (
+            <p role="alert" className="text-sm text-destructive">
+              Could not load shikigami.
+            </p>
+          )}
+          {groups.isError && (
+            <p role="alert" className="text-sm text-destructive">
+              Could not load group chats.
+            </p>
+          )}
           {notice && (
-            <p role="status" className="max-w-md text-center text-sm text-foreground">
+            <p
+              role="status"
+              className="max-w-md rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-center text-sm text-foreground"
+            >
               {notice}
             </p>
+          )}
+          {agents.isSuccess && list.length === 0 && (
+            <EmptyState
+              compact
+              action={
+                <Button type="button" size="sm" onClick={() => setDialogOpen(true)}>
+                  New shikigami
+                </Button>
+              }
+            >
+              No shikigami yet.
+            </EmptyState>
           )}
           <ClaudeSection />
         </main>

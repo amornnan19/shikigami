@@ -1,8 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { checkboxClass } from "@/components/ui/choice";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -40,10 +42,11 @@ function DeleteForm({
           type="checkbox"
           checked={moveToTrash}
           onChange={(event) => setMoveToTrash(event.target.checked)}
-          className="mt-0.5 size-4"
+          className={`${checkboxClass} mt-0.5`}
         />
         <span className="min-w-0 break-words">
-          Also move the folder <span className="font-mono">{agent.workspacePath}</span> to the Trash
+          Also move the folder <span className="font-mono text-[13px]">{agent.workspacePath}</span>{" "}
+          to the Trash
         </span>
       </label>
       {remove.isError && (
@@ -88,7 +91,9 @@ export function DeleteAgentDialog({
             Its conversation is removed from Shikigami.
           </DialogDescription>
         </DialogHeader>
-        <DeleteForm agent={agent} onCancel={() => onOpenChange(false)} onDeleted={onDeleted} />
+        <DialogBody>
+          <DeleteForm agent={agent} onCancel={() => onOpenChange(false)} onDeleted={onDeleted} />
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );
