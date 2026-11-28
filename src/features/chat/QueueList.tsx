@@ -33,7 +33,7 @@ function QueueRow({ message, scope }: { message: QueuedMessage; scope: ChatScope
           rows={2}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          className="min-h-14 resize-y rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-h-14 resize-y rounded-md bg-paper-sunk px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         {save.isError && (
           <p role="alert" className="text-sm text-destructive">
@@ -76,16 +76,17 @@ function QueueRow({ message, scope }: { message: QueuedMessage; scope: ChatScope
 export function QueueList({ scope, messages }: { scope: ChatScope; messages: QueuedMessage[] }) {
   if (messages.length === 0) return null;
   return (
-    <section
-      aria-label="Queue"
-      className="mx-auto w-full max-w-3xl border-t border-border px-6 py-3"
-    >
-      <h3 className="mb-2 text-xs font-medium text-muted-foreground">Queued ({messages.length})</h3>
-      <ul className="flex flex-col gap-2">
-        {messages.map((message) => (
-          <QueueRow key={message.id} message={message} scope={scope} />
-        ))}
-      </ul>
+    <section aria-label="Queue" className="px-6 pb-3">
+      <div className="mx-auto w-full max-w-[760px] rounded-lg bg-paper-raised px-3.5 py-2.5 shadow-xs">
+        <h3 className="mb-2 font-mono text-[11.5px] font-medium text-muted-foreground">
+          Queued ({messages.length})
+        </h3>
+        <ul className="flex flex-col gap-2">
+          {messages.map((message) => (
+            <QueueRow key={message.id} message={message} scope={scope} />
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

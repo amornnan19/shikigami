@@ -1,26 +1,18 @@
+import { Hitogata } from "@/features/shikigami/Hitogata";
 import { cn } from "@/lib/utils";
-import { avatarClass } from "./colors";
+import { avatarClass, tintClass } from "./colors";
 
-export function AgentAvatar({
-  name,
-  color,
-  className,
-}: {
-  name: string;
-  color: string;
-  className?: string;
-}) {
-  const initial = (Array.from(name.trim())[0] ?? "?").toUpperCase();
+export function AgentAvatar({ color, className }: { color: string; className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
+        "flex size-8 shrink-0 items-center justify-center rounded-full",
         avatarClass(color),
         className,
       )}
     >
-      {initial}
+      <Hitogata className={cn("h-2/3 w-auto", tintClass(color))} />
     </span>
   );
 }

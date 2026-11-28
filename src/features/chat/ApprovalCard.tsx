@@ -1,8 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
-import { Check, ShieldQuestion, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { AgentAvatar } from "@/features/agents/AgentAvatar";
+import { Seal } from "@/features/shikigami/Hitogata";
 import { cn } from "@/lib/utils";
 import { type Approval, answerApproval } from "./api";
 
@@ -44,12 +43,10 @@ function timeOf(millis: number): string {
 export function ApprovalCard({
   approval,
   name,
-  color,
   showName = true,
 }: {
   approval: Approval;
   name: string;
-  color: string;
   showName?: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
@@ -59,27 +56,8 @@ export function ApprovalCard({
   const pending = approval.status === "pending";
   const verb = approval.tool === "Bash" ? "wants to run" : "wants to use";
   const folder = folderName(approval.folder);
-  return (
-    <section
-      aria-label="Approval request"
-      data-approval={approval.id}
-      data-status={approval.status}
-      className={cn(
-        "flex flex-col gap-2 rounded-lg border p-3 text-sm",
-        pending ? "border-seal/50 bg-seal/5" : "border-border bg-muted/30",
-      )}
-    >
-      <div className="flex items-center gap-2">
-        <AgentAvatar name={name} color={color} className="size-6 text-xs" />
-        {showName && <span className="font-medium">{name}</span>}
-        <span className="text-muted-foreground">{verb}</span>
-      </div>
-      <pre
-        data-approval-summary=""
-        className="max-h-60 overflow-auto rounded-md border border-border bg-muted p-2 font-mono text-xs whitespace-pre-wrap break-all"
-      >
-        {visibleText(approval.summary)}
-      </pre>
+  const details = (
+    <>
       <p className="text-xs text-muted-foreground">
         in{" "}
         <span
@@ -100,25 +78,97 @@ export function ApprovalCard({
           {name} says: {visibleText(approval.reason)}
         </p>
       )}
-      <div>
-        <button
-          type="button"
-          aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-          className="rounded-md text-xs underline outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {expanded ? "Hide full request" : "Show full request"}
-        </button>
-        {expanded && (
-          <pre
-            data-approval-detail=""
-            className="mt-1 max-h-72 overflow-auto rounded-md border border-border bg-muted p-2 font-mono text-xs whitespace-pre-wrap break-all"
+    </>
+  );
+  const toggle = (
+    <button
+      type="button"
+      aria-expanded={expanded}
+      onClick={() => setExpanded(!expanded)}
+      className="rounded-md text-xs underline decoration-line-strong underline-offset-[3px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {expanded ? "Hide full request" : "Show full request"}
+    </button>
+  );
+  const full = expanded && (
+    <pre
+      data-approval-detail=""
+      className="max-h-72 overflow-auto rounded-sm bg-paper-sunk p-2 font-mono text-xs leading-5 whitespace-pre-wrap break-all shadow-xs"
+    >
+      {visibleText(approval.detail)}
+    </pre>
+  );
+  if (!pending) {
+    return (
+      <section
+        aria-label="Approval request"
+        data-approval={approval.id}
+        data-status={approval.status}
+        className="grid gap-2 rounded-lg px-3.5 py-2.5 text-[13px] text-muted-foreground shadow-xs"
+      >
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <span>
+            {showName && <span className="font-medium text-foreground">{name} </span>}
+            {approval.tool === "Bash" && "Bash"}
+          </span>
+          <code
+            data-approval-summary=""
+            className="min-w-0 font-mono text-xs break-all text-foreground"
           >
-            {visibleText(approval.detail)}
-          </pre>
+            {visibleText(approval.summary)}
+          </code>
+          <span className="flex-1" />
+          <p data-approval-outcome="" className="flex items-center gap-2">
+            <span
+              className={cn(
+                "inline-block -rotate-[4deg] rounded-[3px] border-[1.5px] border-current px-1.5 pt-1 pb-[3px] text-[10.5px] leading-none font-bold tracking-[0.06em]",
+                approval.status === "allowed" && "text-success",
+                approval.status === "denied" && "text-destructive",
+              )}
+            >
+              {outcomeLabel(approval)}
+            </span>
+            {approval.answeredAt !== null && <span>{timeOf(approval.answeredAt)}</span>}
+          </p>
+        </div>
+        <div>{toggle}</div>
+        {expanded && (
+          <div className="grid gap-2">
+            {details}
+            {full}
+          </div>
         )}
+      </section>
+    );
+  }
+  return (
+    <section
+      aria-label="Approval request"
+      data-approval={approval.id}
+      data-status={approval.status}
+      className="grid gap-2.5 rounded-lg bg-paper-raised px-4 py-3.5 text-sm shadow-md"
+    >
+      <div className="flex items-center gap-2.5">
+        <Seal className="size-5" />
+        <span className="min-w-0 flex-1 font-bold">
+          {showName && <span>{name} </span>}
+          <span className="font-normal text-muted-foreground">{verb}</span>
+        </span>
+        <span className="font-mono text-[11px] text-muted-foreground">
+          {timeOf(approval.createdAt)}
+        </span>
       </div>
-      {pending ? (
+      <pre
+        data-approval-summary=""
+        className="max-h-60 overflow-auto rounded-sm bg-paper-sunk px-2.5 py-2 font-mono text-[12.5px] leading-5 whitespace-pre-wrap break-all shadow-xs"
+      >
+        {visibleText(approval.summary)}
+      </pre>
+      {details}
+      <div>{toggle}</div>
+      {full}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <span className="text-xs text-muted-foreground">No answer means Deny.</span>
         <div className="flex items-center gap-2">
           <Button size="sm" disabled={answer.isPending} onClick={() => answer.mutate(true)}>
             Allow once
@@ -131,26 +181,12 @@ export function ApprovalCard({
           >
             Deny
           </Button>
-          {answer.isError && (
-            <span role="alert" className="text-xs text-destructive">
-              This request can no longer be answered.
-            </span>
-          )}
         </div>
-      ) : (
-        <p data-approval-outcome="" className="flex items-center gap-1.5 text-xs">
-          {approval.status === "allowed" ? (
-            <Check className="size-3.5 text-success" />
-          ) : approval.status === "timed-out" ? (
-            <ShieldQuestion className="size-3.5 text-muted-foreground" />
-          ) : (
-            <X className="size-3.5 text-destructive" />
-          )}
-          <span className="font-medium">{outcomeLabel(approval)}</span>
-          {approval.answeredAt !== null && (
-            <span className="text-muted-foreground">{timeOf(approval.answeredAt)}</span>
-          )}
-        </p>
+      </div>
+      {answer.isError && (
+        <span role="alert" className="text-xs text-destructive">
+          This request can no longer be answered.
+        </span>
       )}
     </section>
   );

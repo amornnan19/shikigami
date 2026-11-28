@@ -38,23 +38,17 @@ export function GroupView({
   const waiting = queue.data?.length ?? 0;
   return (
     <section aria-label="Group" className="flex h-screen min-w-0 flex-1 flex-col">
-      <header className="flex items-center gap-3 border-b border-border px-6 py-4">
-        <GroupAvatars
-          members={group.members}
-          limit={5}
-          className="size-8 text-sm"
-          figures={figuresByAgent}
-        />
-        <div className="flex min-w-0 flex-col">
-          <h2 className="truncate text-lg font-semibold">{group.name}</h2>
-          <span
-            id="group-header-folder"
-            className="truncate font-mono text-xs text-muted-foreground"
-          >
-            {group.folderPath}
-          </span>
-          <span id="group-header-lead" className="text-xs text-muted-foreground">
-            {lead ? `Lead: ${lead.name}` : "No lead"}
+      <header className="flex min-h-[62px] items-center gap-3 border-b border-border px-6 py-2">
+        <GroupAvatars members={group.members} limit={5} figures={figuresByAgent} />
+        <div className="grid min-w-0 leading-tight">
+          <h2 className="truncate font-heading text-lg font-semibold">{group.name}</h2>
+          <span className="flex min-w-0 gap-3 font-mono text-[11.5px] text-muted-foreground">
+            <span id="group-header-folder" className="truncate">
+              {group.folderPath}
+            </span>
+            <span id="group-header-lead" className="shrink-0">
+              {lead ? `Lead: ${lead.name}` : "No lead"}
+            </span>
           </span>
         </div>
         <Button

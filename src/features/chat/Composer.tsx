@@ -96,23 +96,18 @@ export function Composer({
   }
 
   return (
-    <div className="border-t border-border p-4">
-      {send.isError && (
-        <p role="alert" className="mb-2 text-sm text-destructive">
-          {asAgentError(send.error).message}
-        </p>
-      )}
-      {running && (
-        <p className="mb-2 text-xs text-muted-foreground">
-          Messages you send now will wait until the shikigami finishes.
-        </p>
-      )}
-      <div className="relative flex items-end gap-2">
+    <div className="px-6 pb-5">
+      <div className="relative mx-auto grid w-full max-w-[760px] gap-2.5 rounded-lg bg-paper-raised px-3.5 pt-3 pb-2.5 shadow-md focus-within:ring-2 focus-within:ring-ring">
+        {send.isError && (
+          <p role="alert" className="text-sm text-destructive">
+            {asAgentError(send.error).message}
+          </p>
+        )}
         {suggestion && (
           <div
             role="listbox"
             aria-label="Members"
-            className="absolute bottom-full left-0 z-10 mb-1 flex max-h-56 w-64 flex-col overflow-y-auto rounded-md border border-border bg-card p-1 shadow-md"
+            className="absolute bottom-full left-0 z-10 mb-1 flex max-h-56 w-64 flex-col overflow-y-auto rounded-md bg-card p-1 shadow-md"
           >
             {suggestion.members.map((member, index) => (
               <button
@@ -130,7 +125,7 @@ export function Composer({
                   index === active ? "bg-accent" : "hover:bg-accent",
                 )}
               >
-                <AgentAvatar name={member.name} color={member.color} className="size-5 text-xs" />
+                <AgentAvatar color={member.color} className="size-5" />
                 <span className="truncate">{member.name}</span>
               </button>
             ))}
@@ -152,38 +147,46 @@ export function Composer({
           }}
           onSelect={(event) => setCursor(event.currentTarget.selectionStart)}
           onKeyDown={onKeyDown}
-          className="max-h-48 min-h-14 flex-1 resize-y rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="max-h-48 min-h-11 w-full resize-y bg-transparent text-sm leading-[22px] outline-none placeholder:text-muted-foreground disabled:opacity-60"
         />
-        {running ? (
-          <Button
-            key="stop"
-            type="button"
-            variant="secondary"
-            aria-label="Stop"
-            disabled={stop.isPending || runningTurnId === null}
-            onClick={() => runningTurnId && stop.mutate(runningTurnId)}
-          >
-            <Square />
-            Stop
-          </Button>
-        ) : (
-          <Button
-            key="send"
-            type="button"
-            size="icon"
-            aria-label="Send"
-            disabled={!canSend}
-            onClick={submit}
-          >
-            <ArrowUp />
-          </Button>
+        <div className="flex items-center justify-between gap-2.5">
+          <span className="text-xs text-muted-foreground">
+            {running && "Messages you send now will wait until the shikigami finishes."}
+          </span>
+          {running ? (
+            <Button
+              key="stop"
+              type="button"
+              size="sm"
+              variant="secondary"
+              aria-label="Stop"
+              disabled={stop.isPending || runningTurnId === null}
+              onClick={() => runningTurnId && stop.mutate(runningTurnId)}
+            >
+              <Square />
+              Stop
+            </Button>
+          ) : (
+            <Button
+              key="send"
+              type="button"
+              size="icon"
+              aria-label="Send"
+              disabled={!canSend}
+              onClick={submit}
+              className="size-[30px] disabled:opacity-35"
+            >
+              <ArrowUp />
+            </Button>
+          )}
+        </div>
+        {tooLong && (
+          <p role="alert" className="text-right text-xs text-destructive">
+            {length.toLocaleString("en-US")} / {MESSAGE_MAX_CHARS.toLocaleString("en-US")}{" "}
+            characters
+          </p>
         )}
       </div>
-      {tooLong && (
-        <p role="alert" className="mt-1 text-right text-xs text-destructive">
-          {length.toLocaleString("en-US")} / {MESSAGE_MAX_CHARS.toLocaleString("en-US")} characters
-        </p>
-      )}
     </div>
   );
 }
