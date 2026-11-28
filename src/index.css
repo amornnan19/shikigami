@@ -107,6 +107,9 @@
   --m-ease-ink: cubic-bezier(0.12, 0.6, 0.3, 1);
   --m-ease-lift: cubic-bezier(0.55, 0, 0.75, 0.25);
 
+  --fold-hi: #ffffff;
+  --fold-lo: #000000;
+
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper-raised);
@@ -215,6 +218,7 @@
   --ease-settle: var(--m-ease-settle);
   --ease-ink: var(--m-ease-ink);
   --ease-lift: var(--m-ease-lift);
+  --animate-spin: spin var(--m-dur-ring) var(--m-ease-paper) infinite;
 }
 
 @layer base {
@@ -328,16 +332,290 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ripple::after {
-    animation: none;
-    opacity: 0.35;
-    transform: scale(2);
-  }
+.drops {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+}
 
-  .paper-figure-working,
-  .paper-figure-folding,
-  .paper-figure-dissolving {
-    animation: none;
+.drops i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0.6;
+  background: radial-gradient(
+    circle at 50% 55%,
+    var(--ink-muted) 0 50%,
+    color-mix(in oklab, var(--ink-muted) 45%, transparent) 68%,
+    transparent 74%
+  );
+  animation: drop-bloom var(--m-dur-breath) var(--m-ease-ink) infinite both;
+}
+
+.drops i:nth-child(2) {
+  animation-delay: calc(var(--m-dur-breath) / 6);
+}
+
+.drops i:nth-child(3) {
+  animation-delay: calc(var(--m-dur-breath) / 3);
+}
+
+@keyframes drop-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
   }
+  28% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  55% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+.enso {
+  position: absolute;
+  inset: -19%;
+  width: 138%;
+  height: 138%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.enso circle {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 7;
+  animation: enso var(--m-dur-ring) var(--m-ease-paper) infinite;
+}
+
+@keyframes enso {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.9;
+  }
+  62% {
+    stroke-dashoffset: 7;
+    opacity: 0.9;
+  }
+  80% {
+    stroke-dashoffset: 7;
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 7;
+    opacity: 0;
+  }
+}
+
+.seal-pulse {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+}
+
+.seal-pulse > svg {
+  animation: seal-breathe var(--m-dur-breath) var(--m-ease-paper) infinite;
+}
+
+.seal-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 13%;
+  border: 1.5px solid var(--shu);
+  opacity: 0;
+  animation: seal-ring var(--m-dur-breath) var(--m-ease-ink) infinite;
+}
+
+.seal-dot {
+  position: relative;
+  border-radius: 50%;
+}
+
+.seal-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--shu);
+  opacity: 0;
+  animation: seal-ring var(--m-dur-breath) var(--m-ease-ink) infinite;
+}
+
+@keyframes seal-breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes seal-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.hgf {
+  overflow: visible;
+  filter: drop-shadow(0 1px 0 var(--edge));
+}
+
+.hgf g {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.hgf .P {
+  transition: transform var(--m-dur-settle) var(--m-ease-settle);
+}
+
+.hgf .crease {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ink) 50%, transparent);
+  stroke-width: 0.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.hgf .brush {
+  opacity: 0;
+  transition: opacity var(--m-dur-settle) var(--m-ease-settle);
+}
+
+.hgf .brush-stick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.hgf .brush-tuft {
+  fill: var(--ink);
+}
+
+.hgf[data-state="writing"] .brush {
+  opacity: 1;
+}
+
+.hgf .drop {
+  fill: var(--ink-muted);
+  opacity: 0;
+}
+
+.brush-trail > p:last-child::after,
+.brush-trail > :is(ul, ol):last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: var(--ink);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M5 .8V6.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M2.7 6H7.3Q7.7 11 5 17Q2.3 11 2.7 6Z'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  transform-origin: 50% 0;
+  animation: brush-bob var(--m-dur-brush) var(--m-ease-paper) infinite;
+}
+
+@keyframes brush-bob {
+  0%,
+  100% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: rotate(26deg);
+  }
+}
+
+.veil[data-state="open"] {
+  animation: veil-in var(--m-dur-settle) var(--m-ease-settle);
+}
+
+.sheet[data-state="open"] {
+  animation: sheet-in var(--m-dur-settle) var(--m-ease-settle);
+}
+
+.card-in {
+  animation: sheet-in var(--m-dur-settle) var(--m-ease-settle);
+}
+
+.queue-in {
+  animation: sheet-in var(--m-dur-settle) var(--m-ease-settle);
+}
+
+.queue-out {
+  animation: sheet-out var(--m-dur-stroke) var(--m-ease-lift) forwards;
+}
+
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+:root.rm *,
+:root.rm *::before,
+:root.rm *::after {
+  animation: none;
+  transition: none;
+}
+
+:root.rm .ripple::after {
+  opacity: 0.35;
+  transform: scale(2);
+}
+
+:root.rm .drops i {
+  opacity: 0.6;
+  transform: none;
+}
+
+:root.rm .enso circle {
+  opacity: 0.75;
+}
+
+:root.rm .hgf[data-state="thinking"] .drop {
+  opacity: 0.55;
+}
+
+:root.rm .hgf[data-state="failed"] .crease {
+  opacity: 0.8;
+}
+
+:root.rm .brush-trail > p:last-child::after,
+:root.rm .brush-trail > :is(ul, ol):last-child > li:last-child::after {
+  transform: rotate(18deg);
 }

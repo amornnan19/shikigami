@@ -37,7 +37,7 @@ export function NeedsYou() {
       <span
         role="img"
         aria-label="Waiting for you"
-        className="size-1.5 shrink-0 animate-pulse rounded-full bg-seal"
+        className="seal-dot size-1.5 shrink-0 bg-seal"
       />
     </span>
   );

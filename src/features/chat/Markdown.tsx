@@ -8,6 +8,7 @@ import { chipClass, tintClass } from "@/features/agents/colors";
 import type { GroupMember } from "@/features/groups/api";
 import { findMentions } from "@/features/groups/mentions";
 import { Hitogata } from "@/features/shikigami/Hitogata";
+import { cn } from "@/lib/utils";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -160,10 +161,23 @@ const components: Components = {
   td: ({ children }) => <td className="border border-border px-2 py-1">{children}</td>,
 };
 
-export function Markdown({ text, members }: { text: string; members?: GroupMember[] }) {
+export function Markdown({
+  text,
+  members,
+  trailing = false,
+}: {
+  text: string;
+  members?: GroupMember[];
+  trailing?: boolean;
+}) {
   const mapped = useMemo(() => componentsFor(members ?? []), [members]);
   return (
-    <div className="min-w-0 break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+    <div
+      className={cn(
+        "min-w-0 break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+        trailing && "brush-trail",
+      )}
+    >
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={mapped}>
         {text}
       </ReactMarkdown>

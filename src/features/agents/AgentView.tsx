@@ -10,6 +10,7 @@ import { Transcript } from "@/features/chat/Transcript";
 import { useConversation, useQueue } from "@/features/chat/useConversation";
 import { AUTH_MODE_LABELS } from "@/features/providers/api";
 import { FigureTray } from "@/features/shikigami/FigureTray";
+import { useFigureState } from "@/features/shikigami/useFigureState";
 import { AgentAvatar } from "./AgentAvatar";
 import { AgentSettingsDialog } from "./AgentSettingsDialog";
 import { AttentionBanner, isBlocked } from "./AttentionBanner";
@@ -32,6 +33,7 @@ export function AgentView({
   const running = agent.state === "working" || runningTurnId !== null;
   const blockedReason = isBlocked(agent) ? (agent.attention?.message ?? null) : null;
   const waiting = queue.data?.length ?? 0;
+  const figure = useFigureState(agent.state, last);
 
   return (
     <section aria-label="Shikigami" className="flex h-screen min-w-0 flex-1 flex-col">
@@ -40,7 +42,7 @@ export function AgentView({
         className="flex min-h-[62px] items-center gap-3 border-b border-border px-6"
       >
         <span data-figure-avatar="" className="block shrink-0">
-          <AgentAvatar color={agent.color} className="size-7" />
+          <AgentAvatar color={agent.color} className="size-7" state={figure} />
         </span>
         <div className="grid min-w-0 leading-tight">
           <h2 className="truncate font-heading text-lg font-semibold">{agent.name}</h2>

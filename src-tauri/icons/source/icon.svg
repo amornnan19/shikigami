@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf8f1"/>
+      <stop offset="1" stop-color="#ece4d2"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cb4326"/>
+      <stop offset="1" stop-color="#b3331a"/>
+    </linearGradient>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="125%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="12" result="blur"/>
+      <feFlood flood-color="#4a3418" flood-opacity="0.28"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="125%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+      <feOffset dy="5" result="blur"/>
+      <feFlood flood-color="#4a1208" flood-opacity="0.35"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <mask id="cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <path transform="translate(363 316) scale(6.2)" fill="#000" d="M21 18.4A8 8 0 1 1 27 18.4L27 22L43 21L45.5 24.5L43 29L33 29L34 46L36.5 50L33 51L33 62L26.5 62L25 52L24 50.5L23 52L21.5 62L15 62L15 51L11.5 50L14 46L15 29L5 29L2.5 24.5L5 21L21 22Z"/>
+    </mask>
+  </defs>
+  <g filter="url(#lift)">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#paper)"/>
+  </g>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184.5" fill="none" stroke="#c9bca3" stroke-width="3"/>
+  <g transform="rotate(-3 512 512)" filter="url(#stamp)">
+    <g mask="url(#cutout)">
+      <rect x="242" y="242" width="540" height="540" rx="62" fill="url(#seal)"/>
+      <rect x="274" y="274" width="476" height="476" rx="38" fill="none" stroke="#fff7ee" stroke-opacity="0.55" stroke-width="9"/>
+    </g>
+  </g>
+</svg>

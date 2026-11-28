@@ -1,16 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
-import { invoke } from "@tauri-apps/api/core";
-import {
-  type CSSProperties,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tintClass } from "@/features/agents/colors";
 import type { Step } from "@/features/chat/api";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "./motion";
 import { PaperFigure } from "./PaperFigure";
 import {
   FigureTimeline,
@@ -20,31 +12,9 @@ import {
   type TrayFigure,
 } from "./subagents";
 
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 const SLOT_PX = 20;
 const FIGURE_WIDTH_PX = 24;
 const FIGURE_HEIGHT_PX = 32;
-
-function subscribeReduced(notify: () => void) {
-  const media = window.matchMedia(REDUCED_QUERY);
-  media.addEventListener("change", notify);
-  return () => media.removeEventListener("change", notify);
-}
-
-export function useReducedMotion() {
-  const system = useSyncExternalStore(
-    subscribeReduced,
-    () => window.matchMedia(REDUCED_QUERY).matches,
-    () => false,
-  );
-  const override = useQuery({
-    queryKey: ["reduce-motion-override"],
-    queryFn: () => invoke<boolean>("reduce_motion_override"),
-    staleTime: Number.POSITIVE_INFINITY,
-    retry: false,
-  });
-  return system || override.data === true;
-}
 
 export function useTrayFigures(steps: Step[]) {
   const subagents = subagentSteps(steps);

@@ -1,19 +1,12 @@
-import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Clock,
-  LoaderCircle,
-  Square,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronRight, Clock, Square, X } from "lucide-react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AgentAvatar } from "@/features/agents/AgentAvatar";
 import { tintClass } from "@/features/agents/colors";
 import type { GroupMember } from "@/features/groups/api";
 import { FigureTray } from "@/features/shikigami/FigureTray";
+import { InkDrops } from "@/features/shikigami/marks";
 import { PaperFigure } from "@/features/shikigami/PaperFigure";
+import { figureState } from "@/features/shikigami/state";
 import {
   buildTree,
   groupStatusLabel,
@@ -40,7 +33,11 @@ function StepIcon({ status }: { status: StepStatus }) {
   const className = "mt-[3px] size-3 shrink-0";
   return (
     <span role="img" aria-label={STATUS_LABEL[status]}>
-      {status === "running" && <LoaderCircle className={cn(className, "animate-spin")} />}
+      {status === "running" && (
+        <span className={cn(className, "grid place-items-center")}>
+          <span aria-hidden="true" className="ripple" />
+        </span>
+      )}
       {status === "done" && <Check className={cn(className, "text-success")} />}
       {status === "failed" && <X className={cn(className, "text-destructive")} />}
       {status === "stopped" && <Square className={cn(className, "text-muted-foreground")} />}
@@ -258,6 +255,7 @@ export function TurnView({
     ? (members.find((member) => member.agentId === turn.agentId) ?? FORMER_MEMBER)
     : null;
   const identity = author ?? (name !== undefined && color !== undefined ? { name, color } : null);
+  const state = figureState(null, turn, false);
   const reply = (
     <>
       {turn.items.map((item) => {
@@ -267,7 +265,14 @@ export function TurnView({
           ) : null;
         }
         if (item.type === "text") {
-          return <Markdown key={item.id} text={item.text} members={members} />;
+          return (
+            <Markdown
+              key={item.id}
+              text={item.text}
+              members={members}
+              trailing={turn.status === "running" && item.id === turn.items.at(-1)?.id}
+            />
+          );
         }
         if (item.type === "approval") {
           return (
@@ -286,7 +291,7 @@ export function TurnView({
         texts.length === 0 &&
         steps.length === 0 &&
         approvals.length === 0 && (
-          <p role="status" className="animate-pulse text-sm text-muted-foreground">
+          <p role="status" className="text-sm text-muted-foreground">
             Working…
           </p>
         )}
@@ -333,12 +338,17 @@ export function TurnView({
       {identity ? (
         <div className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-2.5 gap-y-1.5">
           <span data-figure-avatar="" className="block size-7">
-            <AgentAvatar color={identity.color} className="size-7" />
+            <AgentAvatar
+              color={identity.color}
+              className="size-7"
+              state={members && turn.status === "running" ? state : undefined}
+            />
           </span>
           <div className="flex min-h-7 items-center gap-2.5">
             <span className="truncate font-heading text-[15px] leading-7 font-semibold">
               {identity.name}
             </span>
+            {state === "thinking" && <InkDrops />}
             {members && <FigureTray steps={steps} color={identity.color} />}
           </div>
           <div className="col-start-2 grid min-w-0 content-start gap-2">{reply}</div>
