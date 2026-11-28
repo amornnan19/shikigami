@@ -22,6 +22,9 @@ pub const DATA_DIR_ENV: &str = "SHIKIGAMI_DATA_DIR";
 #[cfg(feature = "e2e")]
 const E2E_BACKGROUND_ENV: &str = "SHIKIGAMI_E2E_BACKGROUND";
 
+#[cfg(feature = "e2e")]
+const E2E_THEME_ENV: &str = "SHIKIGAMI_E2E_THEME";
+
 pub struct DataDir(pub PathBuf);
 
 pub struct AppStartupError(pub String);
@@ -81,6 +84,17 @@ pub fn run() {
             #[cfg(all(feature = "e2e", target_os = "macos"))]
             if std::env::var_os(E2E_BACKGROUND_ENV).is_some_and(|value| value == "1") {
                 app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+            }
+            #[cfg(feature = "e2e")]
+            if let Some(window) = app.get_webview_window("main") {
+                let theme = match std::env::var(E2E_THEME_ENV).as_deref() {
+                    Ok("dark") => Some(tauri::Theme::Dark),
+                    Ok("light") => Some(tauri::Theme::Light),
+                    _ => None,
+                };
+                if theme.is_some() {
+                    let _ = window.set_theme(theme);
+                }
             }
             let resolved = resolve_data_dir(app);
             let data_dir = resolved.clone().unwrap_or_default();

@@ -64,7 +64,7 @@ export function AgentView({
       </header>
       <AttentionBanner agent={agent} />
       {query.isError && (
-        <p role="alert" className="px-6 py-3 text-sm text-red-600">
+        <p role="alert" className="px-6 py-3 text-sm text-destructive">
           Could not load the conversation.
         </p>
       )}

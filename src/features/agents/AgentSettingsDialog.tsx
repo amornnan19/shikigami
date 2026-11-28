@@ -154,7 +154,7 @@ function SignInSection({ agent }: { agent: Agent }) {
         }}
       />
       {save.isError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {asAgentError(save.error).message}
         </p>
       )}

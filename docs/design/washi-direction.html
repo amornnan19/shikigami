@@ -1,0 +1,1642 @@
+<title>Shikigami Washi Direction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: a tabbed design artifact; each tab is one long sheet of washi, sections are ruled bands, components shown on a light and a dark sheet side by side. */
+:root, .t-light {
+  --paper: #F2ECDF;
+  --paper-raised: #FBF8F1;
+  --paper-sunk: #E8E0CF;
+  --ink: #1F1E24;
+  --ink-muted: #6A6459;
+  --line: #D9CFBC;
+  --edge: #C9BCA3;
+  --shu: #C2391F;
+  --on-shu: #FFF7EE;
+  --ok: #3E7348;
+  --warn: #94610F;
+  --danger: #A12340;
+  --shade: rgba(74, 52, 24, .20);
+  --a-ai: #3B5A8C;
+  --a-matcha: #58793A;
+  --a-kincha: #A9741C;
+  --a-fuji: #76599A;
+  --a-sabi: #3A7A75;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 .34 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #13151E;
+    --paper-raised: #1B1E2A;
+    --paper-sunk: #0E1017;
+    --ink: #ECE4D3;
+    --ink-muted: #9D978A;
+    --line: #2B2F3F;
+    --edge: #07080D;
+    --shu: #E5573A;
+    --on-shu: #13151E;
+    --ok: #86B98A;
+    --warn: #DDAA4F;
+    --danger: #EE7A90;
+    --shade: rgba(0, 0, 0, .55);
+    --a-ai: #86A3D6;
+    --a-matcha: #9BBE79;
+    --a-kincha: #E0AE5A;
+    --a-fuji: #B49AD6;
+    --a-sabi: #7DC0B8;
+    --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .88 0 0 0 0 .80 .14 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], .t-dark {
+  --paper: #13151E;
+  --paper-raised: #1B1E2A;
+  --paper-sunk: #0E1017;
+  --ink: #ECE4D3;
+  --ink-muted: #9D978A;
+  --line: #2B2F3F;
+  --edge: #07080D;
+  --shu: #E5573A;
+  --on-shu: #13151E;
+  --ok: #86B98A;
+  --warn: #DDAA4F;
+  --danger: #EE7A90;
+  --shade: rgba(0, 0, 0, .55);
+  --a-ai: #86A3D6;
+  --a-matcha: #9BBE79;
+  --a-kincha: #E0AE5A;
+  --a-fuji: #B49AD6;
+  --a-sabi: #7DC0B8;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .88 0 0 0 0 .80 .14 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+/* Derived tokens: declared on every themed root so they resolve against that root's palette. */
+:root, .t-light, .t-dark {
+  --wash: color-mix(in oklab, var(--ink) 6%, var(--paper-raised));
+  --hover: color-mix(in oklab, var(--ink) 5%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 22%, var(--line));
+  --e0: 0 0 0 1px var(--line);
+  --e1: 0 0 0 1px var(--line), 0 1px 0 var(--edge);
+  --e2: 0 0 0 1px var(--line), 0 1px 0 var(--edge), 0 8px 16px -10px var(--shade);
+  --e3: 0 0 0 1px var(--line), 0 2px 0 var(--edge), 0 22px 40px -18px var(--shade);
+
+  --f-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --f-ui: "Zen Kaku Gothic New", "Hiragino Sans", -apple-system, "Helvetica Neue", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --r-1: 2px; --r-2: 4px; --r-3: 8px; --r-4: 14px; --r-pill: 999px;
+
+  /* Motion (v4). Slow and soft: the shortest loop is 1600ms. */
+  --m-dur-stroke: 200ms;
+  --m-step-word: 180ms;
+  --m-dur-settle: 600ms;
+  --m-dur-brush: 1600ms;
+  --m-dur-breath: 2400ms;
+  --m-dur-flutter: 2800ms;
+  --m-dur-ring: 3200ms;
+  --m-dur-drift: 3600ms;
+  --m-dur-work: 4000ms;
+  --m-dur-think: 4800ms;
+  --m-dur-bow: 4800ms;
+  --m-dur-crumple: 4800ms;
+  --m-dur-sway: 5600ms;
+  --m-ease-paper: cubic-bezier(.37, 0, .63, 1);
+  --m-ease-settle: cubic-bezier(.33, 1, .68, 1);
+  --m-ease-ink: cubic-bezier(.12, .6, .3, 1);
+  --m-ease-lift: cubic-bezier(.55, 0, .75, .25);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper) var(--grain-img);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.t-light, .t-dark { background: var(--paper) var(--grain-img); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; margin: 0; font-weight: 700; }
+p { margin: 0; }
+code, .mono { font-family: var(--f-mono); }
+
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--paper);
+}
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top .r1 { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; min-height: 52px; padding-block: 6px; }
+.mini-mark { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 700; font-size: 16px; flex-wrap: wrap; }
+.mini-mark svg { width: 24px; height: 24px; }
+.mini-mark .job { font: 500 13px var(--f-ui); color: var(--ink-muted); }
+.hside { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.meta { font: 12px var(--f-mono); color: var(--ink-muted); }
+.seg { display: inline-flex; padding: 2px; border-radius: var(--r-2); box-shadow: var(--e0); background: var(--paper-sunk); }
+.seg button {
+  font: 500 13px/1 var(--f-ui); color: var(--ink-muted); background: transparent; border: 0;
+  padding: 7px 12px; border-radius: 3px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--paper-raised); color: var(--ink); box-shadow: var(--e1); }
+.seg button:disabled { cursor: default; opacity: .5; }
+
+/* Tabs */
+.top .r2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 0 16px; flex-wrap: wrap; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; margin-bottom: -1px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { font: 500 13.5px/1 var(--f-ui); color: var(--ink-muted); background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 12px 10px 11px; cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.mctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block: 6px 8px; }
+.cbtn { font: 500 12.5px/1 var(--f-ui); height: 28px; padding: 0 11px; border-radius: var(--r-2); border: 0; cursor: pointer;
+  background: var(--paper-raised); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 0 var(--edge);
+  display: inline-flex; align-items: center; gap: 7px; }
+.cbtn:hover { background: var(--wash); }
+.cbtn:disabled { opacity: .45; cursor: default; }
+.cbtn svg { width: 10px; height: 10px; }
+.switch i { width: 24px; height: 14px; border-radius: 7px; background: var(--paper-sunk); box-shadow: inset 0 0 0 1px var(--line-strong); position: relative; flex: none; }
+.switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-muted); transition: transform 160ms ease-out; }
+.switch[aria-pressed="true"] i { background: var(--ink); box-shadow: none; }
+.switch[aria-pressed="true"] i::after { transform: translateX(10px); background: var(--paper-raised); }
+.seg.sm button { padding: 6px 9px; font-size: 12.5px; }
+
+/* Page sections */
+.band { padding-block: var(--s-7); border-bottom: 1px solid var(--line); }
+.band:last-of-type { border-bottom: 0; }
+.sec-head { display: grid; gap: 6px; margin-bottom: var(--s-5); }
+.sec-head h2 { font-size: 26px; line-height: 1.25; }
+.sec-head p { color: var(--ink-muted); max-width: 66ch; }
+h3.sub { font-size: 18px; font-weight: 600; margin: var(--s-6) 0 var(--s-3); }
+
+/* Overview */
+.hero { padding-block: var(--s-8) var(--s-7); display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--s-7); align-items: start; }
+.hero .eyebrow { font: 500 13px var(--f-mono); color: var(--ink-muted); margin-bottom: var(--s-4); }
+.hero h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.2; font-weight: 700; margin-bottom: var(--s-5); }
+.statement { font-size: 17px; line-height: 1.75; max-width: 66ch; }
+.rules { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: 10px; max-width: 66ch; }
+.rules li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14.5px; color: var(--ink-muted); }
+.rules li b { color: var(--ink); font-weight: 700; }
+.rules .tick { width: 14px; height: 14px; margin-top: 5px; border-radius: 2px; }
+.hero-art { display: grid; justify-items: center; gap: 12px; padding-top: 8px; }
+.hero-art svg.big { width: 168px; height: 224px; color: var(--a-ai); filter: drop-shadow(0 1px 0 var(--edge)); }
+.hero-art figcaption { font: 12px var(--f-mono); color: var(--ink-muted); text-align: center; }
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr; } .hero-art { justify-items: start; } .hero-art svg.big { width: 108px; height: 144px; } .hero-art figcaption { text-align: left; } }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin: 0; }
+.facts div { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.facts dt { font: 700 12px var(--f-ui); color: var(--ink-muted); letter-spacing: .02em; }
+.facts dd { margin: 0; font-size: 14px; }
+@media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+
+/* Colour */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+@media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
+.sheet { border-radius: var(--r-3); box-shadow: var(--e2); padding: var(--s-5); min-width: 0; }
+.sheet-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: var(--s-4); }
+.sheet-title h3 { font-size: 18px; font-weight: 600; }
+.sheet-title span { font: 12px var(--f-mono); color: var(--ink-muted); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px; }
+.sw { display: grid; gap: 6px; min-width: 0; }
+.sw .chip { height: 52px; border-radius: var(--r-2); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); }
+.sw b { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+.sw small { display: block; font: 12px/1.4 var(--f-mono); color: var(--ink-muted); }
+.agent-sw { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.agent-sw h4 { font: 700 13px var(--f-ui); margin-bottom: 10px; }
+.agent-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.agent-row .sw .chip { height: 32px; }
+@media (max-width: 460px) { .agent-row { grid-template-columns: repeat(3, 1fr); } }
+
+/* Type */
+.type-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6); align-items: start; }
+@media (max-width: 900px) { .type-grid { grid-template-columns: 1fr; } }
+.scale { display: grid; }
+.scale-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-top: 1px solid var(--line); align-items: baseline; }
+.scale-row:last-child { border-bottom: 1px solid var(--line); }
+.scale-row .spec { font: 12px/1.5 var(--f-mono); color: var(--ink-muted); }
+.scale-row .spec b { display: block; color: var(--ink); font-weight: 500; font-size: 13px; }
+.ts-display { font: 700 36px/44px var(--f-display); }
+.ts-title { font: 600 20px/28px var(--f-display); }
+.ts-body { font: 400 14px/22px var(--f-ui); max-width: 60ch; }
+.ts-small { font: 500 12px/16px var(--f-ui); color: var(--ink-muted); }
+.ts-mono { font: 400 12.5px/20px var(--f-mono); }
+@media (max-width: 560px) { .scale-row { grid-template-columns: 1fr; gap: 6px; } .ts-display { font-size: 28px; line-height: 36px; } }
+.wordmark-card { border-radius: var(--r-3); box-shadow: var(--e2); background: var(--paper-raised); padding: var(--s-6) var(--s-5); display: grid; gap: var(--s-5); }
+.wm-big { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.wm-big svg { width: 60px; height: 60px; flex: none; }
+.wm-big .kanji { font: 800 52px/1 var(--f-display); letter-spacing: .02em; }
+.wm-big .latin { font: 600 26px/1 var(--f-display); letter-spacing: .01em; }
+.wm-small { display: flex; align-items: center; gap: 10px; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.wm-small svg { width: 22px; height: 22px; }
+.wm-small span { font: 700 17px/1 var(--f-display); }
+.wm-notes { font-size: 13px; color: var(--ink-muted); display: grid; gap: 6px; }
+.licence { margin-top: var(--s-5); font-size: 13.5px; color: var(--ink-muted); max-width: 70ch; }
+.licence b { color: var(--ink); }
+
+/* Spacing, radius, elevation */
+.tok-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+@media (max-width: 960px) { .tok-grid { grid-template-columns: 1fr; } }
+.tok-grid h3, .mot-grid h3 { font-size: 17px; font-weight: 600; margin-bottom: var(--s-3); }
+.space-list { display: grid; gap: 8px; }
+.space-row { display: grid; grid-template-columns: 52px 40px 1fr; gap: 10px; align-items: center; font: 12px var(--f-mono); color: var(--ink-muted); }
+.space-row b { color: var(--ink); font-weight: 500; }
+.space-row i { display: block; height: 10px; background: var(--ink); opacity: .78; border-radius: 1px; }
+.radius-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+.rad { display: grid; gap: 6px; font: 12px/1.4 var(--f-mono); color: var(--ink-muted); }
+.rad i { display: block; height: 60px; background: var(--paper-raised); box-shadow: var(--e1); }
+.rad b { color: var(--ink); font-weight: 500; }
+.elev-list { display: grid; gap: 14px; }
+.elev { background: var(--paper-raised); border-radius: var(--r-3); padding: 12px 14px; display: grid; gap: 2px; }
+.elev b { font: 500 13px var(--f-mono); }
+.elev span { font-size: 13px; color: var(--ink-muted); }
+.elev.e0 { background: var(--paper); box-shadow: var(--e0); }
+.elev.e1 { box-shadow: var(--e1); }
+.elev.e2 { box-shadow: var(--e2); }
+.elev.e3 { box-shadow: var(--e3); }
+
+/* Motion tokens */
+.mot-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s-6); }
+@media (max-width: 900px) { .mot-grid { grid-template-columns: 1fr; } }
+.dur-list { display: grid; }
+.dur { display: grid; grid-template-columns: minmax(0, 150px) 64px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding-block: 8px; border-top: 1px solid var(--line); }
+.dur:last-child { border-bottom: 1px solid var(--line); }
+.dur code { font-size: 12.5px; }
+.dur .v { font: 12px var(--f-mono); color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.dur .bar { height: 6px; background: var(--paper-sunk); border-radius: 3px; box-shadow: var(--e0); overflow: hidden; }
+.dur .bar i { display: block; height: 100%; background: var(--ink); opacity: .7; }
+.dur small { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-muted); }
+@media (max-width: 480px) { .dur { grid-template-columns: minmax(0, 1fr) 64px; } .dur .bar { grid-column: 1 / -1; } }
+.ease-list { display: grid; gap: 12px; }
+.ease { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; background: var(--paper-raised); box-shadow: var(--e1); border-radius: var(--r-3); padding: 10px 12px; }
+.ease svg { width: 64px; height: 64px; overflow: visible; }
+.ease svg .grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.ease svg .curve { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.ease div { display: grid; gap: 2px; min-width: 0; }
+.ease code { font-size: 12.5px; font-weight: 500; }
+.ease .val { font: 11.5px var(--f-mono); color: var(--ink-muted); overflow-wrap: anywhere; }
+.ease .use { font-size: 12.5px; color: var(--ink-muted); }
+.mrules { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 72ch; font-size: 14px; }
+.mrules b { font-weight: 700; }
+
+/* Token export */
+.export { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+@media (max-width: 900px) { .export { grid-template-columns: 1fr; } }
+.exp { min-width: 0; display: grid; gap: 8px; }
+.exp-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.exp-h b { font: 700 13px var(--f-ui); }
+pre.code { margin: 0; font: 12px/19px var(--f-mono); background: var(--paper-sunk); box-shadow: var(--e0); border-radius: var(--r-2); padding: 12px 14px; max-height: 420px; overflow: auto; white-space: pre; }
+
+/* Components (kit) */
+.kit { display: grid; gap: var(--s-5); }
+.kit-label { font: 500 12px var(--f-mono); color: var(--ink-muted); margin-bottom: 10px; display: block; }
+.side-demo { background: var(--paper-sunk); border-radius: var(--r-3); box-shadow: var(--e0); padding: 8px; display: grid; gap: 2px; }
+
+.av { --c: var(--a-ai); width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: color-mix(in oklab, var(--c) 17%, var(--paper-raised)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent); }
+.av > svg { width: 12px; height: 16px; color: var(--c); }
+.av.lg { width: 28px; height: 28px; }
+.av.lg > svg { width: 14px; height: 19px; }
+.av.xl { width: 32px; height: 32px; }
+.av.xl > svg.hgs { width: 16px; height: 21px; }
+.av.xl > svg.hgf { width: 23px; height: 28px; margin-top: 1px; overflow: visible; }
+.av-wrap { position: relative; width: 32px; height: 32px; display: block; flex: none; }
+
+.row { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: var(--r-2); font-size: 14px; color: var(--ink); cursor: default; }
+.row.xl { min-height: 44px; }
+.row:hover { background: var(--hover); }
+.row.current { background: var(--paper-raised); box-shadow: var(--e1); }
+.row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.row .st { font-size: 12px; color: var(--ink-muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.needs { font: 700 11px/1 var(--f-ui); letter-spacing: .03em; color: var(--shu); white-space: nowrap;
+  border: 1px solid color-mix(in oklab, var(--shu) 60%, transparent); background: color-mix(in oklab, var(--shu) 10%, transparent);
+  padding: 4px 6px 3px; border-radius: 3px; }
+.unread { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.fail { color: var(--danger); }
+
+.chat { display: grid; gap: 18px; }
+.bubble { justify-self: end; max-width: 82%; background: var(--wash); box-shadow: var(--e0); border-radius: 14px 14px 4px 14px; padding: 9px 14px; font-size: 14px; line-height: 22px; }
+.bubble .t { display: block; text-align: right; font: 11px var(--f-mono); color: var(--ink-muted); margin-top: 2px; }
+.reply { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px 10px; }
+.reply.xl { grid-template-columns: 32px minmax(0, 1fr); gap: 6px 12px; }
+.who { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.reply.xl .who { align-items: center; min-height: 32px; }
+.who b { font: 600 15px/28px var(--f-display); }
+.who .t { font: 11px var(--f-mono); color: var(--ink-muted); }
+.reply .body { grid-column: 2; font-size: 14px; line-height: 22px; display: grid; gap: 8px; min-width: 0; align-content: start; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.step { font: 11.5px/1.6 var(--f-mono); color: var(--ink-muted); background: var(--paper-raised); box-shadow: var(--e0); border-radius: var(--r-2); padding: 1px 7px; }
+.step .plus { color: var(--ok); }
+.mention { --c: var(--a-ai); display: inline-flex; align-items: center; gap: 3px; vertical-align: baseline;
+  padding: 0 7px 0 4px; border-radius: var(--r-pill); font-weight: 700; font-size: .93em; line-height: 1.55;
+  background: color-mix(in oklab, var(--c) 15%, transparent); color: color-mix(in oklab, var(--c) 72%, var(--ink)); }
+.mention svg { width: 8px; height: 11px; color: var(--c); }
+
+.appr { background: var(--paper-raised); border-radius: var(--r-3); box-shadow: var(--e2); padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.appr-head { display: flex; align-items: center; gap: 10px; }
+.appr-head .seal { width: 20px; height: 20px; flex: none; }
+.appr-head b { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; }
+.appr-head .t { font: 11px var(--f-mono); color: var(--ink-muted); }
+.cmd { font: 12.5px/20px var(--f-mono); background: var(--paper-sunk); box-shadow: var(--e0); border-radius: var(--r-1); padding: 8px 10px; overflow-x: auto; white-space: pre; }
+.cmd .p { color: var(--ink-muted); }
+.appr-meta { font-size: 12px; color: var(--ink-muted); }
+.appr-meta code { font-size: 11.5px; color: var(--ink); }
+.appr-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.appr-foot .note { font-size: 12px; color: var(--ink-muted); }
+.btns { display: flex; gap: 8px; }
+.btn { font: 500 13px/1 var(--f-ui); height: 30px; padding: 0 13px; border-radius: var(--r-2); border: 0; cursor: pointer;
+  background: var(--paper-raised); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 0 var(--edge); }
+.btn:hover { background: var(--wash); }
+.btn.ink { background: var(--ink); color: var(--paper-raised); box-shadow: 0 1px 0 var(--edge); }
+.btn.ink:hover { background: color-mix(in oklab, var(--ink) 86%, var(--paper)); }
+.appr.done { background: transparent; box-shadow: var(--e0); padding: 10px 14px; gap: 0; }
+.done-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink-muted); }
+.done-row code { font-size: 12px; color: var(--ink); }
+.done-row .sp { flex: 1; }
+.stamp { font: 700 10.5px/1 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px 3px; border-radius: 3px;
+  border: 1.5px solid currentColor; transform: rotate(-4deg); display: inline-block; }
+.stamp.ok { color: var(--ok); }
+.stamp.no { color: var(--danger); }
+
+.figures { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.fig { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 8px; border-radius: var(--r-3); background: var(--paper-raised); box-shadow: var(--e1); }
+.fig svg { width: 36px; height: 48px; filter: drop-shadow(0 1px 0 var(--edge)); }
+.fig span { font: 11px var(--f-mono); color: var(--ink-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+.marks-row { gap: 22px; }
+.marks-row .who-mini { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--f-display); }
+.marks-row .st-mini { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-muted); }
+
+/* Working-state marks (shared by Components, Screens and Motion) */
+.ripple { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); flex: none; display: inline-block; }
+.ripple::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink-muted); opacity: 0;
+  animation: ripple var(--m-dur-breath) var(--m-ease-ink) infinite; }
+@keyframes ripple { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(2.9); opacity: 0; } }
+
+.drops { display: inline-flex; align-items: center; gap: 3px; height: 12px; }
+.drops i { width: 5px; height: 5px; border-radius: 50%; opacity: .6;
+  background: radial-gradient(circle at 50% 55%, var(--ink-muted) 0 50%, color-mix(in oklab, var(--ink-muted) 45%, transparent) 68%, transparent 74%);
+  animation: drop-bloom var(--m-dur-breath) var(--m-ease-ink) infinite both; }
+.drops i:nth-child(2) { animation-delay: calc(var(--m-dur-breath) / 6); }
+.drops i:nth-child(3) { animation-delay: calc(var(--m-dur-breath) / 3); }
+@keyframes drop-bloom { 0% { opacity: 0; transform: scale(.35); } 28% { opacity: .9; transform: scale(1); } 55% { opacity: .85; transform: scale(1.06); } 85%, 100% { opacity: 0; transform: scale(1.2); } }
+
+.enso { position: absolute; left: -6px; top: -6px; width: 44px; height: 44px; overflow: visible; pointer-events: none; }
+.enso circle { fill: none; stroke: var(--ink-muted); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 7;
+  animation: enso var(--m-dur-ring) var(--m-ease-paper) infinite; }
+@keyframes enso { 0% { stroke-dashoffset: 100; opacity: .9; } 62% { stroke-dashoffset: 7; opacity: .9; } 80% { stroke-dashoffset: 7; opacity: .9; } 100% { stroke-dashoffset: 7; opacity: 0; } }
+
+.seal-pulse { position: relative; width: 18px; height: 18px; display: inline-grid; flex: none; }
+.seal-pulse > svg { width: 100%; height: 100%; animation: seal-breathe var(--m-dur-breath) var(--m-ease-paper) infinite; }
+.seal-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 13%; border: 1.5px solid var(--shu); opacity: 0;
+  animation: seal-ring var(--m-dur-breath) var(--m-ease-ink) infinite; }
+@keyframes seal-breathe { 50% { transform: scale(1.06); } }
+@keyframes seal-ring { 0% { transform: scale(1); opacity: .55; } 75%, 100% { transform: scale(1.7); opacity: 0; } }
+
+.stream .w { display: inline-block; white-space: pre; overflow: hidden; vertical-align: bottom; }
+.stream .tip { width: 8px; height: 15px; display: inline-block; vertical-align: -2px; margin-left: 1px; transform: rotate(18deg); transform-origin: 50% 0; overflow: visible; }
+.tip-stick { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.tip-tuft { fill: var(--ink); }
+
+/* Still fallback: the Reduce motion preview, and the whole page when macOS Reduce motion is on. */
+.rm .ripple::after { animation: none; opacity: .35; transform: scale(2); }
+.rm .drops i { animation: none; opacity: .6; transform: none; }
+.rm .enso circle { animation: none; stroke-dashoffset: 7; opacity: .75; }
+.rm .seal-pulse > svg, .rm .seal-pulse::after { animation: none; }
+
+/* Mock */
+.mock-fit { overflow-x: auto; border-radius: 12px; }
+.mock-fit.scaled { overflow: hidden; position: relative; }
+.mock-fit.scaled .win { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.mock-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.mock-bar span { font: 12px var(--f-mono); color: var(--ink-muted); }
+.linkbtn { font: 500 13px var(--f-ui); color: var(--ink); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+
+.win { width: 1280px; height: 800px; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 268px 1fr;
+  background: var(--paper) var(--grain-img); box-shadow: var(--e3); font-size: 14px; line-height: 22px; }
+.w-side { background: var(--paper-sunk); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 0 10px 10px; min-width: 0; }
+.lights { display: flex; gap: 8px; height: 46px; align-items: center; padding-left: 6px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 18%, var(--paper-sunk)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); }
+.w-brand { display: flex; align-items: center; gap: 9px; padding: 2px 8px 14px; }
+.w-brand svg { width: 22px; height: 22px; }
+.w-brand span { font: 700 16px/1 var(--f-display); }
+.w-search { margin: 0 2px 14px; height: 30px; border-radius: var(--r-2); background: var(--paper); box-shadow: var(--e0); display: flex; align-items: center; padding: 0 10px; font-size: 13px; color: var(--ink-muted); justify-content: space-between; }
+.w-search kbd { font: 11px var(--f-mono); color: var(--ink-muted); }
+.w-group { display: grid; gap: 1px; margin-bottom: 16px; }
+.w-group-h { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 4px; font: 700 12px var(--f-ui); color: var(--ink-muted); letter-spacing: .02em; }
+.w-group-h .add { width: 20px; height: 20px; border-radius: var(--r-2); display: grid; place-items: center; font: 500 15px/1 var(--f-ui); color: var(--ink-muted); }
+.hash { width: 24px; height: 24px; border-radius: 6px; flex: none; display: grid; place-items: center; font: 600 13px var(--f-mono); color: var(--ink-muted); box-shadow: var(--e0); background: var(--paper); }
+.hash.xl { width: 32px; height: 32px; border-radius: var(--r-3); font-size: 14px; }
+.w-foot { margin-top: auto; border-top: 1px solid var(--line); padding: 10px 10px 0; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); }
+
+.w-main { display: grid; grid-template-rows: 62px 1fr auto; min-width: 0; }
+.w-head { display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+.w-head .tt { display: grid; line-height: 1.25; }
+.w-head .tt b { font: 600 18px var(--f-display); }
+.w-head .tt span { font: 11.5px var(--f-mono); color: var(--ink-muted); }
+.w-head .sp { flex: 1; }
+.tag { font: 500 12px/1 var(--f-ui); color: var(--ink-muted); padding: 6px 9px; border-radius: var(--r-pill); box-shadow: var(--e0); background: var(--paper-raised); display: inline-flex; gap: 6px; align-items: center; }
+.tag .lock { width: 9px; height: 11px; }
+.w-scroll { overflow: hidden; padding: 24px 0; }
+.w-col { width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+.day { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; font: 11.5px var(--f-mono); color: var(--ink-muted); }
+.day::before, .day::after { content: ""; height: 1px; background: var(--line); }
+.w-compose { padding: 0 24px 20px; }
+.compose { width: 760px; margin: 0 auto; background: var(--paper-raised); border-radius: var(--r-3); box-shadow: var(--e2); padding: 12px 14px 10px; display: grid; gap: 10px; }
+.compose .ph { color: var(--ink-muted); font-size: 14px; }
+.compose-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.compose-foot .hint { font-size: 12px; color: var(--ink-muted); display: inline-flex; gap: 8px; align-items: center; }
+.compose-foot .hint .seal { width: 14px; height: 14px; }
+.send { width: 30px; height: 30px; border-radius: var(--r-2); background: var(--ink); opacity: .35; display: grid; place-items: center; }
+.send svg { width: 14px; height: 14px; color: var(--paper-raised); }
+.w-new { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; margin: 2px 0 6px; border-radius: var(--r-2);
+  border: 1px dashed var(--line-strong); font: 500 13.5px/1 var(--f-ui); color: var(--ink-muted); }
+.w-new .plus-slot { width: 32px; height: 32px; flex: none; display: grid; place-items: center; font: 500 16px/1 var(--f-ui); color: var(--ink); }
+
+/* Motion tab */
+.os-note { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+.m-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--s-5); align-items: start; }
+@media (max-width: 760px) { .m-grid { grid-template-columns: 1fr; } }
+.stage { --c: var(--a-ai); background: var(--paper-raised); border-radius: var(--r-3); box-shadow: var(--e2); padding: var(--s-5) var(--s-4); display: grid; gap: var(--s-4); justify-items: center; min-width: 0; }
+.stage-fig { position: relative; width: 170px; height: 210px; max-width: 100%; }
+.stage-fig .hgf { position: absolute; inset: 0; width: 170px; height: 210px; color: var(--c); overflow: visible; filter: drop-shadow(0 1px 0 var(--edge)); }
+.stage-fig .floor { position: absolute; left: 20px; right: 20px; top: 186px; height: 1px; background: var(--line-strong); }
+.stage-fig .state-seal { position: absolute; left: 0; top: 44px; width: 28px; height: 28px; opacity: 0; transition: opacity var(--m-dur-settle) var(--m-ease-settle); }
+#mA[data-state="waiting"] .state-seal { opacity: 1; }
+.stage-cap { display: grid; gap: 4px; text-align: center; max-width: 46ch; }
+.stage-cap b { font: 600 20px/28px var(--f-display); }
+.stage-cap span { color: var(--ink-muted); font-size: 14px; }
+.stage-cap .tokline { font: 12px var(--f-mono); }
+.picker { display: grid; gap: 4px; align-content: start; }
+@media (max-width: 760px) { .picker { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+.pk { display: grid; gap: 2px; text-align: left; font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: var(--r-2); padding: 9px 12px; cursor: pointer; }
+.pk b { font: 700 14px/1.3 var(--f-ui); }
+.pk span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.4; }
+.pk:hover { background: var(--hover); }
+.pk[aria-checked="true"] { background: var(--paper-raised); box-shadow: var(--e1); }
+.real { display: grid; gap: var(--s-5); }
+.real .reply .body { min-height: 66px; }
+.wait { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wait code { font-size: 12.5px; }
+.enso.state-only { display: none; }
+#mA[data-state="tool"] .enso.state-only { display: block; }
+
+.hgf g { transform-box: view-box; transform-origin: 0 0; }
+.hgf .P { transition: transform var(--m-dur-settle) var(--m-ease-settle); }
+.rm .hgf .P { transition: none; }
+.hgf .crease { fill: none; stroke: color-mix(in oklab, var(--ink) 50%, transparent); stroke-width: .6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.hgf .brush { opacity: 0; transition: opacity var(--m-dur-settle) var(--m-ease-settle); }
+.hgf .brush-stick { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.hgf .brush-tuft { fill: var(--ink); }
+#mA[data-state="writing"] .hgf .brush { opacity: 1; }
+.hgf .drop { fill: var(--ink-muted); opacity: 0; }
+.rm #mA[data-state="thinking"] .hgf .drop { opacity: .55; }
+.rm #mA[data-state="failed"] .hgf .crease { opacity: .8; }
+
+.marks { display: grid; gap: var(--s-5); }
+.stream { min-height: 66px; }
+
+.tbl-wrap { overflow-x: auto; margin-top: var(--s-5); }
+table.spec { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13.5px; }
+.spec th { text-align: left; font: 700 12px var(--f-ui); color: var(--ink-muted); padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line-strong); letter-spacing: .02em; }
+.spec td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.spec td:first-child { font-weight: 700; white-space: nowrap; }
+.spec code { font-size: 12px; display: block; white-space: nowrap; }
+
+/* Decisions */
+.dec { list-style: none; margin: 0; padding: 0; display: grid; max-width: 80ch; }
+.dec li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+.dec li:last-child { border-bottom: 1px solid var(--line); }
+.dec .v { font: 500 12px/22px var(--f-mono); color: var(--ink-muted); }
+.dec .d { display: grid; gap: 4px; }
+.dec .d b { font-size: 15px; }
+.dec .d span { font-size: 14px; color: var(--ink-muted); }
+.dec .d .rej { font-size: 13px; }
+.open-q { margin: 0; padding-left: 20px; display: grid; gap: 10px; max-width: 72ch; font-size: 14.5px; }
+
+/* Changelog */
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 72ch; }
+.log li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding-block: 10px; border-top: 1px solid var(--line); font-size: 14px; }
+.log li:last-child { border-bottom: 1px solid var(--line); }
+.log .v { font: 500 13px/22px var(--f-mono); color: var(--ink-muted); }
+.log li:first-child .v { color: var(--ink); }
+@media (max-width: 640px) { .log li { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; } }
+
+.foot { padding-block: var(--s-6) var(--s-7); font-size: 13px; color: var(--ink-muted); border-top: 1px solid var(--line); }
+</style>
+
+<!-- Shared shapes. Hidden with zero size, not display:none, so the fold gradient still renders. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#000" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".20"/>
+    </linearGradient>
+    <path id="hg-path" d="M21 18.4A8 8 0 1 1 27 18.4L27 22L43 21L45.5 24.5L43 29L33 29L34 46L36.5 50L33 51L33 62L26.5 62L25 52L24 50.5L23 52L21.5 62L15 62L15 51L11.5 50L14 46L15 29L5 29L2.5 24.5L5 21L21 22Z"/>
+  </defs>
+  <symbol id="hg" viewBox="0 0 48 64">
+    <use href="#hg-path" fill="currentColor"/>
+    <use href="#hg-path" fill="url(#fold)"/>
+  </symbol>
+  <symbol id="seal" viewBox="0 0 40 40">
+    <rect x="1" y="1" width="38" height="38" rx="5" style="fill:var(--shu)"/>
+    <rect x="4" y="4" width="32" height="32" rx="3" fill="none" style="stroke:var(--on-shu)" stroke-width="1.2" stroke-opacity=".55"/>
+    <svg x="10" y="6.5" width="20" height="27" viewBox="0 0 48 64"><use href="#hg-path" style="fill:var(--on-shu)"/></svg>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 9 11"><path d="M2 5V3.5a2.5 2.5 0 0 1 5 0V5h.5a.5.5 0 0 1 .5.5v4.5a.5.5 0 0 1-.5.5h-6A.5.5 0 0 1 1 10V5.5A.5.5 0 0 1 1.5 5zm1 0h3V3.5a1.5 1.5 0 0 0-3 0z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap r1">
+    <div class="mini-mark"><svg aria-hidden="true"><use href="#seal"/></svg><span>式神 Shikigami</span><span class="job">Washi design direction</span></div>
+    <div class="hside">
+      <span class="meta">v5 · 28 Nov 2026 · Approved</span>
+      <div class="seg" role="group" aria-label="Page theme">
+        <button type="button" id="th-light" data-set="light" aria-pressed="false">Light</button>
+        <button type="button" id="th-dark" data-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap r2">
+    <div class="tabs" role="tablist" aria-label="Design artifact sections">
+      <button type="button" class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+      <button type="button" class="tab" role="tab" id="tab-design-system" data-tab="design-system" aria-controls="panel-design-system" aria-selected="false" tabindex="-1">Design system</button>
+      <button type="button" class="tab" role="tab" id="tab-components" data-tab="components" aria-controls="panel-components" aria-selected="false" tabindex="-1">Components</button>
+      <button type="button" class="tab" role="tab" id="tab-screens" data-tab="screens" aria-controls="panel-screens" aria-selected="false" tabindex="-1">Screens</button>
+      <button type="button" class="tab" role="tab" id="tab-motion" data-tab="motion" aria-controls="panel-motion" aria-selected="false" tabindex="-1">Motion</button>
+      <button type="button" class="tab" role="tab" id="tab-decisions" data-tab="decisions" aria-controls="panel-decisions" aria-selected="false" tabindex="-1">Decisions</button>
+      <button type="button" class="tab" role="tab" id="tab-changelog" data-tab="changelog" aria-controls="panel-changelog" aria-selected="false" tabindex="-1">Changelog</button>
+    </div>
+    <div class="mctl" id="mctl" role="group" aria-label="Motion playback" hidden>
+      <button type="button" class="cbtn" id="m-play" aria-label="Pause"><svg viewBox="0 0 10 10" aria-hidden="true"><path id="m-play-ico" d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg><span id="m-play-txt">Pause</span></button>
+      <button type="button" class="cbtn" id="m-replay"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5A3.5 3.5 0 1 1 1.6 5.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5 0v3.2L7 1.6z" fill="currentColor"/></svg>Replay</button>
+      <div class="seg sm" role="group" aria-label="Speed">
+        <button type="button" id="sp-05" data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button type="button" id="sp-1" data-rate="1" aria-pressed="true">1×</button>
+        <button type="button" id="sp-2" data-rate="2" aria-pressed="false">2×</button>
+      </div>
+      <button type="button" class="cbtn switch" id="m-reduce" aria-pressed="false"><i aria-hidden="true"></i>Reduce motion</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Overview ============ -->
+  <div class="tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+    <section class="wrap hero" aria-labelledby="dir-h">
+      <div>
+        <p class="eyebrow">Direction: washi and ink, with a vermilion seal</p>
+        <h1 id="dir-h">Paper figures that do the work, and a red seal when they need you</h1>
+        <p class="statement">Shikigami should look like a desk of washi sheets written on in sumi ink. Each shikigami is a small paper figure cut from a single sheet and given its own colour, so you can tell agents apart at a glance. The only red on screen is the vermilion of a seal, and it marks the moments that need you: an approval waiting, or an agent that has stopped to ask. Surfaces are paper laid on paper, separated by hairlines and a faint lower edge, with no glass, blur or heavy shadow. Headings are set in a Mincho serif that carries Japanese and Latin together, and everything you operate is set in a quiet gothic sans. The direction stays away from tourist Japan: no torii, cherry blossom, waves, gold leaf, brush-script interface text or red-and-black lacquer. It borrows nothing from any game, anime or existing app.</p>
+        <ul class="rules">
+          <li><i class="tick" style="background:var(--shu)"></i><span><b>Vermilion means you are needed.</b> Needs you, a pending approval, the app mark. Primary buttons are ink, never red.</span></li>
+          <li><i class="tick" style="background:var(--a-ai)"></i><span><b>Agent colours identify; they never signal state.</b> State uses the seal, success, warning and danger tokens.</span></li>
+          <li><i class="tick" style="background:var(--ink)"></i><span><b>The ground has grain, the sheets are smooth.</b> Fibre texture only on the window background; raised paper is flat colour.</span></li>
+          <li><i class="tick" style="background:var(--ink-muted)"></i><span><b>The paper moves slowly.</b> The figure and its ink marks show what a shikigami is doing; nothing loops faster than once per second.</span></li>
+        </ul>
+      </div>
+      <figure class="hero-art" style="margin:0">
+        <svg class="big" viewBox="0 0 48 64" aria-label="Paper hitogata figure"><use href="#hg"/></svg>
+        <figcaption>hitogata · one continuous cut<br>folded down the centre line</figcaption>
+      </figure>
+    </section>
+    <section class="band" aria-labelledby="about-h" style="border-top:1px solid var(--line)">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="about-h">About this artifact</h2></div>
+        <dl class="facts">
+          <div><dt>Goal</dt><dd>One visual direction for the Shikigami desktop app, concrete enough to build the theme, the main window and the agent figure from it.</dd></div>
+          <div><dt>Builds on</dt><dd>Shikigami as built so far (Tauri 2, React, shadcn/ui on Radix, Tailwind). Token names are written to become CSS custom properties in the app theme.</dd></div>
+          <div><dt>Status</dt><dd>Approved by the user in v5. Every open question is decided.</dd></div>
+          <div><dt>Where to look</dt><dd>Design system for tokens and the export block, Motion for the animated figure, Decisions for what was settled and why.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Design system ============ -->
+  <div class="tabpanel" role="tabpanel" id="panel-design-system" aria-labelledby="tab-design-system">
+    <section class="band" aria-labelledby="col-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="col-h">Colour</h2>
+          <p>Light is warm washi under daylight; dark is indigo-black ink with paper-coloured text. Each role keeps its name across both. Hex values below are read from the live tokens.</p>
+        </div>
+        <div class="pair">
+          <div class="sheet t-light" data-swatches>
+            <div class="sheet-title"><h3>Light · Washi</h3><span>:root</span></div>
+            <div class="swatches"></div>
+            <div class="agent-sw"><h4>Agent colours</h4><div class="agent-row"></div></div>
+          </div>
+          <div class="sheet t-dark" data-swatches>
+            <div class="sheet-title"><h3>Dark · Ai-zumi ink</h3><span>[data-theme="dark"]</span></div>
+            <div class="swatches"></div>
+            <div class="agent-sw"><h4>Agent colours</h4><div class="agent-row"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="type-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="type-h">Type</h2>
+          <p>Shippori Mincho for headings and names, Zen Kaku Gothic New for everything you read and click, IBM Plex Mono for paths, commands and times. The two Japanese faces share a stroke contrast that sits well together at small sizes.</p>
+        </div>
+        <div class="type-grid">
+          <div class="scale">
+            <div class="scale-row"><div class="spec"><b>display</b>Mincho 700 · 36/44</div><div class="ts-display">Your shikigami, at work on this Mac</div></div>
+            <div class="scale-row"><div class="spec"><b>title</b>Mincho 600 · 20/28</div><div class="ts-title">Tsubame · 式神の設定</div></div>
+            <div class="scale-row"><div class="spec"><b>body</b>Gothic 400 · 14/22</div><div class="ts-body">Each shikigami works in its own folder and asks before anything risky. 各エージェントは自分のフォルダで作業し、危険な操作の前に確認します。</div></div>
+            <div class="scale-row"><div class="spec"><b>small</b>Gothic 500 · 12/16</div><div class="ts-small">Scheduled · every weekday at 09:00 · next run in 3 h</div></div>
+            <div class="scale-row"><div class="spec"><b>mono</b>Plex Mono 400 · 12.5/20</div><div class="ts-mono">$ bun run test&nbsp;&nbsp;~/Shikigami/tsubame</div></div>
+          </div>
+          <div class="wordmark-card">
+            <div class="wm-big">
+              <svg aria-hidden="true"><use href="#seal"/></svg>
+              <div style="display:grid;gap:8px"><span class="kanji">式神</span><span class="latin">Shikigami</span></div>
+            </div>
+            <div class="wm-small"><svg aria-hidden="true"><use href="#seal"/></svg><span>式神 Shikigami</span></div>
+            <div class="wm-notes">
+              <span>Mark: the hitogata cut out of a vermilion seal. It is the one place red appears at rest.</span>
+              <span>Wordmark: 式神 in Mincho 800, Shikigami in Mincho 600. The inline form sits on one line at title size.</span>
+            </div>
+          </div>
+        </div>
+        <p class="licence"><b>Licences and loading.</b> All three families are SIL Open Font License 1.1. The app bundles the font files inside the Tauri build; it never loads them from a font service at run time, because Shikigami connects to nothing except agent providers. This page loads them from Google Fonts only for the preview.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="tok-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="tok-h">Spacing, radius, elevation</h2>
+          <p>A 4 px grid. Small radii, because cut paper has crisp corners; only chat bubbles and pills round off. Elevation is a stack of sheets: a hairline, then a darker lower edge, then a short soft shadow for the few things that float.</p>
+        </div>
+        <div class="tok-grid">
+          <div>
+            <h3>Spacing</h3>
+            <div class="space-list">
+              <div class="space-row"><b>s-1</b><span>4</span><i style="width:4px"></i></div>
+              <div class="space-row"><b>s-2</b><span>8</span><i style="width:8px"></i></div>
+              <div class="space-row"><b>s-3</b><span>12</span><i style="width:12px"></i></div>
+              <div class="space-row"><b>s-4</b><span>16</span><i style="width:16px"></i></div>
+              <div class="space-row"><b>s-5</b><span>24</span><i style="width:24px"></i></div>
+              <div class="space-row"><b>s-6</b><span>32</span><i style="width:32px"></i></div>
+              <div class="space-row"><b>s-7</b><span>48</span><i style="width:48px"></i></div>
+              <div class="space-row"><b>s-8</b><span>64</span><i style="width:64px"></i></div>
+            </div>
+          </div>
+          <div>
+            <h3>Radius</h3>
+            <div class="radius-list">
+              <div class="rad"><i style="border-radius:2px"></i><span><b>r-1 · 2</b><br>code, stamps</span></div>
+              <div class="rad"><i style="border-radius:4px"></i><span><b>r-2 · 4</b><br>buttons, rows</span></div>
+              <div class="rad"><i style="border-radius:8px"></i><span><b>r-3 · 8</b><br>sheets, cards</span></div>
+              <div class="rad"><i style="border-radius:14px"></i><span><b>r-4 · 14</b><br>chat bubbles</span></div>
+              <div class="rad"><i style="border-radius:999px"></i><span><b>pill</b><br>mentions, tags</span></div>
+            </div>
+          </div>
+          <div>
+            <h3>Elevation</h3>
+            <div class="elev-list">
+              <div class="elev e0"><b>e0 · flat</b><span>Hairline only. Sidebar groups, code, tags.</span></div>
+              <div class="elev e1"><b>e1 · laid sheet</b><span>Hairline and a 1 px lower edge. Rows, cards.</span></div>
+              <div class="elev e2"><b>e2 · lifted sheet</b><span>Adds a short soft shadow. Approval, composer.</span></div>
+              <div class="elev e3"><b>e3 · held sheet</b><span>Longer shadow. Dialogs, menus, the window.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="mot-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="mot-h">Motion</h2>
+          <p>New in v4. Every duration and easing the Motion tab uses, by name. Values are read from the live tokens; bars are to scale against the longest loop.</p>
+        </div>
+        <div class="mot-grid">
+          <div><h3>Durations</h3><div class="dur-list" id="dur-list"></div></div>
+          <div><h3>Easings</h3><div class="ease-list" id="ease-list"></div></div>
+        </div>
+        <h3 class="sub">Rules</h3>
+        <ul class="mrules">
+          <li><b>Slow and soft.</b> The shortest loop is <code>--m-dur-brush</code> (1.6 s). Nothing blinks, flashes or pulses faster than once per second.</li>
+          <li><b>Only the shikigami moves.</b> The figure and its ink marks carry motion; panels, text and buttons appear without animation.</li>
+          <li><b>Vermilion moves only when you are needed.</b> The seal pulse in Waiting for you is the only red that moves.</li>
+          <li><b>No jumps.</b> Entering a state eases from the current pose over <code>--m-dur-settle</code> with <code>--m-ease-settle</code>.</li>
+          <li><b>CSS, SVG and the Web Animations API only.</b> No video, GIF or animation runtime.</li>
+          <li><b>Reduce motion.</b> When macOS Reduce motion is on, every loop stops and each state holds a still pose; the marks stay as still ink so the state still reads.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="exp-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="exp-h">Tokens for code</h2>
+          <p>Every token on this tab as CSS custom properties and as JSON, generated from the page's live values. The names are the names to use in the app.</p>
+        </div>
+        <div class="export">
+          <div class="exp"><div class="exp-h"><b>CSS custom properties</b><button type="button" class="cbtn" id="copy-css" data-copy="exp-css">Copy CSS</button></div><pre class="code" id="exp-css" tabindex="0"></pre></div>
+          <div class="exp"><div class="exp-h"><b>JSON</b><button type="button" class="cbtn" id="copy-json" data-copy="exp-json">Copy JSON</button></div><pre class="code" id="exp-json" tabindex="0"></pre></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Components ============ -->
+  <div class="tabpanel" role="tabpanel" id="panel-components" aria-labelledby="tab-components">
+    <section class="band" aria-labelledby="kit-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="kit-h">Components</h2>
+          <p>The same parts on a light and a dark sheet. These two sheets ignore the page toggle so both themes stay in view.</p>
+        </div>
+        <div class="pair">
+          <div class="sheet t-light" data-kit><div class="sheet-title"><h3>Light</h3><span>washi</span></div></div>
+          <div class="sheet t-dark" data-kit><div class="sheet-title"><h3>Dark</h3><span>ai-zumi</span></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Screens ============ -->
+  <div class="tabpanel" role="tabpanel" id="panel-screens" aria-labelledby="tab-screens">
+    <section class="band" aria-labelledby="mock-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="mock-h">Main window</h2>
+          <p>A chat with Tsubame, paused on an approval. Sidebar avatars are 32 px (v5). In the app, the sidebar avatars and the chat-header avatar play the figure's motion; this mock is still. The window follows the page toggle above.</p>
+        </div>
+        <div class="mock-bar">
+          <span id="mock-scale">1280 × 800</span>
+          <button type="button" class="linkbtn" id="mock-toggle">View at 100%</button>
+        </div>
+        <div class="mock-fit" id="mock-fit">
+          <div class="win" role="img" aria-label="Shikigami main window mock at 1280 by 800">
+            <aside class="w-side">
+              <div class="lights"><i></i><i></i><i></i></div>
+              <div class="w-brand"><svg aria-hidden="true"><use href="#seal"/></svg><span>式神 Shikigami</span></div>
+              <div class="w-search"><span>Search</span><kbd>⌘K</kbd></div>
+              <div class="w-group">
+                <div class="w-group-h"><span>Shikigami</span></div>
+                <div class="w-new"><span class="plus-slot">+</span>New shikigami</div>
+                <div class="row xl current"><span class="av xl" style="--c:var(--a-ai)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Tsubame</span><span class="needs">Needs you</span></div>
+                <div class="row xl"><span class="av xl" style="--c:var(--a-kincha)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Hotaru</span><span class="st"><i class="ripple"></i>Running</span></div>
+                <div class="row xl"><span class="av xl" style="--c:var(--a-matcha)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Sabi</span><span class="st">Done</span></div>
+                <div class="row xl"><span class="av xl" style="--c:var(--a-fuji)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Fuji</span><span class="st">09:00 daily</span></div>
+                <div class="row xl"><span class="av xl" style="--c:var(--a-sabi)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Kogarashi</span><span class="st">Yesterday</span></div>
+              </div>
+              <div class="w-group">
+                <div class="w-group-h"><span>Group chats</span><span class="add">+</span></div>
+                <div class="row xl"><span class="hash xl">#</span><span class="nm">release-crew</span><i class="unread"></i></div>
+                <div class="row xl"><span class="hash xl">#</span><span class="nm">docs-room</span><span class="st">Mon</span></div>
+              </div>
+              <div class="w-foot"><span>Settings</span><span>Claude Code 2.4</span></div>
+            </aside>
+            <section class="w-main">
+              <div class="w-head">
+                <span class="av lg" style="--c:var(--a-ai)"><svg><use href="#hg"/></svg></span>
+                <div class="tt"><b>Tsubame</b><span>~/Shikigami/tsubame</span></div>
+                <span class="sp"></span>
+                <span class="tag"><svg class="lock"><use href="#lock"/></svg>Workspace</span>
+                <span class="tag">2 routines</span>
+              </div>
+              <div class="w-scroll">
+                <div class="w-col">
+                  <div class="day">Today</div>
+                  <div class="bubble">Bump the changelog for 0.14.0 from the commits since v0.13.0, then run the tests.<span class="t">13:58</span></div>
+                  <div class="reply">
+                    <span class="av lg" style="--c:var(--a-ai)"><svg><use href="#hg"/></svg></span>
+                    <div class="who"><b>Tsubame</b><span class="t">14:01</span></div>
+                    <div class="body">
+                      <div class="steps"><span class="step">Read CHANGELOG.md</span><span class="step">git log v0.13.0..HEAD</span><span class="step">Edited CHANGELOG.md <span class="plus">+18</span></span></div>
+                      <p>I added a 0.14.0 section with six entries under Features and Fixes. Routine runs and the catch-up after a restart are the two headline items, so they go first.</p>
+                      <p>Once the tests pass I'll hand the wording to <span class="mention" style="--c:var(--a-kincha)"><svg><use href="#hg"/></svg>Hotaru</span>, who writes the Friday notes.</p>
+                    </div>
+                  </div>
+                  <div class="bubble">Sounds good, go ahead.<span class="t">14:01</span></div>
+                  <div class="appr">
+                    <div class="appr-head"><svg class="seal" aria-hidden="true"><use href="#seal"/></svg><b>Tsubame asks to run a command</b><span class="t">14:02</span></div>
+                    <div class="cmd"><span class="p">$ </span>bun run test</div>
+                    <div class="appr-meta">In <code>~/Shikigami/tsubame/shikigami</code> · Workspace · may write to <code>coverage/</code></div>
+                    <div class="appr-foot"><span class="note">No answer in 10 minutes counts as Deny.</span><div class="btns"><span class="btn" style="display:inline-flex;align-items:center">Deny</span><span class="btn ink" style="display:inline-flex;align-items:center">Allow once</span></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="w-compose">
+                <div class="compose">
+                  <span class="ph">Message Tsubame. Type @ to bring in another shikigami.</span>
+                  <div class="compose-foot"><span class="hint"><svg class="seal" aria-hidden="true"><use href="#seal"/></svg>Tsubame is waiting for your answer.</span><span class="send"><svg viewBox="0 0 14 14"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Motion ============ -->
+  <div class="tabpanel" role="tabpanel" id="panel-motion" aria-labelledby="tab-motion">
+    <div class="m-root" id="mroot">
+      <section class="band" aria-labelledby="ma-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="ma-h">The hitogata at work</h2>
+            <p>The figure is four pieces of the same sheet: head, two arms and body, overlapping at the neck and shoulders and filled alike, so it moves and still reads as one cut. Pick a state. The 32 px rows below play the same state at the size the app uses, on a light and a dark sheet. The bar above plays, pauses, replays and changes speed; Reduce motion shows the still fallback.</p>
+            <p class="os-note" id="os-note" hidden>Your Mac has Reduce motion turned on, so this preview starts with it on.</p>
+          </div>
+          <div id="mA" data-state="thinking">
+            <div class="m-grid">
+              <div class="stage">
+                <div class="stage-fig">
+                  <span class="floor" aria-hidden="true"></span>
+                  <span class="seal-pulse state-seal" aria-hidden="true"><svg><use href="#seal"/></svg></span>
+                  <span data-fig="stage" role="img" aria-label="Animated paper figure"></span>
+                </div>
+                <div class="stage-cap" aria-live="polite">
+                  <b id="st-name">Thinking</b>
+                  <span id="st-desc"></span>
+                  <span class="tokline" id="st-tok"></span>
+                  <span id="st-app"></span>
+                </div>
+              </div>
+              <div class="picker" role="radiogroup" aria-label="Agent state">
+                <button type="button" class="pk" role="radio" id="pk-idle" data-state="idle" aria-checked="false"><b>Idle</b><span>Paper in a breeze</span></button>
+                <button type="button" class="pk" role="radio" id="pk-thinking" data-state="thinking" aria-checked="true"><b>Thinking</b><span>Hand to chin, ink drops rise</span></button>
+                <button type="button" class="pk" role="radio" id="pk-writing" data-state="writing" aria-checked="false"><b>Writing a reply</b><span>A brush sweeps in rhythm</span></button>
+                <button type="button" class="pk" role="radio" id="pk-tool" data-state="tool" aria-checked="false"><b>Using a tool</b><span>Leans in, then straightens</span></button>
+                <button type="button" class="pk" role="radio" id="pk-waiting" data-state="waiting" aria-checked="false"><b>Waiting for you</b><span>Faces you, hand raised, seal</span></button>
+                <button type="button" class="pk" role="radio" id="pk-done" data-state="done" aria-checked="false"><b>Done</b><span>A small bow</span></button>
+                <button type="button" class="pk" role="radio" id="pk-failed" data-state="failed" aria-checked="false"><b>Failed</b><span>Crumples, then smooths out</span></button>
+              </div>
+            </div>
+            <h3 class="sub">At real size · 32 px avatar</h3>
+            <div class="pair">
+              <div class="sheet t-light" data-real><div class="sheet-title"><h3>Light</h3><span>washi</span></div></div>
+              <div class="sheet t-dark" data-real><div class="sheet-title"><h3>Dark</h3><span>ai-zumi</span></div></div>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="spec">
+              <thead><tr><th>State</th><th>What moves</th><th>Cycle</th><th>Easing</th><th>In the app</th><th>Reduce motion</th></tr></thead>
+              <tbody>
+                <tr><td>Idle</td><td>Whole sheet sways from the feet; arm edges flutter</td><td><code data-tok="--m-dur-sway"></code><code data-tok="--m-dur-flutter"></code></td><td><code>--m-ease-paper</code></td><td>Loops while idle</td><td>Rest pose, still</td></tr>
+                <tr><td>Thinking</td><td>Head tilts, right hand at the chin, ink drops drift up</td><td><code data-tok="--m-dur-think"></code><code data-tok="--m-dur-drift"></code></td><td><code>--m-ease-paper</code><code>--m-ease-ink</code></td><td>Loops until the first words or tool call</td><td>Hand at chin, three drops held still</td></tr>
+                <tr><td>Writing a reply</td><td>Right arm sweeps a brush; head follows</td><td><code data-tok="--m-dur-brush"></code></td><td><code>--m-ease-paper</code></td><td>Loops while the reply streams</td><td>Arm lowered holding the brush</td></tr>
+                <tr><td>Using a tool</td><td>Leans in from the feet, presses, straightens</td><td><code data-tok="--m-dur-work"></code></td><td><code>--m-ease-paper</code></td><td>Loops while a tool runs</td><td>Turned, both arms lowered to work</td></tr>
+                <tr><td>Waiting for you</td><td>Turns to face you, left hand raised; seal pulses</td><td><code data-tok="--m-dur-breath"></code></td><td><code>--m-ease-paper</code><code>--m-ease-ink</code></td><td>Loops until you answer</td><td>Hand raised, seal still</td></tr>
+                <tr><td>Done</td><td>A small bow: the sheet shortens from the feet, the head dips</td><td><code data-tok="--m-dur-bow"></code></td><td><code>--m-ease-paper</code></td><td>Plays once (3.2 s of the cycle), then Idle. Only when that chat is on screen; otherwise the sidebar row shows Done</td><td>Arms lowered, no bow</td></tr>
+                <tr><td>Failed</td><td>Parts twist and creases show, then the sheet smooths</td><td><code data-tok="--m-dur-crumple"></code></td><td><code>--m-ease-ink</code><code>--m-ease-settle</code></td><td>Plays once (3.7 s of the cycle). Only when that chat is on screen; otherwise the sidebar row shows Failed</td><td>Flat figure with faint creases</td></tr>
+                <tr><td>Any change</td><td>Pose eases from wherever the figure is</td><td><code data-tok="--m-dur-settle"></code></td><td><code>--m-ease-settle</code></td><td>Every state change</td><td>Snaps to the new pose</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="mb-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="mb-h">Working-state marks</h2>
+            <p>Small ink marks beside the name and the avatar say that a shikigami is busy. They are drawn in muted ink, never in an agent colour or vermilion, and each one is slow enough to sit in the corner of your eye.</p>
+          </div>
+          <div class="pair">
+            <div class="sheet t-light" data-marks><div class="sheet-title"><h3>Light</h3><span>washi</span></div></div>
+            <div class="sheet t-dark" data-marks><div class="sheet-title"><h3>Dark</h3><span>ai-zumi</span></div></div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="spec">
+              <thead><tr><th>Mark</th><th>Where</th><th>Motion</th><th>Cycle</th><th>Easing</th><th>Reduce motion</th></tr></thead>
+              <tbody>
+                <tr><td>Ink drops</td><td>After the name in the author row, while thinking</td><td>Three drops bloom and fade in turn, a sixth of a cycle apart</td><td><code data-tok="--m-dur-breath"></code></td><td><code>--m-ease-ink</code></td><td>Three drops at 60%</td></tr>
+                <tr><td>Brush tip</td><td>At the end of streaming text</td><td>Words are drawn in one by one; the tip rides the last word and lifts away at the end</td><td><code data-tok="--m-dur-stroke"></code><code data-tok="--m-step-word"></code><code data-tok="--m-dur-brush"></code></td><td><code>--m-ease-ink</code><code>--m-ease-lift</code></td><td>Text appears whole, tip rests at the end</td></tr>
+                <tr><td>Enso</td><td>Around the avatar, while a tool runs</td><td>A ring is drawn, held, lifted, and drawn again</td><td><code data-tok="--m-dur-ring"></code></td><td><code>--m-ease-paper</code></td><td>An open ring, still</td></tr>
+                <tr><td>Ink ripple</td><td>The sidebar working dot</td><td>A ring spreads from the dot and fades</td><td><code data-tok="--m-dur-breath"></code></td><td><code>--m-ease-ink</code></td><td>Dot with a faint still ring</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ Decisions ============ -->
+  <div class="tabpanel" role="tabpanel" id="panel-decisions" aria-labelledby="tab-decisions">
+    <section class="band" aria-labelledby="dec-h">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="dec-h">Decided</h2><p>Each with the reason and the option it ruled out. The version is the round it was settled in.</p></div>
+        <ol class="dec">
+          <li><span class="v">v1</span><span class="d"><b>Vermilion appears only when you are needed.</b><span>One colour that always means "look here" stays readable next to five agent colours.</span><span class="rej">Ruled out: a red primary button. Primary buttons are ink.</span></span></li>
+          <li><span class="v">v1</span><span class="d"><b>Agent colours identify; they never signal state.</b><span>A state has to read the same whichever agent is in it.</span><span class="rej">Ruled out: tinting a row or figure by its status.</span></span></li>
+          <li><span class="v">v1</span><span class="d"><b>Grain on the ground only; raised sheets are flat.</b><span>Text sits on flat colour and stays crisp.</span><span class="rej">Ruled out: textured cards.</span></span></li>
+          <li><span class="v">v1</span><span class="d"><b>Fonts ship inside the app.</b><span>Shikigami connects to nothing except agent providers.</span><span class="rej">Ruled out: loading fonts from a font service at run time.</span></span></li>
+          <li><span class="v">v4</span><span class="d"><b>Motion is built from CSS, SVG and the Web Animations API.</b><span>Durations and easings stay tokens shared with code, and every part can stop for Reduce motion.</span><span class="rej">Ruled out: video, GIF or an animation runtime.</span></span></li>
+          <li><span class="v">v4</span><span class="d"><b>The figure moves as four overlapping parts with one fill.</b><span>It still reads as one cut sheet at 32 px, and any agent colour works without redrawing.</span><span class="rej">Ruled out: a drawn frame sequence for each state.</span></span></li>
+          <li><span class="v">v4</span><span class="d"><b>The sidebar working dot is an ink ripple.</b><span>It reads as ink spreading on paper and never switches on and off.</span><span class="rej">Ruled out: the v3 dot that faded in and out.</span></span></li>
+          <li><span class="v">v4</span><span class="d"><b>Nothing loops faster than once per second.</b><span>Several agents can be busy at once; quick rhythms side by side turn into flicker.</span><span class="rej">Ruled out: a quick typing-dots rhythm for thinking.</span></span></li>
+          <li><span class="v">v5</span><span class="d"><b>Sidebar avatars are 32 px.</b><span>At 32 px the figure's motion reads; the Screens mock and the component sheet now use it.</span><span class="rej">Ruled out: keeping 24 px with a still figure and only the ripple.</span></span></li>
+          <li><span class="v">v5</span><span class="d"><b>Done and Failed do not play when that chat is off screen.</b><span>The sidebar row shows the state instead, so nothing moves where you are not looking.</span><span class="rej">Ruled out: playing anyway, or saving the gesture to play when you open the chat.</span></span></li>
+          <li><span class="v">v5</span><span class="d"><b>The chat-header avatar animates.</b><span>It is the avatar you are watching while the shikigami works.</span><span class="rej">Ruled out: a still header avatar, with motion only in the sidebar and the author row.</span></span></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Changelog ============ -->
+  <div class="tabpanel" role="tabpanel" id="panel-changelog" aria-labelledby="tab-changelog">
+    <section class="band" aria-labelledby="log-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="log-h">Changelog</h2>
+          <p>What changed in each round of this direction, newest first.</p>
+        </div>
+        <ol class="log" reversed>
+          <li><span class="v">v5</span><span>Approved by the user; open questions decided. Sidebar avatars are 32 px in the Screens mock and the component sheet, Done and Failed play only when that chat is on screen, and the chat-header avatar animates.</span></li>
+          <li><span class="v">v4</span><span>Page organised into tabs. New Motion tab: the hitogata animated for seven agent states at 160 px and at 32 px in both themes, the four working-state marks, playback controls and a Reduce motion preview. Motion tokens and a token export added to Design system, and a Decisions tab. The sidebar working dot is now an ink ripple. Asked by the user.</span></li>
+          <li><span class="v">v3</span><span>Shikigami wording throughout the main window, and a New shikigami button under the Shikigami heading.</span></li>
+          <li><span class="v">v2</span><span>MVP approval buttons (Deny, Allow once) and the Workspace label.</span></li>
+          <li><span class="v">v1</span><span>First draft.</span></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">Shikigami design direction · washi, sumi ink, vermilion seal. Original artwork and motion; type under SIL OFL 1.1.</footer>
+
+<template id="kit-tpl">
+  <div class="kit">
+    <div>
+      <span class="kit-label">Sidebar rows · 32 px avatar · current with Needs you, running, done</span>
+      <div class="side-demo">
+        <div class="row xl current"><span class="av xl" style="--c:var(--a-ai)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Tsubame</span><span class="needs">Needs you</span></div>
+        <div class="row xl"><span class="av xl" style="--c:var(--a-kincha)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Hotaru</span><span class="st"><i class="ripple"></i>Running</span></div>
+        <div class="row xl"><span class="av xl" style="--c:var(--a-matcha)"><svg class="hgs"><use href="#hg"/></svg></span><span class="nm">Sabi</span><span class="st">Done</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="kit-label">Chat · user bubble, agent reply with author row</span>
+      <div class="chat">
+        <div class="bubble">Can you check why the nightly routine skipped last night?<span class="t">08:12</span></div>
+        <div class="reply">
+          <span class="av lg" style="--c:var(--a-fuji)"><svg><use href="#hg"/></svg></span>
+          <div class="who"><b>Fuji</b><span class="t">08:13</span></div>
+          <div class="body">
+            <div class="steps"><span class="step">Read routines.log</span><span class="step">Edited schedule.toml <span class="plus">+1</span></span></div>
+            <p>The Mac was asleep at 02:00, so the run waited and caught up at 07:40. I asked <span class="mention" style="--c:var(--a-ai)"><svg><use href="#hg"/></svg>Tsubame</span> to confirm the output.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="kit-label">Approval · pending</span>
+      <div class="appr">
+        <div class="appr-head"><svg class="seal" aria-hidden="true"><use href="#seal"/></svg><b>Fuji asks to edit a file outside its folder</b><span class="t">08:14</span></div>
+        <div class="cmd"><span class="p">write </span>~/Documents/notes/routines.md</div>
+        <div class="appr-foot"><span class="note">No answer means Deny.</span><div class="btns"><button type="button" class="btn">Deny</button><button type="button" class="btn ink">Allow once</button></div></div>
+      </div>
+    </div>
+    <div>
+      <span class="kit-label">Approval · answered</span>
+      <div style="display:grid;gap:8px">
+        <div class="appr done"><div class="done-row"><span>Ran</span><code>bun run test</code><span class="sp"></span><span>You · 14:03</span><span class="stamp ok">Allowed</span></div></div>
+        <div class="appr done"><div class="done-row"><span>Write</span><code>~/Documents/notes/routines.md</code><span class="sp"></span><span>No answer · 08:24</span><span class="stamp no">Denied</span></div></div>
+      </div>
+    </div>
+    <div>
+      <span class="kit-label">Mention chips</span>
+      <div class="chips">
+        <span class="mention" style="--c:var(--a-ai)"><svg><use href="#hg"/></svg>Tsubame</span>
+        <span class="mention" style="--c:var(--a-kincha)"><svg><use href="#hg"/></svg>Hotaru</span>
+        <span class="mention" style="--c:var(--a-matcha)"><svg><use href="#hg"/></svg>Sabi</span>
+        <span class="mention" style="--c:var(--a-fuji)"><svg><use href="#hg"/></svg>Fuji</span>
+      </div>
+    </div>
+    <div>
+      <span class="kit-label">Working marks · thinking, tool use, running (see Motion)</span>
+      <div class="chips marks-row">
+        <span class="who-mini">Fuji<span class="drops" role="img" aria-label="Thinking"><i></i><i></i><i></i></span></span>
+        <span class="av-wrap"><span class="av xl" style="--c:var(--a-ai)"><svg class="hgs"><use href="#hg"/></svg></span><svg class="enso" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" pathLength="100" transform="rotate(-100 22 22)"/></svg></span>
+        <span class="st-mini"><i class="ripple"></i>Running</span>
+      </div>
+    </div>
+    <div>
+      <span class="kit-label">Hitogata · one figure per agent colour</span>
+      <div class="figures">
+        <div class="fig"><svg style="color:var(--a-ai)" aria-hidden="true"><use href="#hg"/></svg><span>ai</span></div>
+        <div class="fig"><svg style="color:var(--a-matcha)" aria-hidden="true"><use href="#hg"/></svg><span>matcha</span></div>
+        <div class="fig"><svg style="color:var(--a-kincha)" aria-hidden="true"><use href="#hg"/></svg><span>kincha</span></div>
+        <div class="fig"><svg style="color:var(--a-fuji)" aria-hidden="true"><use href="#hg"/></svg><span>fuji</span></div>
+        <div class="fig"><svg style="color:var(--a-sabi)" aria-hidden="true"><use href="#hg"/></svg><span>sabi</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="real-tpl">
+  <div class="real">
+    <div>
+      <span class="kit-label">Sidebar row</span>
+      <div class="side-demo"><div class="row xl current"><span class="av xl" style="--c:var(--a-ai)" data-fig="row"></span><span class="nm">Tsubame</span><span class="st" data-slot="side"></span></div></div>
+    </div>
+    <div>
+      <span class="kit-label">Agent author row</span>
+      <div class="reply xl">
+        <span class="av-wrap"><span class="av xl" style="--c:var(--a-ai)" data-fig="author"></span><svg class="enso state-only" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" pathLength="100" transform="rotate(-100 22 22)"/></svg></span>
+        <div class="who"><b>Tsubame</b><span data-slot="who"></span><span class="t">14:02</span></div>
+        <div class="body" data-slot="body"></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="marks-tpl">
+  <div class="marks">
+    <div>
+      <span class="kit-label">Thinking · ink drops beside the name</span>
+      <div class="reply xl"><span class="av xl" style="--c:var(--a-fuji)"><svg class="hgs" aria-hidden="true"><use href="#hg"/></svg></span><div class="who"><b>Fuji</b><span class="drops" role="img" aria-label="Thinking"><i></i><i></i><i></i></span><span class="t">08:13</span></div></div>
+    </div>
+    <div>
+      <span class="kit-label">Writing · a brush tip trails the text</span>
+      <div class="reply xl"><span class="av xl" style="--c:var(--a-kincha)"><svg class="hgs" aria-hidden="true"><use href="#hg"/></svg></span><div class="who"><b>Hotaru</b><span class="t">08:14</span></div><div class="body"><p class="stream" data-text="The Mac was asleep at 02:00, so the nightly run waited and caught up at 07:40. Nothing was skipped."></p></div></div>
+    </div>
+    <div>
+      <span class="kit-label">Using a tool · an enso drawn around the avatar</span>
+      <div class="reply xl"><span class="av-wrap"><span class="av xl" style="--c:var(--a-ai)"><svg class="hgs" aria-hidden="true"><use href="#hg"/></svg></span><svg class="enso" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" pathLength="100" transform="rotate(-100 22 22)"/></svg></span><div class="who"><b>Tsubame</b><span class="t">14:02</span></div><div class="body"><div class="steps"><span class="step">Running bun run test</span></div></div></div>
+    </div>
+    <div>
+      <span class="kit-label">Sidebar · the working dot as an ink ripple</span>
+      <div class="side-demo"><div class="row xl"><span class="av xl" style="--c:var(--a-sabi)"><svg class="hgs" aria-hidden="true"><use href="#hg"/></svg></span><span class="nm">Kogarashi</span><span class="st"><i class="ripple"></i>Running</span></div></div>
+    </div>
+  </div>
+</template>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---------- Theme ---------- */
+  var KEY = 'shikigami-direction-theme';
+  try { var saved = localStorage.getItem(KEY); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('.r1 .seg button'));
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') return t;
+    return mq && mq.matches ? 'dark' : 'light';
+  }
+  function paintTheme() { var c = currentTheme(); themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === c)); }); }
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.setAttribute('data-theme', b.dataset.set);
+      try { localStorage.setItem(KEY, b.dataset.set); } catch (e) {}
+      paintTheme();
+    });
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', paintTheme);
+  paintTheme();
+
+  /* ---------- Clone sheets ---------- */
+  function cloneInto(sel, tplId) {
+    var tpl = document.getElementById(tplId);
+    document.querySelectorAll(sel).forEach(function (el) { el.appendChild(tpl.content.cloneNode(true)); });
+  }
+  cloneInto('[data-kit]', 'kit-tpl');
+  cloneInto('[data-real]', 'real-tpl');
+  cloneInto('[data-marks]', 'marks-tpl');
+
+  /* ---------- Tokens ---------- */
+  var rootCS = getComputedStyle(root);
+  function tok(name) { return rootCS.getPropertyValue(name).trim(); }
+  function ms(name) { return parseFloat(tok(name)) || 0; }
+  function ease(name) { return tok(name) || 'ease-in-out'; }
+
+  /* ---------- Swatches ---------- */
+  var roles = [
+    ['--paper', 'Paper', 'window background'],
+    ['--paper-raised', 'Raised paper', 'cards, bubbles'],
+    ['--paper-sunk', 'Sunken paper', 'sidebar, code'],
+    ['--ink', 'Ink', 'text'],
+    ['--ink-muted', 'Muted ink', 'secondary text, working marks'],
+    ['--line', 'Hairline', 'borders'],
+    ['--edge', 'Sheet edge', 'lower lip of a sheet'],
+    ['--shu', 'Vermilion seal', 'needs you'],
+    ['--ok', 'Success', 'allowed, passed'],
+    ['--warn', 'Warning', 'limits, retries'],
+    ['--danger', 'Danger', 'denied, failed']
+  ];
+  var agents = [['--a-ai', 'ai'], ['--a-matcha', 'matcha'], ['--a-kincha', 'kincha'], ['--a-fuji', 'fuji'], ['--a-sabi', 'sabi']];
+  function swatch(token, name) {
+    var d = document.createElement('div'); d.className = 'sw';
+    var chip = document.createElement('span'); chip.className = 'chip'; chip.style.background = 'var(' + token + ')';
+    var b = document.createElement('b'); b.textContent = name;
+    d.append(chip, b);
+    return d;
+  }
+  document.querySelectorAll('[data-swatches]').forEach(function (panel) {
+    var cs = getComputedStyle(panel);
+    var grid = panel.querySelector('.swatches');
+    roles.forEach(function (r) {
+      var d = swatch(r[0], r[1]);
+      var s = document.createElement('small'); s.textContent = cs.getPropertyValue(r[0]).trim().toUpperCase() + ' · ' + r[0];
+      var u = document.createElement('small'); u.textContent = r[2];
+      d.append(s, u); grid.appendChild(d);
+    });
+    var arow = panel.querySelector('.agent-row');
+    agents.forEach(function (a) {
+      var d = swatch(a[0], a[1]);
+      var s = document.createElement('small'); s.textContent = cs.getPropertyValue(a[0]).trim().toUpperCase();
+      d.append(s); arow.appendChild(d);
+    });
+  });
+
+  /* ---------- Motion tokens on the Design system tab ---------- */
+  var DUR = [
+    ['--m-dur-stroke', 'One word or brush stroke drawn in. A single gesture, never looped on its own.'],
+    ['--m-step-word', 'Gap between streamed words in the writing demo.'],
+    ['--m-dur-settle', 'Moving into a new pose when the state changes.'],
+    ['--m-dur-brush', 'One brush sweep; the bob of the brush tip. The shortest loop.'],
+    ['--m-dur-breath', 'Ink drops, ink ripple, seal pulse, the raised hand.'],
+    ['--m-dur-flutter', 'Paper edge flutter on the arms while idle.'],
+    ['--m-dur-ring', 'Enso drawn, held and lifted.'],
+    ['--m-dur-drift', 'One ink drop drifting up while thinking.'],
+    ['--m-dur-work', 'Lean in, work, straighten.'],
+    ['--m-dur-think', 'Head tilt and hand at the chin.'],
+    ['--m-dur-bow', 'Bow, rise and rest. Plays once in the app.'],
+    ['--m-dur-crumple', 'Crumple, hold and smooth out. Plays once in the app.'],
+    ['--m-dur-sway', 'Idle sway from the feet. The longest loop.']
+  ];
+  var EASE = [
+    ['--m-ease-paper', 'Sine in and out. Sways, sweeps, breathing loops.'],
+    ['--m-ease-settle', 'Ease out. Arriving at a pose, smoothing out.'],
+    ['--m-ease-ink', 'Fast start, long tail. Ink blooms, ripples, the crumple.'],
+    ['--m-ease-lift', 'Ease in. Lifting away and fading out.']
+  ];
+  var maxDur = Math.max.apply(null, DUR.map(function (d) { return ms(d[0]); }));
+  var durList = document.getElementById('dur-list');
+  DUR.forEach(function (d) {
+    var v = ms(d[0]);
+    var row = document.createElement('div'); row.className = 'dur';
+    row.innerHTML = '<code></code><span class="v"></span><span class="bar"><i></i></span><small></small>';
+    row.querySelector('code').textContent = d[0];
+    row.querySelector('.v').textContent = v + ' ms';
+    row.querySelector('.bar i').style.width = (v / maxDur * 100).toFixed(1) + '%';
+    row.querySelector('small').textContent = d[1];
+    durList.appendChild(row);
+  });
+  var easeList = document.getElementById('ease-list');
+  EASE.forEach(function (e) {
+    var val = tok(e[0]);
+    var n = (val.match(/-?[\d.]+/g) || [0, 0, 1, 1]).map(Number);
+    var S = 64;
+    var path = 'M0 ' + S + ' C' + (n[0] * S) + ' ' + (S - n[1] * S) + ' ' + (n[2] * S) + ' ' + (S - n[3] * S) + ' ' + S + ' 0';
+    var card = document.createElement('div'); card.className = 'ease';
+    card.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="grid" x="0" y="0" width="64" height="64"/><path class="curve" d="' + path + '"/></svg><div><code></code><span class="val"></span><span class="use"></span></div>';
+    card.querySelector('code').textContent = e[0];
+    card.querySelector('.val').textContent = val;
+    card.querySelector('.use').textContent = e[1];
+    easeList.appendChild(card);
+  });
+  document.querySelectorAll('[data-tok]').forEach(function (el) {
+    var n = el.getAttribute('data-tok');
+    el.textContent = n + ' · ' + ms(n) + 'ms';
+  });
+
+  /* ---------- Token export ---------- */
+  (function buildExport() {
+    var light = getComputedStyle(document.querySelector('.t-light[data-swatches]'));
+    var dark = getComputedStyle(document.querySelector('.t-dark[data-swatches]'));
+    var colorNames = ['--paper', '--paper-raised', '--paper-sunk', '--ink', '--ink-muted', '--line', '--edge', '--shu', '--on-shu', '--ok', '--warn', '--danger', '--shade', '--a-ai', '--a-matcha', '--a-kincha', '--a-fuji', '--a-sabi'];
+    var derived = [
+      ['--wash', 'color-mix(in oklab, var(--ink) 6%, var(--paper-raised))'],
+      ['--hover', 'color-mix(in oklab, var(--ink) 5%, transparent)'],
+      ['--line-strong', 'color-mix(in oklab, var(--ink) 22%, var(--line))'],
+      ['--e0', '0 0 0 1px var(--line)'],
+      ['--e1', '0 0 0 1px var(--line), 0 1px 0 var(--edge)'],
+      ['--e2', '0 0 0 1px var(--line), 0 1px 0 var(--edge), 0 8px 16px -10px var(--shade)'],
+      ['--e3', '0 0 0 1px var(--line), 0 2px 0 var(--edge), 0 22px 40px -18px var(--shade)']
+    ];
+    var fonts = ['--f-display', '--f-ui', '--f-mono'];
+    var space = ['--s-1', '--s-2', '--s-3', '--s-4', '--s-5', '--s-6', '--s-7', '--s-8'];
+    var radius = ['--r-1', '--r-2', '--r-3', '--r-4', '--r-pill'];
+    var durs = DUR.map(function (d) { return d[0]; });
+    var eases = EASE.map(function (e) { return e[0]; });
+    function v(cs, n) { return cs.getPropertyValue(n).trim(); }
+    var css = ['/* Shikigami washi tokens · v5 */', ':root {'];
+    css.push('  /* colour, light */');
+    colorNames.forEach(function (n) { css.push('  ' + n + ': ' + v(light, n) + ';'); });
+    css.push('  /* derived: same formula in both themes */');
+    derived.forEach(function (d) { css.push('  ' + d[0] + ': ' + d[1] + ';'); });
+    css.push('  /* type */');
+    fonts.forEach(function (n) { css.push('  ' + n + ': ' + tok(n) + ';'); });
+    css.push('  /* spacing and radius */');
+    space.concat(radius).forEach(function (n) { css.push('  ' + n + ': ' + tok(n) + ';'); });
+    css.push('  /* motion */');
+    durs.concat(eases).forEach(function (n) { css.push('  ' + n + ': ' + tok(n) + ';'); });
+    css.push('}', ':root[data-theme="dark"] {');
+    colorNames.forEach(function (n) { css.push('  ' + n + ': ' + v(dark, n) + ';'); });
+    css.push('}');
+    function strip(n) { return n.replace(/^--/, ''); }
+    function obj(list, fn) { var o = {}; list.forEach(function (n) { o[strip(n)] = fn(n); }); return o; }
+    var json = {
+      color: { light: obj(colorNames, function (n) { return v(light, n); }), dark: obj(colorNames, function (n) { return v(dark, n); }) },
+      derived: (function () { var o = {}; derived.forEach(function (d) { o[strip(d[0])] = d[1]; }); return o; })(),
+      font: obj(fonts, tok),
+      space: obj(space, tok),
+      radius: obj(radius, tok),
+      motion: { duration: obj(durs, tok), easing: obj(eases, tok) }
+    };
+    document.getElementById('exp-css').textContent = css.join('\n');
+    document.getElementById('exp-json').textContent = JSON.stringify(json, null, 2);
+  })();
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var pre = document.getElementById(btn.getAttribute('data-copy'));
+      function selectIt() {
+        try { var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+        btn.textContent = 'Selected, press ⌘C';
+        setTimeout(function () { btn.textContent = label; }, 2200);
+      }
+      try {
+        navigator.clipboard.writeText(pre.textContent).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = label; }, 1600);
+        }, selectIt);
+      } catch (e) { selectIt(); }
+    });
+  });
+
+  /* ---------- Mock window fit ---------- */
+  var box = document.getElementById('mock-fit');
+  var win = box.querySelector('.win');
+  var label = document.getElementById('mock-scale');
+  var toggle = document.getElementById('mock-toggle');
+  var actual = false;
+  function fit() {
+    if (actual) {
+      box.classList.remove('scaled'); win.style.transform = ''; box.style.height = '';
+      label.textContent = '1280 × 800 at 100%';
+      return;
+    }
+    var w = box.clientWidth;
+    if (!w) return;
+    var s = Math.min(1, w / 1280);
+    box.classList.add('scaled');
+    win.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(800 * s) + 'px';
+    label.textContent = '1280 × 800' + (s < 1 ? ' shown at ' + Math.round(s * 100) + '%' : '');
+    toggle.hidden = s >= 1;
+  }
+  toggle.addEventListener('click', function () {
+    actual = !actual;
+    toggle.textContent = actual ? 'Fit to width' : 'View at 100%';
+    fit();
+  });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener('resize', fit);
+
+  /* ---------- Motion ---------- */
+  var canAnimate = typeof Element.prototype.animate === 'function';
+  var osReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var mroot = document.getElementById('mroot');
+  var mA = document.getElementById('mA');
+  var reduce = !!(osReduce && osReduce.matches) || !canAnimate;
+  var paused = false, rate = 1, state = 'thinking';
+  if (osReduce && osReduce.matches) {
+    document.getElementById('os-note').hidden = false;
+    ['panel-components', 'panel-screens', 'panel-overview'].forEach(function (id) { document.getElementById(id).classList.add('rm'); });
+  }
+
+  // Figure geometry, in the 48 x 64 hitogata space. Pivots: feet, neck, shoulders.
+  var ORIGIN = { all: [24, 62], body: [24, 62], head: [24, 21], armL: [17, 25.3], armR: [31, 25.3] };
+  var PARTS = ['all', 'armL', 'body', 'head', 'armR'];
+  var PATH = {
+    head: 'M21 18.4A8 8 0 1 1 27 18.4L27 23.6L21 23.6Z',
+    body: 'M17 21.8L31 21.8Q33.6 22 33.6 25L33 29L34 46L36.5 50L33 51L33 62L26.5 62L25 52L24 50.5L23 52L21.5 62L15 62L15 51L11.5 50L14 46L15 29L14.4 25Q14.4 22 17 21.8Z',
+    armR: 'M31 21.6L43 21L45.5 24.5L43 29L31 29A3.7 3.7 0 0 1 31 21.6Z',
+    armL: 'M17 21.6L5 21L2.5 24.5L5 29L17 29A3.7 3.7 0 0 0 17 21.6Z'
+  };
+  var EXTRA = {
+    head: '<path class="crease" d="M18.6 7.5L25.5 12.4L21.4 16.2"/>',
+    body: '<path class="crease" d="M16.4 31.5L26.2 37.8L19.8 46.5M30.6 32.8L24.6 41.2M29 52.5L31.6 58"/>',
+    armL: '<path class="crease" d="M6.5 23L12 27.5"/>',
+    armR: '<path class="crease" d="M41 23L36 27.5"/><g class="brush" transform="rotate(-28 44.5 25)"><path class="brush-stick" d="M44.5 12.5V30"/><path class="brush-tuft" d="M43.1 29.5H45.9Q46.3 33.6 44.5 37.2Q42.7 33.6 43.1 29.5Z"/></g>'
+  };
+  function partMarkup(p) {
+    return '<g class="P" data-p="' + p + '"><g class="L" data-p="' + p + '"><path d="' + PATH[p] + '" fill="currentColor"/><path d="' + PATH[p] + '" fill="url(#fold)"/>' + (EXTRA[p] || '') + '</g></g>';
+  }
+  function figureMarkup() {
+    return '<svg class="hgf" viewBox="0 0 68 84" aria-hidden="true" focusable="false">' +
+      '<svg x="10" y="12" width="48" height="64" viewBox="0 0 48 64" overflow="visible">' +
+      '<g class="P" data-p="all"><g class="L" data-p="all">' + partMarkup('armL') + partMarkup('body') + partMarkup('head') + partMarkup('armR') + '</g></g>' +
+      '<circle class="drop" cx="36.5" cy="13" r="1.5"/><circle class="drop" cx="40" cy="9.5" r="1.15"/><circle class="drop" cx="34.6" cy="6.5" r=".9"/>' +
+      '</svg></svg>';
+  }
+  function T(p, v) {
+    var o = ORIGIN[p]; v = v || {};
+    return 'translate(' + (v.tx || 0) + 'px,' + (v.ty || 0) + 'px) translate(' + o[0] + 'px,' + o[1] + 'px) rotate(' + (v.r || 0) + 'deg) scale(' +
+      (v.sx == null ? 1 : v.sx) + ',' + (v.sy == null ? 1 : v.sy) + ') translate(' + (-o[0]) + 'px,' + (-o[1]) + 'px)';
+  }
+  // Poses each state holds (also the still fallback). Loops play on top of the pose.
+  var POSES = {
+    idle: {},
+    thinking: { all: { sx: .88 }, head: { r: 7 }, armR: { r: -138, sx: .6 }, armL: { r: -8 } },
+    writing: { all: { sx: .88 }, head: { r: 5 }, armR: { r: 26 }, armL: { r: -12 } },
+    tool: { all: { sx: .88 }, armR: { r: 30 }, armL: { r: -30 } },
+    waiting: { head: { r: -3 }, armL: { r: 72 }, armR: { r: 10 } },
+    done: { armR: { r: 40 }, armL: { r: -40 } },
+    failed: {}
+  };
+  var CRUMPLE = function (v) { return [{ e: 'ink' }, Object.assign({ o: .12 }, v), Object.assign({ o: .4, e: 'settle' }, v), { o: .78 }, {}]; };
+  var LOOPS = {
+    idle: [
+      { p: 'all', d: 'sway', k: [{}, { r: 1.6 }, {}, { r: -1.6 }, {}] },
+      { p: 'head', d: 'sway', k: [{}, { r: -1.2 }, {}, { r: 1.2 }, {}] },
+      { p: 'armL', d: 'flutter', k: [{}, { r: 2.5, sy: .92 }, { r: -1, sy: 1.03 }, {}] },
+      { p: 'armR', d: 'flutter', k: [{}, { r: -2.5, sy: .92 }, { r: 1, sy: 1.03 }, {}], ph: .5 }
+    ],
+    thinking: [
+      { p: 'head', d: 'think', k: [{}, { o: .4, r: 4 }, { o: .65, r: 4 }, {}] },
+      { p: 'armR', d: 'think', k: [{}, { o: .45, r: -4 }, { o: .7, r: -4 }, {}] },
+      { p: 'all', d: 'think', k: [{}, { r: -1 }, {}] }
+    ],
+    writing: [
+      { p: 'armR', d: 'brush', k: [{}, { r: 9 }, {}] },
+      { p: 'head', d: 'brush', k: [{}, { r: 1.5 }, {}] }
+    ],
+    tool: [
+      { p: 'all', d: 'work', k: [{}, { o: .1 }, { o: .35, r: 5, sy: .97 }, { o: .72, r: 5, sy: .97 }, { o: .92 }, {}] },
+      { p: 'head', d: 'work', k: [{}, { o: .1 }, { o: .35, r: 6 }, { o: .72, r: 6 }, { o: .92 }, {}] },
+      { p: 'armR', d: 'work', k: [{}, { o: .38 }, { o: .5, r: -7 }, { o: .64 }, {}] },
+      { p: 'armL', d: 'work', k: [{}, { o: .38 }, { o: .5, r: 5 }, { o: .64 }, {}] }
+    ],
+    waiting: [
+      { p: 'armL', d: 'breath', k: [{}, { r: 5 }, {}] },
+      { p: 'head', d: 'breath', k: [{}, { r: -1.5 }, {}] }
+    ],
+    done: [
+      { p: 'all', d: 'bow', k: [{}, { o: .1 }, { o: .34, sy: .93 }, { o: .52, sy: .93 }, { o: .76 }, {}] },
+      { p: 'head', d: 'bow', k: [{}, { o: .1 }, { o: .34, sy: .82, ty: 1 }, { o: .52, sy: .82, ty: 1 }, { o: .76 }, {}] }
+    ],
+    failed: [
+      { p: 'all', d: 'crumple', k: CRUMPLE({ r: -2, sx: .95, sy: .93 }) },
+      { p: 'head', d: 'crumple', k: CRUMPLE({ r: -10, ty: 1.2 }) },
+      { p: 'body', d: 'crumple', k: CRUMPLE({ r: 1.5, sx: .96 }) },
+      { p: 'armL', d: 'crumple', k: CRUMPLE({ r: -16, sy: .85 }) },
+      { p: 'armR', d: 'crumple', k: CRUMPLE({ r: 13, sy: .85 }) }
+    ]
+  };
+  var INFO = {
+    idle: ['Idle', 'Paper in a breeze: a gentle sway from the feet and a slight flutter at the arm edges.', '--m-dur-sway', 'Loops while the shikigami has nothing to do.'],
+    thinking: ['Thinking', 'The head tilts, one hand rises to the chin, and small ink drops drift up beside it.', '--m-dur-think', 'Loops until the first words or the first tool call.'],
+    writing: ['Writing a reply', 'One arm sweeps a small brush in rhythm with the text.', '--m-dur-brush', 'Loops while the reply streams.'],
+    tool: ['Using a tool', 'Leans in to work, then straightens, slowly and again.', '--m-dur-work', 'Loops while a tool runs.'],
+    waiting: ['Waiting for you', 'Turns to face you and raises a hand. The vermilion seal pulses beside it.', '--m-dur-breath', 'Loops until you answer.'],
+    done: ['Done', 'A small bow, then back to rest.', '--m-dur-bow', 'Plays once in the app. It repeats here so you can watch it.'],
+    failed: ['Failed', 'The paper crumples slightly, then smooths out.', '--m-dur-crumple', 'Plays once in the app. It repeats here so you can watch it.']
+  };
+  var DROPS = '<span class="drops" role="img" aria-label="Thinking"><i></i><i></i><i></i></span>';
+  var SIDE = {
+    idle: '2 h', thinking: '<i class="ripple"></i>Thinking', writing: '<i class="ripple"></i>Writing', tool: '<i class="ripple"></i>Running',
+    waiting: '<span class="needs">Needs you</span>', done: 'Done', failed: '<span class="fail">Failed</span>'
+  };
+  var BODY = {
+    idle: '<p>The 0.14.0 section is in CHANGELOG.md, with routine runs first.</p>',
+    thinking: '',
+    writing: '<p class="stream" data-text="I added a 0.14.0 section with six entries. Routine runs and the catch-up after a restart go first, then the fixes."></p>',
+    tool: '<div class="steps"><span class="step">Running bun run test</span></div>',
+    waiting: '<p class="wait"><span class="seal-pulse" aria-hidden="true"><svg><use href="#seal"/></svg></span><span>Waiting for your answer: run <code>bun run test</code>?</span></p>',
+    done: '<p>All 214 tests passed. The changelog is ready for Hotaru.</p>',
+    failed: '<p class="fail">The run stopped. Claude Code exited with code 1 after 4 minutes.</p>'
+  };
+
+  var figs = [];
+  document.querySelectorAll('[data-fig]').forEach(function (host) {
+    host.insertAdjacentHTML('beforeend', figureMarkup());
+    var svg = host.lastElementChild;
+    var f = { P: {}, L: {}, anims: [], creases: svg.querySelectorAll('.crease'), drops: svg.querySelectorAll('.drop') };
+    PARTS.forEach(function (p) { f.P[p] = svg.querySelector('.P[data-p="' + p + '"]'); f.L[p] = svg.querySelector('.L[data-p="' + p + '"]'); });
+    figs.push(f);
+  });
+  // The stage host is a span; move its svg into the stage box so it fills it.
+  var stageHost = document.querySelector('[data-fig="stage"]');
+  if (stageHost) { var sv = stageHost.querySelector('svg.hgf'); stageHost.parentNode.appendChild(sv); sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', 'Animated paper figure'); sv.removeAttribute('aria-hidden'); stageHost.remove(); }
+
+  /* Streaming text with a trailing brush tip (Web Animations). */
+  var TIP = '<svg class="tip" viewBox="0 0 10 18" aria-hidden="true"><path class="tip-stick" d="M5 .8V6.5"/><path class="tip-tuft" d="M2.7 6H7.3Q7.7 11 5 17Q2.3 11 2.7 6Z"/></svg>';
+  function prepStream(el) {
+    if (el._ready) return;
+    var words = el.getAttribute('data-text').split(' ');
+    el.textContent = '';
+    words.forEach(function (w, i) {
+      var s = document.createElement('span'); s.className = 'w';
+      s.textContent = w + (i < words.length - 1 ? ' ' : '');
+      s._full = ((w.length + 1) * .75).toFixed(2) + 'em';
+      el.appendChild(s);
+    });
+    el.insertAdjacentHTML('beforeend', TIP);
+    el._ready = true;
+  }
+  function stopStream(el) { (el._anims || []).forEach(function (a) { a.cancel(); }); el._anims = []; }
+  function runStream(el) {
+    stopStream(el); prepStream(el);
+    if (reduce || !canAnimate) return;
+    var words = el.querySelectorAll('.w'), tip = el.querySelector('.tip');
+    var step = ms('--m-step-word'), stroke = ms('--m-dur-stroke');
+    var lead = 300, writeEnd = lead + (words.length - 1) * step + stroke;
+    var holdEnd = writeEnd + 2200, fadeEnd = holdEnd + 500, total = fadeEnd + 400;
+    var eInk = ease('--m-ease-ink'), eLift = ease('--m-ease-lift');
+    var anims = [];
+    words.forEach(function (w, i) {
+      var s = lead + i * step, full = w._full;
+      anims.push(w.animate([
+        { offset: 0, maxWidth: '0em', opacity: 1 },
+        { offset: s / total, maxWidth: '0em', opacity: 1, easing: eInk },
+        { offset: (s + stroke) / total, maxWidth: full, opacity: 1 },
+        { offset: holdEnd / total, maxWidth: full, opacity: 1, easing: eLift },
+        { offset: fadeEnd / total, maxWidth: full, opacity: 0 },
+        { offset: 1, maxWidth: full, opacity: 0 }
+      ], { duration: total, iterations: Infinity }));
+    });
+    anims.push(tip.animate([
+      { offset: 0, opacity: 0 }, { offset: lead / total, opacity: .9 },
+      { offset: holdEnd / total, opacity: .9, easing: eLift }, { offset: fadeEnd / total, opacity: 0 }, { offset: 1, opacity: 0 }
+    ], { duration: total, iterations: Infinity }));
+    anims.push(tip.animate([{ transform: 'rotate(12deg)' }, { transform: 'rotate(26deg)' }, { transform: 'rotate(12deg)' }],
+      { duration: ms('--m-dur-brush'), iterations: Infinity, easing: ease('--m-ease-paper') }));
+    el._anims = anims;
+  }
+  function refreshStreams() { mroot.querySelectorAll('.stream').forEach(runStream); }
+
+  /* Playback: every animation in the Motion tab follows the bar. */
+  function isOneShot(a) { return a._bridge || (window.CSSTransition && a instanceof window.CSSTransition); }
+  function allAnims() { return mroot.getAnimations ? mroot.getAnimations({ subtree: true }) : []; }
+  function syncAll() {
+    allAnims().forEach(function (a) {
+      try {
+        if (a.playbackRate !== rate) a.playbackRate = rate;
+        if (paused) { if (isOneShot(a)) { if (a.playState !== 'finished') a.finish(); } else if (a.playState === 'running') a.pause(); }
+        else if (a.playState === 'paused') a.play();
+      } catch (e) {}
+    });
+  }
+  function replay() {
+    allAnims().forEach(function (a) { if (isOneShot(a)) return; try { a.currentTime = 0; } catch (e) {} });
+    syncAll();
+  }
+
+  function setState(s, bridge) {
+    state = s;
+    mA.setAttribute('data-state', s);
+    var settle = ms('--m-dur-settle'), eSettle = ease('--m-ease-settle');
+    figs.forEach(function (f) {
+      var caps = {};
+      if (bridge && !reduce) PARTS.forEach(function (p) { caps[p] = getComputedStyle(f.L[p]).transform; });
+      f.anims.forEach(function (a) { a.cancel(); }); f.anims = [];
+      var pose = POSES[s] || {};
+      PARTS.forEach(function (p) { f.P[p].style.transform = T(p, pose[p]); });
+      if (reduce || !canAnimate) return;
+      (LOOPS[s] || []).forEach(function (tr) {
+        var kf = tr.k.map(function (v) {
+          var o = { transform: T(tr.p, v), easing: ease('--m-ease-' + (v.e || 'paper')) };
+          if (v.o != null) o.offset = v.o;
+          return o;
+        });
+        f.anims.push(f.L[tr.p].animate(kf, { duration: ms('--m-dur-' + tr.d), iterations: Infinity, delay: settle, iterationStart: tr.ph || 0 }));
+      });
+      if (s === 'failed') f.creases.forEach(function (c) {
+        f.anims.push(c.animate([
+          { opacity: 0, easing: ease('--m-ease-ink') }, { offset: .12, opacity: .9 }, { offset: .4, opacity: .9, easing: eSettle }, { offset: .78, opacity: 0 }, { opacity: 0 }
+        ], { duration: ms('--m-dur-crumple'), iterations: Infinity, delay: settle }));
+      });
+      if (s === 'thinking') f.drops.forEach(function (c, i) {
+        f.anims.push(c.animate([
+          { transform: 'translate(0px,0px)', opacity: 0, easing: ease('--m-ease-ink') },
+          { offset: .25, transform: 'translate(.4px,-3.5px)', opacity: .8 },
+          { offset: .7, transform: 'translate(1.2px,-10px)', opacity: .45, easing: ease('--m-ease-lift') },
+          { transform: 'translate(1.6px,-14px)', opacity: 0 }
+        ], { duration: ms('--m-dur-drift'), iterations: Infinity, delay: settle, iterationStart: i / 3 }));
+      });
+      if (bridge) PARTS.forEach(function (p) {
+        var c = caps[p];
+        if (!c || c === 'none') return;
+        var b = f.L[p].animate([{ transform: c }, { transform: T(p, {}) }], { duration: settle, easing: eSettle });
+        b._bridge = true; f.anims.push(b);
+      });
+    });
+    // Real-size rows.
+    mA.querySelectorAll('[data-slot="side"]').forEach(function (el) { el.innerHTML = SIDE[s]; });
+    mA.querySelectorAll('[data-slot="who"]').forEach(function (el) { el.innerHTML = s === 'thinking' ? DROPS : ''; });
+    mA.querySelectorAll('[data-slot="body"]').forEach(function (el) {
+      el.querySelectorAll('.stream').forEach(stopStream);
+      el.innerHTML = BODY[s];
+      el.querySelectorAll('.stream').forEach(runStream);
+    });
+    // Caption.
+    var info = INFO[s];
+    document.getElementById('st-name').textContent = info[0];
+    document.getElementById('st-desc').textContent = info[1];
+    document.getElementById('st-tok').textContent = info[2] + ' · ' + ms(info[2]) + 'ms · ' + (s === 'failed' ? '--m-ease-ink, --m-ease-settle' : '--m-ease-paper');
+    document.getElementById('st-app').textContent = reduce ? 'Reduce motion: the figure holds this still pose.' : info[3];
+    document.querySelectorAll('.pk').forEach(function (b) {
+      var on = b.dataset.state === s;
+      b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(syncAll); });
+  }
+
+  var pks = Array.prototype.slice.call(document.querySelectorAll('.pk'));
+  pks.forEach(function (b, i) {
+    b.addEventListener('click', function () { if (b.dataset.state !== state) setState(b.dataset.state, true); });
+    b.addEventListener('keydown', function (e) {
+      var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = pks[(i + d + pks.length) % pks.length];
+      n.focus(); setState(n.dataset.state, true);
+    });
+  });
+
+  // Control bar.
+  var playBtn = document.getElementById('m-play'), playTxt = document.getElementById('m-play-txt'), playIco = document.getElementById('m-play-ico');
+  var replayBtn = document.getElementById('m-replay'), reduceBtn = document.getElementById('m-reduce');
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll('.mctl .seg button'));
+  function paintControls() {
+    playTxt.textContent = paused ? 'Play' : 'Pause';
+    playBtn.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+    playIco.setAttribute('d', paused ? 'M2 1l7 4-7 4z' : 'M2 1h2v8H2zM6 1h2v8H6z');
+    speedBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(parseFloat(b.dataset.rate) === rate)); b.disabled = reduce; });
+    playBtn.disabled = reduce; replayBtn.disabled = reduce;
+    reduceBtn.setAttribute('aria-pressed', String(reduce));
+    reduceBtn.disabled = !canAnimate;
+  }
+  playBtn.addEventListener('click', function () { paused = !paused; paintControls(); syncAll(); });
+  replayBtn.addEventListener('click', replay);
+  speedBtns.forEach(function (b) { b.addEventListener('click', function () { rate = parseFloat(b.dataset.rate); paintControls(); syncAll(); }); });
+  function applyReduce() {
+    mroot.classList.toggle('rm', reduce);
+    setState(state, false);
+    refreshStreams();
+    paintControls();
+  }
+  reduceBtn.addEventListener('click', function () { reduce = !reduce; applyReduce(); });
+
+  /* ---------- Tabs ---------- */
+  var TABS = ['overview', 'design-system', 'components', 'screens', 'motion', 'decisions', 'changelog'];
+  var TKEY = 'shikigami-direction-tab';
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var mctl = document.getElementById('mctl');
+  function showTab(id, opts) {
+    if (TABS.indexOf(id) < 0) id = 'overview';
+    tabBtns.forEach(function (b) {
+      var on = b.dataset.tab === id;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    mctl.hidden = id !== 'motion';
+    try { localStorage.setItem(TKEY, id); } catch (e) {}
+    if (opts && opts.hash && location.hash.slice(1) !== id) location.hash = id;
+    if (opts && opts.top) window.scrollTo(0, 0);
+    if (id === 'screens') fit();
+    if (id === 'motion') requestAnimationFrame(function () { requestAnimationFrame(syncAll); });
+  }
+  tabBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { showTab(b.dataset.tab, { hash: true, top: true }); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabBtns[(i + d + tabBtns.length) % tabBtns.length];
+      n.focus(); showTab(n.dataset.tab, { hash: true });
+    });
+  });
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (TABS.indexOf(h) >= 0) showTab(h); });
+
+  var start = location.hash.slice(1);
+  if (TABS.indexOf(start) < 0) { try { start = localStorage.getItem(TKEY) || ''; } catch (e) { start = ''; } }
+  showTab(start);
+
+  mroot.classList.toggle('rm', reduce);
+  setState(state, false);
+  refreshStreams();
+  paintControls();
+  fit();
+})();
+</script>

@@ -66,7 +66,7 @@ export function ApprovalCard({
       data-status={approval.status}
       className={cn(
         "flex flex-col gap-2 rounded-lg border p-3 text-sm",
-        pending ? "border-amber-500/50 bg-amber-500/5" : "border-border bg-muted/30",
+        pending ? "border-seal/50 bg-seal/5" : "border-border bg-muted/30",
       )}
     >
       <div className="flex items-center gap-2">
@@ -132,7 +132,7 @@ export function ApprovalCard({
             Deny
           </Button>
           {answer.isError && (
-            <span role="alert" className="text-xs text-red-600">
+            <span role="alert" className="text-xs text-destructive">
               This request can no longer be answered.
             </span>
           )}
@@ -140,11 +140,11 @@ export function ApprovalCard({
       ) : (
         <p data-approval-outcome="" className="flex items-center gap-1.5 text-xs">
           {approval.status === "allowed" ? (
-            <Check className="size-3.5 text-green-600" />
+            <Check className="size-3.5 text-success" />
           ) : approval.status === "timed-out" ? (
             <ShieldQuestion className="size-3.5 text-muted-foreground" />
           ) : (
-            <X className="size-3.5 text-red-600" />
+            <X className="size-3.5 text-destructive" />
           )}
           <span className="font-medium">{outcomeLabel(approval)}</span>
           {approval.answeredAt !== null && (

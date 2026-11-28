@@ -132,7 +132,7 @@ export function FigureTrayView({
           }
           className={cn("paper-figure relative block h-8 w-6", `paper-figure-${figure.phase}`)}
         >
-          <PaperFigure tintClass={figure.phase === "dissolving" ? "text-red-600" : tint} />
+          <PaperFigure tintClass={figure.phase === "dissolving" ? "text-destructive" : tint} />
           {extra > 0 && slot === shown.length - 1 && (
             <span
               data-figure-more=""

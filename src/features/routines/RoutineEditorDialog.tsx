@@ -297,7 +297,7 @@ function EditorForm({
           aria-invalid={taskError !== null}
           aria-describedby="routine-task-hint routine-task-error"
           onChange={(event) => set({ task: event.target.value })}
-          className="w-full resize-y rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-red-500"
+          className="w-full resize-y rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive"
         />
         <p id="routine-task-hint" className="text-sm text-muted-foreground">
           Each run starts from this message, so write it so it makes sense on its own.
@@ -330,7 +330,7 @@ function EditorForm({
         <p
           id="routine-api-key-notice"
           role="note"
-          className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+          className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-foreground"
         >
           Routines run without you. Anthropic expects heavy automated use to use an API key.
           Consider switching this shikigami to an API key.{" "}

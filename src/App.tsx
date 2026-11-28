@@ -20,7 +20,7 @@ type AppStatus = { status: "ok" } | { status: "error"; message: string; data_dir
 
 function ErrorScreen({ message, dataDir }: { message: string; dataDir: string }) {
   return (
-    <main className="flex h-screen flex-col items-center justify-center gap-3 bg-background p-8 text-center text-foreground">
+    <main className="flex h-screen flex-col items-center justify-center gap-3 p-8 text-center text-foreground">
       <h1 className="text-3xl font-semibold">Shikigami could not start</h1>
       <p role="alert" className="max-w-xl break-words">
         {message}
@@ -88,7 +88,7 @@ function Workspace() {
   }
 
   return (
-    <div className="flex h-screen bg-background text-foreground">
+    <div className="flex h-screen text-foreground">
       <AgentSidebar
         agents={list}
         groups={groupList}
@@ -121,7 +121,7 @@ function Workspace() {
           {agents.isError && <p role="alert">Could not load shikigami.</p>}
           {groups.isError && <p role="alert">Could not load group chats.</p>}
           {notice && (
-            <p role="status" className="max-w-md text-center text-sm text-amber-800">
+            <p role="status" className="max-w-md text-center text-sm text-foreground">
               {notice}
             </p>
           )}

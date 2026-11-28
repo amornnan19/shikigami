@@ -98,7 +98,7 @@ export function Composer({
   return (
     <div className="border-t border-border p-4">
       {send.isError && (
-        <p role="alert" className="mb-2 text-sm text-red-600">
+        <p role="alert" className="mb-2 text-sm text-destructive">
           {asAgentError(send.error).message}
         </p>
       )}
@@ -112,7 +112,7 @@ export function Composer({
           <div
             role="listbox"
             aria-label="Members"
-            className="absolute bottom-full left-0 z-10 mb-1 flex max-h-56 w-64 flex-col overflow-y-auto rounded-md border border-border bg-background p-1 shadow-md"
+            className="absolute bottom-full left-0 z-10 mb-1 flex max-h-56 w-64 flex-col overflow-y-auto rounded-md border border-border bg-card p-1 shadow-md"
           >
             {suggestion.members.map((member, index) => (
               <button
@@ -180,7 +180,7 @@ export function Composer({
         )}
       </div>
       {tooLong && (
-        <p role="alert" className="mt-1 text-right text-xs text-red-600">
+        <p role="alert" className="mt-1 text-right text-xs text-destructive">
           {length.toLocaleString("en-US")} / {MESSAGE_MAX_CHARS.toLocaleString("en-US")} characters
         </p>
       )}

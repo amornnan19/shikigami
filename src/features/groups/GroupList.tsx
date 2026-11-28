@@ -40,12 +40,12 @@ export function GroupList({
               <GroupAvatars members={group.members} />
               <span className="min-w-0 flex-1 truncate">{group.name}</span>
               {group.waitingForYou && (
-                <span className="flex shrink-0 items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400">
+                <span className="flex shrink-0 items-center gap-1.5 text-xs text-seal">
                   Needs you
                   <span
                     role="img"
                     aria-label="Waiting for you"
-                    className="size-2 shrink-0 animate-pulse rounded-full bg-amber-500"
+                    className="size-2 shrink-0 animate-pulse rounded-full bg-seal"
                   />
                 </span>
               )}
@@ -53,7 +53,7 @@ export function GroupList({
                 <span
                   role="img"
                   aria-label="Needs attention"
-                  className="size-2 shrink-0 rounded-full bg-amber-500"
+                  className="size-2 shrink-0 rounded-full bg-warning"
                 />
               )}
             </button>

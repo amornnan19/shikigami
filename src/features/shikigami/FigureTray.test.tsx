@@ -10,7 +10,7 @@ function view(figures: TrayFigure[], reduced: boolean, running = figures.length)
     <FigureTrayView
       figures={figures}
       running={running}
-      tint="text-red-500"
+      tint="text-agent-red"
       reduced={reduced}
       anchor={36}
     />,
@@ -38,7 +38,7 @@ describe("FigureTrayView", () => {
     );
     expect(html).toContain("paper-figure-folding");
     expect(html).toContain("paper-figure-dissolving");
-    expect(html).toContain("text-red-600");
+    expect(html).toContain("text-destructive");
   });
 
   it("shows three figures at most and the rest as +N on the last one", () => {

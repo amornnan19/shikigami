@@ -36,7 +36,7 @@ describe("ApprovalCard", () => {
     expect(text).toContain("italic");
     expect(text).toContain("Runs in the sandbox: no network, writes only in ada.");
     expect(text).toContain("Show full request");
-    expect(text).toContain("border-amber-500/50");
+    expect(text).toContain("border-seal/50");
     expect(text).toContain('title="/Users/me/Agents/ada"');
     expect(text).toContain(">ada<");
     expect(text).toContain("Allow once");
@@ -58,7 +58,7 @@ describe("ApprovalCard", () => {
     expect(text).not.toContain("says:");
     const answered = html({ ...write, status: "denied", answeredBy: "user", answeredAt: 5 });
     expect(answered).toContain("bg-muted/30");
-    expect(answered).not.toContain("border-amber-500/50");
+    expect(answered).not.toContain("border-seal/50");
   });
 
   it("leaves the agent name out of the header in a group chat", () => {
