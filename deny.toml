@@ -4,9 +4,6 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
-ignore = [
-  { id = "RUSTSEC-2026-0459", reason = "Bundled SQLite before 3.54; local attack needing crafted files in the app's data folder. Fixed by rusqlite 0.41, which refinery 0.10 does not accept yet. Tracked in issue 117." },
-]
 
 [licenses]
 version = 2
