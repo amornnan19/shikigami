@@ -39,7 +39,9 @@ Libraries and tools (reasons in `docs/decisions/0001-stack.md`):
   end on macOS (test builds only).
 - Business rules and the sandbox live in Rust. The UI never runs SQL or spawns processes.
 - Check a dependency's license before adding it. Permissive licenses (MIT, Apache-2.0, BSD, ISC)
-  are fine.
+  are fine. `deny.toml` is the enforced list (`cargo deny check`, run in CI). MPL-2.0 is allowed
+  only for named transitive crates that come with Tauri and are used unmodified; a direct
+  dependency stays permissive. `bun audit --production` must pass; development tools only warn.
 
 ## Database
 
