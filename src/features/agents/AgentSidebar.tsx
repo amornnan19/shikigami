@@ -1,6 +1,7 @@
 import type { Group } from "@/features/groups/api";
 import { GroupList } from "@/features/groups/GroupList";
 import { Seal } from "@/features/shikigami/Hitogata";
+import { useRowFigureState } from "@/features/shikigami/useFigureState";
 import { AgentAvatar } from "./AgentAvatar";
 import type { Agent, AgentState } from "./api";
 import {
@@ -11,6 +12,32 @@ import {
   rowClass,
   SectionHeading,
 } from "./SidebarParts";
+
+function AgentRow({
+  agent,
+  selected,
+  onSelect,
+}: {
+  agent: Agent;
+  selected: boolean;
+  onSelect: (id: string) => void;
+}) {
+  const state = useRowFigureState(agent);
+  return (
+    <li>
+      <button
+        type="button"
+        aria-current={selected ? "true" : undefined}
+        onClick={() => onSelect(agent.id)}
+        className={rowClass(selected)}
+      >
+        <AgentAvatar color={agent.color} state={state} />
+        <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>
+        <StateMark state={agent.state} />
+      </button>
+    </li>
+  );
+}
 
 function StateMark({ state }: { state: AgentState }) {
   if (state === "working") return <Running />;
@@ -60,18 +87,12 @@ export function AgentSidebar({
           <NewRow label="New shikigami" onClick={onNew} />
           <ul className="flex flex-col gap-px">
             {agents.map((agent) => (
-              <li key={agent.id}>
-                <button
-                  type="button"
-                  aria-current={agent.id === selectedId ? "true" : undefined}
-                  onClick={() => onSelect(agent.id)}
-                  className={rowClass(agent.id === selectedId)}
-                >
-                  <AgentAvatar color={agent.color} />
-                  <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>
-                  <StateMark state={agent.state} />
-                </button>
-              </li>
+              <AgentRow
+                key={agent.id}
+                agent={agent}
+                selected={agent.id === selectedId}
+                onSelect={onSelect}
+              />
             ))}
           </ul>
         </section>

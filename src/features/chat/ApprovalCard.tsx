@@ -167,10 +167,12 @@ export function ApprovalCard({
       aria-label="Approval request"
       data-approval={approval.id}
       data-status={approval.status}
-      className="grid gap-2.5 rounded-lg bg-paper-raised px-4 py-3.5 text-sm shadow-md"
+      className="card-in grid gap-2.5 rounded-lg bg-paper-raised px-4 py-3.5 text-sm shadow-md"
     >
       <div className="flex items-center gap-2.5">
-        <Seal className="size-5" />
+        <span className="seal-pulse size-5">
+          <Seal className="size-5" />
+        </span>
         <span className="min-w-0 flex-1 font-bold">
           {showName && <span>{name} </span>}
           <span className="font-normal text-muted-foreground">{verb}</span>

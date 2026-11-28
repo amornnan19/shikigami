@@ -1,14 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { asAgentError } from "@/features/agents/api";
+import { tokenMs, useReducedMotion } from "@/features/shikigami/motion";
+import { cn } from "@/lib/utils";
 import { MESSAGE_MAX_CHARS, type QueuedMessage } from "./api";
 import type { ChatScope } from "./scope";
 
 function QueueRow({ message, scope }: { message: QueuedMessage; scope: ChatScope }) {
   const client = useQueryClient();
   const [draft, setDraft] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const reduced = useReducedMotion();
   const refresh = () => client.invalidateQueries({ queryKey: scope.queueKey });
   const save = useMutation({
     mutationFn: (text: string) => scope.editQueued(message.id, text),
@@ -21,7 +25,14 @@ function QueueRow({ message, scope }: { message: QueuedMessage; scope: ChatScope
   const remove = useMutation({
     mutationFn: () => scope.removeQueued(message.id),
     onSuccess: () => void refresh(),
+    onError: () => setLeaving(false),
   });
+  const { mutate: removeMessage } = remove;
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = setTimeout(() => removeMessage(), tokenMs("--m-dur-stroke"));
+    return () => clearTimeout(timer);
+  }, [leaving, removeMessage]);
   const valid =
     draft !== null && draft.trim().length > 0 && Array.from(draft).length <= MESSAGE_MAX_CHARS;
 
@@ -53,7 +64,7 @@ function QueueRow({ message, scope }: { message: QueuedMessage; scope: ChatScope
   }
 
   return (
-    <li className="flex items-start gap-2">
+    <li className={cn("flex items-start gap-2", leaving ? "queue-out" : "queue-in")}>
       <p className="line-clamp-2 min-w-0 flex-1 text-sm break-words whitespace-pre-wrap">
         {message.text}
       </p>
@@ -65,7 +76,7 @@ function QueueRow({ message, scope }: { message: QueuedMessage; scope: ChatScope
         variant="ghost"
         size="icon"
         aria-label="Remove queued message"
-        onClick={() => remove.mutate()}
+        onClick={() => (reduced ? remove.mutate() : setLeaving(true))}
       >
         <X />
       </Button>

@@ -17,6 +17,7 @@ import { GroupView } from "@/features/groups/GroupView";
 import { NewGroupDialog } from "@/features/groups/NewGroupDialog";
 import { ClaudeSection } from "@/features/providers/ClaudeSection";
 import { EmptyState } from "@/features/shikigami/EmptyState";
+import { useReducedMotionClass } from "@/features/shikigami/motion";
 
 type AppStatus = { status: "ok" } | { status: "error"; message: string; data_dir: string };
 
@@ -36,6 +37,7 @@ function ErrorScreen({ message, dataDir }: { message: string; dataDir: string })
 
 function Workspace() {
   useTurnEvents();
+  useReducedMotionClass();
   const agents = useQuery({
     queryKey: ["agents"],
     queryFn: listAgents,

@@ -20,6 +20,13 @@ describe("subagents under reduced motion", () => {
     expect(await $$(`${agentView} [data-figure]`)).toHaveLength(0);
     expect(await $$(`${agentView} .paper-figure`)).toHaveLength(0);
     await browser.pause(700);
+    await expect($(`${agentView} header [data-figure-state]`)).toHaveAttribute(
+      "data-figure-state",
+      "tool",
+    );
+    await expect($(`${agentView} header [data-mark="enso"]`)).toExist();
+    expect(await browser.execute(() => document.getAnimations().length)).toBe(0);
+    await browser.saveScreenshot(join(artifacts, "figure-reduced-motion-tool.png"));
     await browser.execute(() => {
       const scroller = document.querySelector('section[aria-label="Shikigami"] .overflow-y-auto');
       if (scroller) scroller.scrollTop = 0;
@@ -30,5 +37,11 @@ describe("subagents under reduced motion", () => {
       { wait: 30000 },
     );
     await expect($(badge)).not.toBeDisplayed();
+    await expect($(`${agentView} header [data-figure-state]`)).toHaveAttribute(
+      "data-figure-state",
+      "done",
+    );
+    expect(await browser.execute(() => document.getAnimations().length)).toBe(0);
+    await browser.saveScreenshot(join(artifacts, "figure-reduced-motion-done.png"));
   });
 });
