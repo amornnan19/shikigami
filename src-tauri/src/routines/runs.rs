@@ -8,6 +8,7 @@ pub const HISTORY_LIMIT: i64 = 20;
 pub const REASON_OVERLAP: &str = "the last run had not finished";
 pub const REASON_CLOSED: &str = "Shikigami was not running";
 pub const REASON_ASLEEP: &str = "the Mac was asleep";
+pub const REASON_CLOSING: &str = "Shikigami was closing";
 pub const REASON_REMOVED: &str = "removed from the queue";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -157,6 +158,14 @@ pub fn record_ended(
     )
 }
 
+pub fn last_scheduled(connection: &Connection, routine_id: &str) -> rusqlite::Result<Option<i64>> {
+    connection.query_row(
+        "SELECT MAX(scheduled_for) FROM routine_runs WHERE routine_id = ?1",
+        [routine_id],
+        |row| row.get(0),
+    )
+}
+
 pub fn is_active(connection: &Connection, routine_id: &str) -> rusqlite::Result<bool> {
     connection.query_row(
         "SELECT EXISTS(SELECT 1 FROM routine_runs
@@ -253,8 +262,12 @@ pub fn list(
     now: Timestamp,
 ) -> rusqlite::Result<Vec<RunView>> {
     let mut statement = connection.prepare(&format!(
-        "SELECT {COLUMNS} FROM routine_runs WHERE routine_id = ?1
-         ORDER BY created_at DESC, rowid DESC LIMIT ?2"
+        "SELECT {COLUMNS} FROM routine_runs
+         WHERE routine_id = ?1
+           AND (outcome IN ('queued', 'running')
+                OR id IN (SELECT id FROM routine_runs WHERE routine_id = ?1
+                          ORDER BY created_at DESC, rowid DESC LIMIT ?2))
+         ORDER BY created_at DESC, rowid DESC"
     ))?;
     let rows = statement.query_map(params![routine_id, HISTORY_LIMIT], |row| {
         read(row, zone, now)

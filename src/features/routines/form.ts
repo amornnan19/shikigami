@@ -97,7 +97,7 @@ const OUTCOME_TEXT = {
   missed: "Missed",
 };
 
-export const KIND_TEXT = { scheduled: "Scheduled", manual: "Run now", late: "Ran late" };
+export const KIND_TEXT = { scheduled: "Scheduled", manual: "Run now", late: "Late" };
 
 export function outcomeOf(run: RoutineRun) {
   if (run.outcome === "skipped") return `Skipped: ${run.reason ?? "no reason recorded"}.`;

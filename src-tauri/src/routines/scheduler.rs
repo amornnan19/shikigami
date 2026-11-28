@@ -10,7 +10,7 @@ use tokio::sync::Notify;
 use super::runs::{self, Mark, RunKind};
 use super::schedule::{self, Schedule};
 use super::store::{self, Stored};
-use super::{clock, zone, RoutineError};
+use super::{clock, sync_zone, zone, RoutineError};
 use crate::db::Database;
 use crate::turns::{self, TurnRegistry};
 
@@ -156,7 +156,9 @@ pub async fn run(app: AppHandle) {
             ) else {
                 return None;
             };
-            Some(plan(&db, &registry, &zone(), now, started_at).unwrap_or_default())
+            let zone = zone();
+            let _ = sync_zone(&db, &zone, now);
+            Some(plan(&db, &registry, &zone, now, started_at).unwrap_or_default())
         })
         .await
         .ok()

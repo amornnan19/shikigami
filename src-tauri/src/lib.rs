@@ -86,14 +86,7 @@ pub fn run() {
             let data_dir = resolved.clone().unwrap_or_default();
             let opened = resolved
                 .and_then(|dir| open_database(&dir))
-                .and_then(|database| turns::sweep_interrupted(&database).map(|_| database))
-                .inspect(|database| {
-                    let _ = routines::refresh_next_runs(
-                        database,
-                        &routines::zone(),
-                        routines::clock::now(),
-                    );
-                });
+                .and_then(|database| turns::sweep_interrupted(&database).map(|_| database));
             if !data_dir.as_os_str().is_empty() {
                 let temp = data_dir.join("tmp");
                 turns::sweep_temp_files(&temp);

@@ -325,7 +325,7 @@ fn a_missed_once_routine_keeps_its_time_so_it_can_be_run_late() {
     let f = fixture();
     let routine = f.create("a", once("Once", "2026-11-29", "08:00")).unwrap();
     let later: Timestamp = "2026-11-29T12:00:00Z".parse().unwrap();
-    refresh_next_runs(&f.db, &f.utc, later).unwrap();
+    refresh_next_runs(&f.db, &f.utc, later, false).unwrap();
     assert_eq!(f.stored_next(&routine.id), Some(ms("2026-11-29T08:00:00Z")));
     let renamed = update(
         &f.db,
@@ -345,7 +345,7 @@ fn refreshing_recomputes_every_next_run_in_the_given_zone() {
     let paused = f.create("a", daily("Paused")).unwrap();
     set_active(&f.db, &f.utc, f.now, &paused.id, false).unwrap();
     let tokyo = TimeZone::get("Asia/Tokyo").unwrap();
-    refresh_next_runs(&f.db, &tokyo, f.now).unwrap();
+    refresh_next_runs(&f.db, &tokyo, f.now, true).unwrap();
     assert_eq!(f.stored_next(&active.id), Some(ms("2026-11-28T23:00:00Z")));
     assert_eq!(f.stored_next(&paused.id), None);
     let tokyo_view = list(&f.db, &tokyo, f.now, "a").unwrap();
@@ -361,8 +361,104 @@ fn refreshing_keeps_a_run_time_that_has_already_passed_so_the_scheduler_can_sett
     let f = fixture();
     let routine = f.create("a", daily("Morning")).unwrap();
     let later: Timestamp = "2026-12-02T12:00:00Z".parse().unwrap();
-    refresh_next_runs(&f.db, &f.utc, later).unwrap();
+    refresh_next_runs(&f.db, &f.utc, later, false).unwrap();
     assert_eq!(f.stored_next(&routine.id), Some(ms(DUE)));
+}
+
+fn record_run(f: &Fixture, id: &str, scheduled: i64) {
+    f.db.with_connection(|c| {
+        let mark = Mark::new(
+            id,
+            "Morning",
+            RunKind::Scheduled,
+            Some(scheduled),
+            scheduled,
+        );
+        runs::record_ended(c, &mark, "skipped", Some("x")).unwrap();
+    });
+}
+
+#[test]
+fn a_zone_change_while_open_recomputes_daily_and_once_routines_in_the_new_zone() {
+    let f = fixture();
+    let daily_routine = f.create("a", daily("Morning")).unwrap();
+    let once_routine = f
+        .create("a", once("Launch", "2026-12-03", "08:00"))
+        .unwrap();
+    let tokyo = TimeZone::get("Asia/Tokyo").unwrap();
+    sync_zone(&f.db, &f.utc, f.now).unwrap();
+    assert_eq!(f.stored_next(&daily_routine.id), Some(ms(DUE)));
+    sync_zone(&f.db, &tokyo, f.now).unwrap();
+    assert_eq!(
+        f.stored_next(&daily_routine.id),
+        Some(ms("2026-11-28T23:00:00Z"))
+    );
+    assert_eq!(
+        f.stored_next(&once_routine.id),
+        Some(ms("2026-12-02T23:00:00Z"))
+    );
+    sync_zone(&f.db, &tokyo, f.now).unwrap();
+    assert_eq!(
+        f.stored_next(&daily_routine.id),
+        Some(ms("2026-11-28T23:00:00Z"))
+    );
+}
+
+#[test]
+fn the_first_zone_sync_does_not_treat_the_zone_as_changed() {
+    let f = fixture();
+    let routine = f.create("a", daily("Morning")).unwrap();
+    let tokyo = TimeZone::get("Asia/Tokyo").unwrap();
+    sync_zone(&f.db, &tokyo, f.now).unwrap();
+    assert_eq!(f.stored_next(&routine.id), Some(ms(DUE)));
+}
+
+#[test]
+fn syncing_the_same_zone_again_leaves_every_run_time_alone() {
+    let f = fixture();
+    let routine = f.create("a", daily("Morning")).unwrap();
+    sync_zone(&f.db, &f.utc, f.now).unwrap();
+    f.db.with_connection(|c| {
+        c.execute(
+            "UPDATE routines SET next_run_at = ?2 WHERE id = ?1",
+            params![routine.id, ms("2026-12-05T08:00:00Z")],
+        )
+        .unwrap()
+    });
+    sync_zone(&f.db, &f.utc, f.now).unwrap();
+    assert_eq!(f.stored_next(&routine.id), Some(ms("2026-12-05T08:00:00Z")));
+}
+
+#[test]
+fn a_clock_moved_back_never_moves_a_future_run_time_earlier_or_repeats_a_run() {
+    let f = fixture();
+    let routine = f.create("a", daily("Morning")).unwrap();
+    f.db.with_connection(|c| {
+        c.execute(
+            "UPDATE routines SET next_run_at = ?2 WHERE id = ?1",
+            params![routine.id, ms("2026-11-30T08:00:00Z")],
+        )
+        .unwrap()
+    });
+    let back: Timestamp = "2026-11-28T10:00:00Z".parse().unwrap();
+    refresh_next_runs(&f.db, &f.utc, back, false).unwrap();
+    assert_eq!(f.stored_next(&routine.id), Some(ms("2026-11-30T08:00:00Z")));
+    record_run(&f, &routine.id, ms("2026-11-29T08:00:00Z"));
+    refresh_next_runs(&f.db, &f.utc, back, true).unwrap();
+    assert_eq!(f.stored_next(&routine.id), Some(ms("2026-11-30T08:00:00Z")));
+}
+
+#[test]
+fn resuming_or_editing_with_the_clock_behind_a_run_that_already_happened_skips_that_time() {
+    let f = fixture();
+    let routine = f.create("a", daily("Morning")).unwrap();
+    record_run(&f, &routine.id, ms(DUE));
+    let back: Timestamp = "2026-11-28T10:00:00Z".parse().unwrap();
+    set_active(&f.db, &f.utc, back, &routine.id, false).unwrap();
+    let resumed = set_active(&f.db, &f.utc, back, &routine.id, true).unwrap();
+    assert_eq!(resumed.next_run_at, Some(ms("2026-11-30T08:00:00Z")));
+    let edited = update(&f.db, &f.utc, back, &routine.id, daily("Morning")).unwrap();
+    assert_eq!(edited.next_run_at, Some(ms("2026-11-30T08:00:00Z")));
 }
 
 #[test]

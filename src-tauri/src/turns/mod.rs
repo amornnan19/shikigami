@@ -25,7 +25,7 @@ use crate::approvals::{self, ApprovalView};
 use crate::auth;
 use crate::db::Database;
 use crate::providers::{self, CLAUDE_CODE_ID};
-use crate::routines::runs::{self, Mark};
+use crate::routines::runs::{self, Mark, REASON_CLOSING};
 use crate::secrets::{SecretStore, SharedStore};
 use store::{BeginError, ConversationPage, QueuedMessage, Sent, StepView};
 
@@ -1226,12 +1226,32 @@ pub async fn send_message(
     }
 }
 
+fn record_refusal(db: &Database, mark: &Mark, error: &TurnError) {
+    let reason = if error.code == "shutting-down" {
+        REASON_CLOSING
+    } else {
+        error.message.as_str()
+    };
+    eprintln!(
+        "routine {} run {} was not started: {} ({})",
+        mark.routine_id, mark.run_id, error.message, error.code
+    );
+    let _ = db.with_connection(|connection| {
+        runs::record_ended(connection, mark, "skipped", Some(reason))
+    });
+}
+
 pub async fn start_routine(app: AppHandle, agent_id: String, text: String, mark: Mark) {
     let prepare_app = app.clone();
     let queue_agent = agent_id.clone();
+    let refused = mark.clone();
     let prepared = tauri::async_runtime::spawn_blocking(move || {
-        let db = prepare_app.try_state::<Database>()?;
-        let registry = prepare_app.try_state::<TurnRegistry>()?;
+        let db = prepare_app
+            .try_state::<Database>()
+            .ok_or_else(TurnError::unavailable)?;
+        let registry = prepare_app
+            .try_state::<TurnRegistry>()
+            .ok_or_else(TurnError::unavailable)?;
         prepare_routine(
             &db,
             &registry,
@@ -1240,10 +1260,10 @@ pub async fn start_routine(app: AppHandle, agent_id: String, text: String, mark:
             &text,
             &mark,
         )
-        .ok()
-        .flatten()
     })
-    .await;
+    .await
+    .map_err(TurnError::database)
+    .and_then(|result| result);
     match prepared {
         Ok(Some(Prepared::Started(launch))) => {
             tauri::async_runtime::spawn(drive(app, launch, Chain::default()));
@@ -1254,7 +1274,12 @@ pub async fn start_routine(app: AppHandle, agent_id: String, text: String, mark:
                 tauri::async_runtime::spawn(drive(app, launch, Chain::default()));
             }
         }
-        _ => {}
+        Ok(None) => {}
+        Err(error) => {
+            if let Some(db) = app.try_state::<Database>() {
+                record_refusal(&db, &refused, &error);
+            }
+        }
     }
 }
 
