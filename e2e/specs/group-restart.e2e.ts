@@ -40,7 +40,7 @@ describe("a group chat after a restart", () => {
     await scrollToEnd();
     await expect($(waiting)).toHaveText(
       expect.stringContaining(
-        "The app closed while the agent was working. 1 queued message is waiting. Send a message or press Resume to continue.",
+        "The app closed while the shikigami was working. 1 queued message is waiting. Send a message or press Resume to continue.",
       ),
     );
     await expect($(waiting).$("button=Resume")).toBeEnabled();

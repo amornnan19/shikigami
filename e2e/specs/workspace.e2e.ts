@@ -4,7 +4,7 @@ import { $, browser, expect } from "@wdio/globals";
 import { workspacesRoot } from "../wdio.shared";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const banner = '[aria-label="Agent problem"]';
+const banner = '[aria-label="Shikigami problem"]';
 const messageBox = 'textarea[aria-label="Message"]';
 const folder = join(workspacesRoot, "test-agent");
 
@@ -17,8 +17,8 @@ async function refocus() {
 
 describe("a missing workspace folder", () => {
   before(async () => {
-    await $('aside[aria-label="Agents"] li:nth-child(1) button').click();
-    await expect($('section[aria-label="Agent"] h2')).toHaveText("Test Agent");
+    await $('aside[aria-label="Shikigami"] li:nth-child(1) button').click();
+    await expect($('section[aria-label="Shikigami"] h2')).toHaveText("Test Agent");
   });
 
   it("shows what is wrong and disables the composer", async () => {

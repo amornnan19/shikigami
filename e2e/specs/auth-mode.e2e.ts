@@ -7,7 +7,7 @@ import { dataRoot } from "../wdio.shared";
 const artifacts = join(import.meta.dirname, "..", "artifacts");
 const claudeCard = 'section[aria-label="Claude"]';
 const apiKeyBlock = `${claudeCard} section[aria-label="API key"]`;
-const agentHeader = 'section[aria-label="Agent"] header';
+const agentHeader = 'section[aria-label="Shikigami"] header';
 const fakeKey = "sk-ant-test-00000000wxyz";
 
 async function showClaudeSection() {
@@ -17,17 +17,17 @@ async function showClaudeSection() {
 }
 
 async function createAgent(name: string, signIn: string) {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $("#agent-sign-in").click();
   await $(`[role="option"]=${signIn}`).click();
   await $("button=Create").click();
-  await expect($('section[aria-label="Agent"] h2')).toHaveText(name);
+  await expect($('section[aria-label="Shikigami"] h2')).toHaveText(name);
 }
 
 async function selectAgent(name: string) {
-  await $('aside[aria-label="Agents"]').$(`button*=${name}`).click();
-  await expect($('section[aria-label="Agent"] h2')).toHaveText(name);
+  await $('aside[aria-label="Shikigami"]').$(`button*=${name}`).click();
+  await expect($('section[aria-label="Shikigami"] h2')).toHaveText(name);
 }
 
 describe("sign-in choice", () => {
@@ -42,7 +42,7 @@ describe("sign-in choice", () => {
   });
 
   it("offers the app default in the create dialog and shows the mode in the chat header", async () => {
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-sign-in").click();
     await expect($('[role="option"]=Use app default (API key)')).toBeDisplayed();
     await expect($('[role="option"]=Claude subscription')).toBeDisplayed();
@@ -77,7 +77,7 @@ describe("sign-in choice", () => {
     await selectAgent("Pinned");
     await $('textarea[aria-label="Message"]').setValue("key check");
     await browser.keys("Enter");
-    await expect($('section[aria-label="Agent"]')).toHaveText(expect.stringContaining("pong"), {
+    await expect($('section[aria-label="Shikigami"]')).toHaveText(expect.stringContaining("pong"), {
       wait: 20000,
     });
     const lines = readFileSync(fakeClaudeKeyLog, "utf8").trim().split("\n");
@@ -93,9 +93,9 @@ describe("sign-in choice", () => {
     await selectAgent("Pinned");
     await $('textarea[aria-label="Message"]').setValue("hello");
     await browser.keys("Enter");
-    await expect($('section[aria-label="Agent"]')).toHaveText(
+    await expect($('section[aria-label="Shikigami"]')).toHaveText(
       expect.stringContaining(
-        "No API key is saved. Add one or switch this agent to your Claude subscription.",
+        "No API key is saved. Add one or switch this shikigami to your Claude subscription.",
       ),
     );
     await browser.saveScreenshot(join(artifacts, "auth-mode-no-key.png"));
@@ -107,7 +107,7 @@ describe("sign-in choice", () => {
     await selectAgent("Follower");
     await $('textarea[aria-label="Message"]').setValue("env check");
     await browser.keys("Enter");
-    await expect($('section[aria-label="Agent"]')).toHaveText(expect.stringContaining("pong"), {
+    await expect($('section[aria-label="Shikigami"]')).toHaveText(expect.stringContaining("pong"), {
       wait: 20000,
     });
     const configDir = join(dataRoot, "auth-mode", "claude");
@@ -124,7 +124,7 @@ describe("sign-in choice", () => {
       const configDir = join(dataRoot, "auth-mode", "claude");
       await expect($(claudeCard)).toHaveText(
         expect.stringContaining(
-          "Agents use their own Claude Code sign-in. Run this in Terminal, then come back:",
+          "Shikigami use their own Claude Code sign-in. Run this in Terminal, then come back:",
         ),
       );
       await expect($(claudeCard).$("code")).toHaveText(

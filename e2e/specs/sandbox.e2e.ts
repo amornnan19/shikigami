@@ -10,9 +10,9 @@ import {
 } from "../fake-providers";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const messageBox = 'textarea[aria-label="Message"]';
-const sandboxMessage = "The sandbox could not start, so this agent did not run.";
+const sandboxMessage = "The sandbox could not start, so this shikigami did not run.";
 
 type TurnSettings = {
   sandbox: {
@@ -45,7 +45,7 @@ function folders(): string[] {
 
 describe("the sandbox", () => {
   it("runs a turn with the agent's folder writable and the protected places refused", async () => {
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Boxed Agent");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Boxed Agent");
@@ -89,7 +89,7 @@ describe("the sandbox", () => {
     const turn = $(`${agentView} article:nth-of-type(2)`);
     await expect(turn).toHaveText(expect.stringContaining(sandboxMessage), { wait: 30000 });
     await expect($(messageBox)).toHaveAttribute("placeholder", "Message", { wait: 10000 });
-    await expect($('aside[aria-label="Agents"] [aria-label="Needs attention"]')).toBeExisting();
+    await expect($('aside[aria-label="Shikigami"] [aria-label="Needs attention"]')).toBeExisting();
     await expect($$(`${agentView} article`)).toBeElementsArrayOfSize(2);
     await browser.saveScreenshot(join(artifacts, "sandbox-unavailable.png"));
   });

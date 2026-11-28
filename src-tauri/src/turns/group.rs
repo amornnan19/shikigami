@@ -88,7 +88,7 @@ impl EntryKind {
 }
 
 pub const MAX_ADDRESSED: usize = 8;
-pub const TRUNCATED_NOTICE: &str = "Only the first 8 mentioned agents were addressed.";
+pub const TRUNCATED_NOTICE: &str = "Only the first 8 mentioned shikigami were addressed.";
 
 #[derive(Debug, Clone)]
 pub struct Origin {
@@ -302,14 +302,14 @@ fn begin_in(
     {
         return Err(BeginError::Refused {
             code: "not-member",
-            message: "This agent is no longer in the group.".to_owned(),
+            message: "This shikigami is no longer in the group.".to_owned(),
         });
     }
     let agent = store::agent(transaction, addressed)?.ok_or(BeginError::NotFound)?;
     if agent.provider != CLAUDE_CODE_ID {
         return Err(BeginError::Refused {
             code: "provider-unavailable",
-            message: "This agent's provider is not available.".to_owned(),
+            message: "This shikigami's provider is not available.".to_owned(),
         });
     }
     if busy(transaction, group_id, addressed)? {

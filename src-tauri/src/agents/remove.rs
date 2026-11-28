@@ -93,7 +93,7 @@ fn trash_target(root: &Result<PathBuf, String>, recorded: &str) -> Result<PathBu
     Ok(folder)
 }
 
-pub const SHARED_FOLDER_MESSAGE: &str = "Another agent uses this folder.";
+pub const SHARED_FOLDER_MESSAGE: &str = "Another shikigami uses this folder.";
 
 fn resolved(path: &str) -> PathBuf {
     fs::canonicalize(path).unwrap_or_else(|_| PathBuf::from(path))
@@ -116,7 +116,10 @@ fn delete_row(connection: &Connection, agent_id: &str) -> Result<(String, bool),
         .optional()
         .map_err(AgentError::database)?;
     let Some(recorded) = recorded else {
-        return Err(AgentError::new("not-found", "This agent no longer exists."));
+        return Err(AgentError::new(
+            "not-found",
+            "This shikigami no longer exists.",
+        ));
     };
     let running: bool = transaction
         .query_row(
@@ -128,7 +131,7 @@ fn delete_row(connection: &Connection, agent_id: &str) -> Result<(String, bool),
     if running {
         return Err(AgentError::new(
             "busy",
-            "Stop the agent before deleting it.",
+            "Stop the shikigami before deleting it.",
         ));
     }
     let others: Vec<String> = transaction

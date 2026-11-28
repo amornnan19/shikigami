@@ -229,7 +229,7 @@ fn a_default_folder_that_is_refused_is_removed_and_nothing_else_is() {
     );
     let message = result.expect_err("expected a refusal");
     assert_eq!(message.code, "folder-refused");
-    assert!(message.message.contains("inside an agent's workspace"));
+    assert!(message.message.contains("inside a shikigami's workspace"));
     assert!(!workspace.join("groups").join("team").exists());
     assert!(workspace.join("groups").is_dir());
     assert!(workspace.join("notes.txt").is_file());
@@ -379,11 +379,10 @@ fn an_agent_workspace_and_anything_inside_or_around_it_is_refused() {
     let inner = workspace.join("src");
     fs::create_dir(&inner).unwrap();
     let try_folder = |path: &Path| fx.create(fx.input("Team", &[&a, &b], &a, Some(path)));
-    assert!(refusal_message(try_folder(&workspace)).contains("is an agent's workspace"));
-    assert!(refusal_message(try_folder(&inner)).contains("inside an agent's workspace"));
-    assert!(
-        refusal_message(try_folder(fx.workspaces.path())).contains("contains an agent's workspace")
-    );
+    assert!(refusal_message(try_folder(&workspace)).contains("is a shikigami's workspace"));
+    assert!(refusal_message(try_folder(&inner)).contains("inside a shikigami's workspace"));
+    assert!(refusal_message(try_folder(fx.workspaces.path()))
+        .contains("contains a shikigami's workspace"));
     assert_eq!(fx.groups().len(), 0);
 }
 
@@ -396,13 +395,13 @@ fn a_symlink_to_a_workspace_is_refused() {
     symlink(fx.workspaces.path().join("ada"), &link).unwrap();
     assert!(
         refusal_message(fx.create(fx.input("Team", &[&a, &b], &a, Some(&link))))
-            .contains("is an agent's workspace")
+            .contains("is a shikigami's workspace")
     );
     let link_to_parent = fx.projects.path().join("parent-link");
     symlink(fx.workspaces.path(), &link_to_parent).unwrap();
     assert!(
         refusal_message(fx.create(fx.input("Team", &[&a, &b], &a, Some(&link_to_parent))))
-            .contains("contains an agent's workspace")
+            .contains("contains a shikigami's workspace")
     );
 }
 
@@ -418,7 +417,7 @@ fn a_missing_workspace_behind_a_symlinked_prefix_still_protects_its_path() {
     assert!(!missing.exists());
     let message = refusal_message(fx.create(fx.input("Team", &[&a, &b], &a, Some(&real))));
     assert!(
-        message.contains("contains an agent's workspace"),
+        message.contains("contains a shikigami's workspace"),
         "{message}"
     );
     assert!(folder::resolved(&missing).ends_with("real/gone"));
@@ -460,12 +459,12 @@ fn firmlinked_aliases_of_the_data_folder_and_a_workspace_are_refused_by_relation
     let try_folder = |path: &Path| fx.create(fx.input("Team", &[&a, &b], &a, Some(path)));
     assert!(refusal_message(try_folder(&alias(fx.data.path())))
         .contains("It is Shikigami's data folder"));
-    assert!(refusal_message(try_folder(&alias(&inner))).contains("inside an agent's workspace"));
+    assert!(refusal_message(try_folder(&alias(&inner))).contains("inside a shikigami's workspace"));
     assert!(refusal_message(try_folder(&alias(fx.workspaces.path())))
-        .contains("contains an agent's workspace"));
+        .contains("contains a shikigami's workspace"));
     assert!(
         refusal_message(try_folder(&alias(&fx.workspaces.path().join("ada"))))
-            .contains("is an agent's workspace")
+            .contains("is a shikigami's workspace")
     );
 }
 
@@ -742,7 +741,10 @@ fn deleting_an_agent_reassigns_the_lead_and_leaves_too_few_members() {
     assert_eq!(group.members.len(), 1);
     let attention = group.attention.unwrap();
     assert_eq!(attention.code, "too-few-members");
-    assert_eq!(attention.message, "Add another agent to use this group.");
+    assert_eq!(
+        attention.message,
+        "Add another shikigami to use this group."
+    );
     fx.delete_agent(&c);
     let group = fx
         .groups()

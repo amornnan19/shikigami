@@ -238,7 +238,7 @@ export function RoutinesSection({
         </p>
       )}
       {routines.data?.length === 0 && (
-        <p className="text-sm text-muted-foreground">This agent has no routines yet.</p>
+        <p className="text-sm text-muted-foreground">This shikigami has no routines yet.</p>
       )}
       <ul className="flex flex-col gap-2">
         {routines.data?.map((routine) => (

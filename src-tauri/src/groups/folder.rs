@@ -150,10 +150,10 @@ pub fn check(raw: &str, guard: &Guard) -> Result<PathBuf, GroupError> {
     }
     for workspace in guard.workspaces {
         match relation(&folder, Path::new(workspace)) {
-            Some(Relation::Equal) => return Err(refused("It is an agent's workspace.")),
-            Some(Relation::Inside) => return Err(refused("It is inside an agent's workspace.")),
+            Some(Relation::Equal) => return Err(refused("It is a shikigami's workspace.")),
+            Some(Relation::Inside) => return Err(refused("It is inside a shikigami's workspace.")),
             Some(Relation::Contains) => {
-                return Err(refused("It contains an agent's workspace."));
+                return Err(refused("It contains a shikigami's workspace."));
             }
             None => {}
         }

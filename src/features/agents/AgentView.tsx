@@ -34,7 +34,7 @@ export function AgentView({
   const waiting = queue.data?.length ?? 0;
 
   return (
-    <section aria-label="Agent" className="flex h-screen min-w-0 flex-1 flex-col">
+    <section aria-label="Shikigami" className="flex h-screen min-w-0 flex-1 flex-col">
       <header className="flex items-center gap-3 border-b border-border px-6 py-4">
         <span data-figure-anchor="" className="relative shrink-0">
           <FigureTray
@@ -55,7 +55,7 @@ export function AgentView({
           type="button"
           variant="ghost"
           size="icon"
-          aria-label="Agent settings"
+          aria-label="Shikigami settings"
           className="ml-auto"
           onClick={() => setSettingsOpen(true)}
         >

@@ -109,7 +109,7 @@ function NewGroupForm({
         <p className="text-sm text-muted-foreground">
           {folder === null
             ? "A new folder is made here. Choose a folder to work in an existing one."
-            : "The agents work in this folder. Shikigami never deletes it."}
+            : "The shikigami work in this folder. Shikigami never deletes it."}
         </p>
         <div className="flex gap-2">
           <Button
@@ -185,7 +185,7 @@ export function NewGroupDialog({
         <DialogHeader>
           <DialogTitle>New group</DialogTitle>
           <DialogDescription id="new-group-description">
-            Agents in a group work together in one folder.
+            Shikigami in a group work together in one folder.
           </DialogDescription>
         </DialogHeader>
         <NewGroupForm agents={agents} onOpenChange={onOpenChange} onCreated={onCreated} />

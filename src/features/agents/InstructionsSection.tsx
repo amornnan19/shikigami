@@ -97,7 +97,7 @@ export function InstructionsSection({ agentId }: { agentId: string }) {
     <section aria-label="Instructions" className="flex flex-col gap-3">
       <h3 className="text-sm font-semibold">Instructions</h3>
       <p className="text-sm text-muted-foreground">
-        The agent reads this file, CLAUDE.md, from its folder.
+        The shikigami reads this file, CLAUDE.md, from its folder.
       </p>
       {instructions.isPending && <p className="text-sm text-muted-foreground">Loading...</p>}
       {instructions.isError && (

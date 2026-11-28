@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
-pub const UNAVAILABLE_MESSAGE: &str = "The sandbox could not start, so this agent did not run.";
+pub const UNAVAILABLE_MESSAGE: &str = "The sandbox could not start, so this shikigami did not run.";
 pub const UNSAFE_FOLDER_MESSAGE: &str =
     "This folder's name contains characters the sandbox cannot use safely.";
 pub const PROTECTED_FOLDER_MESSAGE: &str = "It is inside a protected location.";

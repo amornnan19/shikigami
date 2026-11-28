@@ -2,12 +2,12 @@ import { join } from "node:path";
 import { $, $$, browser, expect } from "@wdio/globals";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const messageBox = 'textarea[aria-label="Message"]';
 
 describe("subagents under reduced motion", () => {
   it("shows a static stacked badge with the count instead of moving figures", async () => {
-    await $("button=New agent").click();
+    await $("button=New shikigami").click();
     await $("#agent-name").setValue("Ada");
     await $("button=Create").click();
     await expect($(`${agentView} h2`)).toHaveText("Ada");
@@ -21,7 +21,7 @@ describe("subagents under reduced motion", () => {
     expect(await $$(`${agentView} .paper-figure`)).toHaveLength(0);
     await browser.pause(700);
     await browser.execute(() => {
-      const scroller = document.querySelector('section[aria-label="Agent"] .overflow-y-auto');
+      const scroller = document.querySelector('section[aria-label="Shikigami"] .overflow-y-auto');
       if (scroller) scroller.scrollTop = 0;
     });
     await browser.saveScreenshot(join(artifacts, "subagents-reduced-motion.png"));

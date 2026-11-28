@@ -61,15 +61,15 @@ export function AgentSidebar({
 }) {
   return (
     <aside
-      aria-label="Agents"
+      aria-label="Shikigami"
       className="flex h-screen w-60 shrink-0 flex-col gap-3 border-r border-border bg-muted/40 p-3"
     >
       <h1 className="px-2 pt-1 text-lg font-semibold">Shikigami</h1>
-      <section aria-label="Agent list" className="flex min-h-0 flex-1 flex-col gap-2">
-        <h2 className="px-2 text-xs font-semibold text-muted-foreground">Agents</h2>
+      <section aria-label="Shikigami list" className="flex min-h-0 flex-1 flex-col gap-2">
+        <h2 className="px-2 text-xs font-semibold text-muted-foreground">Shikigami</h2>
         <Button variant="outline" size="sm" onClick={onNew}>
           <Plus />
-          New agent
+          New shikigami
         </Button>
         <ul className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
           {agents.map((agent) => (

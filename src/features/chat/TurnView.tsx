@@ -265,7 +265,7 @@ export function TurnView({
             <ApprovalCard
               key={item.id}
               approval={item}
-              name={author?.name ?? name ?? "Agent"}
+              name={author?.name ?? name ?? "Shikigami"}
               color={author?.color ?? color ?? "slate"}
               showName={!author}
             />

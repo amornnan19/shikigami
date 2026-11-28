@@ -4,9 +4,9 @@ import { $, $$, browser, expect } from "@wdio/globals";
 import { groupsRoot, pickedFolder } from "../wdio.shared";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
 const groupList = 'section[aria-label="Group chats"]';
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const groupView = 'section[aria-label="Group"]';
 const newGroup = '[role="dialog"]:has(#new-group-description)';
 const settings = '[role="dialog"]:has(#group-settings-description)';
@@ -14,7 +14,7 @@ const confirm = '[role="dialog"]:has(#delete-group-description)';
 const agentConfirm = '[role="dialog"]:has(#delete-agent-description)';
 
 async function createAgent(name: string) {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $("button=Create").click();
   await expect($(`${agentView} h2`)).toHaveText(name);
@@ -51,7 +51,7 @@ describe("group chats", () => {
   });
 
   it("shows the sidebar sections and opens the dialog with a suggested folder", async () => {
-    await expect($(sidebar).$("h2=Agents")).toBeDisplayed();
+    await expect($(sidebar).$("h2=Shikigami")).toBeDisplayed();
     await expect($(`${groupList} h2`)).toHaveText("Group chats");
     await expect($(groupList)).toHaveText(expect.stringContaining("No group chats yet."));
     await $("button=New group").click();
@@ -126,13 +126,13 @@ describe("group chats", () => {
   it("shows a group with one member left after its agent is deleted", async () => {
     await $(sidebar).$("button*=Bo").click();
     await expect($(`${agentView} h2`)).toHaveText("Bo");
-    await $('button[aria-label="Agent settings"]').click();
-    await $("button=Delete agent").click();
+    await $('button[aria-label="Shikigami settings"]').click();
+    await $("button=Delete shikigami").click();
     await $(agentConfirm).$("button=Delete").click();
     await expect($(`${sidebar} ul li`)).toHaveText(expect.stringContaining("Ada"));
     await $(groupList).$("button*=Crew").click();
     await expect($(`${groupView} [role="alert"]`)).toHaveText(
-      "Add another agent to use this group.",
+      "Add another shikigami to use this group.",
     );
     await browser.saveScreenshot(join(artifacts, "groups-too-few-members.png"));
     await expect($("#group-header-lead")).toHaveText("Lead: Ada");

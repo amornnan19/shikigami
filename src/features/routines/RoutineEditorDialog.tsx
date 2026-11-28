@@ -225,7 +225,7 @@ export function RoutineEditorDialog({
         <DialogHeader>
           <DialogTitle>{routine ? "Edit routine" : "New routine"}</DialogTitle>
           <DialogDescription id="routine-editor-description">
-            A routine sends its task to the agent on a schedule.
+            A routine sends its task to the shikigami on a schedule.
           </DialogDescription>
         </DialogHeader>
         <EditorForm
@@ -333,7 +333,7 @@ function EditorForm({
           className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
         >
           Routines run without you. Anthropic expects heavy automated use to use an API key.
-          Consider switching this agent to an API key.{" "}
+          Consider switching this shikigami to an API key.{" "}
           <button type="button" onClick={onChangeSignIn} className="font-medium underline">
             Change sign-in
           </button>

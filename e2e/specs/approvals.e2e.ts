@@ -6,9 +6,9 @@ import { fakeClaudeApprovalMarker, fakeClaudeApprovals, scriptFakeStream } from 
 import { pickedFolder, workspacesRoot } from "../wdio.shared";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
 const groupList = 'section[aria-label="Group chats"]';
-const agentView = 'section[aria-label="Agent"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const groupView = 'section[aria-label="Group"]';
 const newGroup = '[role="dialog"]:has(#new-group-description)';
 const messageBox = 'textarea[aria-label="Message"]';
@@ -21,7 +21,7 @@ const list: ApprovalRequest = {
 };
 
 async function createAgent(name: string) {
-  await $("button=New agent").click();
+  await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $("button=Create").click();
   await expect($(`${agentView} h2`)).toHaveText(name);
@@ -216,7 +216,7 @@ describe("approval cards", () => {
     await expect(open).toHaveText(expect.stringContaining("Ada"));
     expect(await open.$("span[title]").getAttribute("title")).toBe(pickedFolder);
     await expect($(`${groupList} ${waiting}`)).toBeExisting();
-    await expect($(`${sidebar} section[aria-label="Agent list"] ${waiting}`)).not.toExist();
+    await expect($(`${sidebar} section[aria-label="Shikigami list"] ${waiting}`)).not.toExist();
     await expect(open).toHaveText(expect.stringMatching(/^Awants to run/));
     await expect($(`${groupList} li:nth-child(1)`)).toHaveText(
       expect.stringContaining("Needs you"),
@@ -251,7 +251,7 @@ describe("approval cards", () => {
     await expect(open).toHaveText(expect.stringContaining("Allowed"));
     await turnEnded(agentView);
     const order = await browser.execute(() => {
-      const root = document.querySelector('section[aria-label="Agent"] article:nth-of-type(6)');
+      const root = document.querySelector('section[aria-label="Shikigami"] article:nth-of-type(6)');
       const nodes = Array.from(root?.querySelectorAll("p, section") ?? []);
       const at = (needle: string) =>
         nodes.findIndex((node) => node.textContent?.includes(needle) && node.tagName === "P");

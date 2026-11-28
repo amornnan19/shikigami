@@ -48,13 +48,13 @@ const SIGN_IN_REJECTED: &str = "Claude Code could not sign in.";
 const SESSION_MISSING: &str = "No conversation found";
 
 const RESUME_NOTICE: &str =
-    "Started a new Claude Code session. The agent may have lost earlier context.";
+    "Started a new Claude Code session. The shikigami may have lost earlier context.";
 
 const SIGN_IN_SUBSCRIPTION: &str = "Sign in again, then press Resume.";
 const SIGN_IN_API_KEY: &str = "Check the API key in Settings, then press Resume.";
 
 const NO_KEY_SAVED: &str =
-    "No API key is saved. Add one or switch this agent to your Claude subscription.";
+    "No API key is saved. Add one or switch this shikigami to your Claude subscription.";
 
 pub enum ApiKey {
     Present(SecretString),
@@ -1777,7 +1777,7 @@ mod tests {
         assert_eq!(turn.status, "failed");
         assert_eq!(
             turn.error.as_deref(),
-            Some("No API key is saved. Add one or switch this agent to your Claude subscription.")
+            Some("No API key is saved. Add one or switch this shikigami to your Claude subscription.")
         );
         assert!(!has_record(&world, "args.0"));
         assert_eq!(world.sink.kinds(), ["started", "ended"]);
@@ -2843,7 +2843,7 @@ mod tests {
         assert_eq!(turn.status, "failed");
         assert_eq!(
             turn.error.as_deref(),
-            Some("The sandbox could not start, so this agent did not run.")
+            Some("The sandbox could not start, so this shikigami did not run.")
         );
         assert!(turn.items.is_empty());
     }
@@ -2867,7 +2867,7 @@ mod tests {
         assert_eq!(end, RunEnd::AgentFailed);
         assert_eq!(
             only_turn(&world).error.as_deref(),
-            Some("The sandbox could not start, so this agent did not run.")
+            Some("The sandbox could not start, so this shikigami did not run.")
         );
     }
 
@@ -2911,7 +2911,7 @@ mod tests {
         assert_eq!(end, RunEnd::AgentFailed);
         assert_eq!(
             only_turn(&world).error.as_deref(),
-            Some("The sandbox could not start, so this agent did not run.")
+            Some("The sandbox could not start, so this shikigami did not run.")
         );
         assert!(!has_record(&world, "args.0"));
     }
@@ -2935,7 +2935,7 @@ mod tests {
         assert_eq!(end, RunEnd::AgentFailed);
         assert_eq!(
             only_turn(&world).error.as_deref(),
-            Some("The sandbox could not start, so this agent did not run.")
+            Some("The sandbox could not start, so this shikigami did not run.")
         );
         assert!(!has_record(&world, "args.0"));
     }
@@ -3005,7 +3005,7 @@ mod tests {
             assert_eq!(end, RunEnd::AgentFailed, "{text}");
             assert_eq!(
                 only_turn(&world).error.as_deref(),
-                Some("The sandbox could not start, so this agent did not run.")
+                Some("The sandbox could not start, so this shikigami did not run.")
             );
         }
     }
@@ -3174,7 +3174,7 @@ mod tests {
             assert_eq!(turn.status, "failed");
             assert_eq!(
                 turn.error.as_deref(),
-                Some("The sandbox could not start, so this agent did not run.")
+                Some("The sandbox could not start, so this shikigami did not run.")
             );
             assert!(turn.items.is_empty());
             assert_eq!(world.session(), None, "{tools}");
@@ -3202,7 +3202,7 @@ mod tests {
         .await
     }
 
-    const SANDBOX_FAILED: &str = "The sandbox could not start, so this agent did not run.";
+    const SANDBOX_FAILED: &str = "The sandbox could not start, so this shikigami did not run.";
     const RESULT_LINE: &str =
         "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"done\"}";
 
@@ -3526,7 +3526,7 @@ mod tests {
         assert_eq!(turn.status, "failed");
         assert_eq!(
             turn.error.as_deref(),
-            Some("The sandbox could not start, so this agent did not run.")
+            Some("The sandbox could not start, so this shikigami did not run.")
         );
     }
 

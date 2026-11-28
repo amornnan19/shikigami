@@ -132,9 +132,9 @@ export function NewAgentDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="new-agent-description">
         <DialogHeader>
-          <DialogTitle>New agent</DialogTitle>
+          <DialogTitle>New shikigami</DialogTitle>
           <DialogDescription id="new-agent-description">
-            An agent gets its own folder and keeps its chat.
+            A shikigami gets its own folder and keeps its chat.
           </DialogDescription>
         </DialogHeader>
         <NewAgentForm onOpenChange={onOpenChange} onCreated={onCreated} />

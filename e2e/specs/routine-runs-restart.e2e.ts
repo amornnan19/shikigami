@@ -2,8 +2,8 @@ import { join } from "node:path";
 import { $, $$, browser, expect } from "@wdio/globals";
 
 const artifacts = join(import.meta.dirname, "..", "artifacts");
-const sidebar = 'aside[aria-label="Agents"]';
-const agentView = 'section[aria-label="Agent"]';
+const sidebar = 'aside[aria-label="Shikigami"]';
+const agentView = 'section[aria-label="Shikigami"]';
 const settings = '[role="dialog"]:has(#agent-settings-description)';
 const slow = 25000;
 
@@ -18,7 +18,7 @@ describe("routines after the app was closed", () => {
   });
 
   it("runs a once routine missed by hours as late and shows Done", async () => {
-    await $('button[aria-label="Agent settings"]').click();
+    await $('button[aria-label="Shikigami settings"]').click();
     await browser.execute(() => {
       document
         .querySelector('[role="dialog"] section[aria-label="Routines"]')
@@ -64,7 +64,7 @@ describe("routines after the app was closed", () => {
     });
     await expect($$(`${agentView} [data-part="routine-marker"]`)).toBeElementsArrayOfSize(6);
     await browser.execute(() => {
-      const scroller = document.querySelector('section[aria-label="Agent"] .overflow-y-auto');
+      const scroller = document.querySelector('section[aria-label="Shikigami"] .overflow-y-auto');
       if (scroller) scroller.scrollTop = scroller.scrollHeight;
     });
     await browser.saveScreenshot(join(artifacts, "routine-runs-late-chat.png"));

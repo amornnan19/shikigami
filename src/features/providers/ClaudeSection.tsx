@@ -107,7 +107,9 @@ function SubscriptionDetail({ subscription }: { subscription: ClaudeAuth["subscr
   if (subscription.signedIn === "no") {
     return (
       <div className="flex flex-col gap-2">
-        <span>Agents use their own Claude Code sign-in. Run this in Terminal, then come back:</span>
+        <span>
+          Shikigami use their own Claude Code sign-in. Run this in Terminal, then come back:
+        </span>
         <SignInCommand command={subscription.signInHint} />
         <div>
           <Button
