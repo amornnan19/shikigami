@@ -18,6 +18,7 @@ const newGroup = '[role="dialog"]:has(#new-group-description)';
 const groupSettings = '[role="dialog"]:has(#group-settings-description)';
 const deleteAgent = '[role="dialog"]:has(#delete-agent-description)';
 const deleteGroup = '[role="dialog"]:has(#delete-group-description)';
+const about = '[role="dialog"]:has(#about-description)';
 const banner = '[aria-label="Shikigami problem"]';
 const messageBox = 'textarea[aria-label="Message"]';
 const card = 'section[aria-label="Approval request"]';
@@ -83,6 +84,15 @@ async function dialogFits(dialog: string) {
   expect(box?.bottom).toBeLessThanOrEqual(box?.height ?? 0);
 }
 
+async function settled(dialog: string) {
+  await browser.waitUntil(() =>
+    browser.execute(
+      (selector: string) => document.querySelector(selector)?.getAnimations().length === 0,
+      dialog,
+    ),
+  );
+}
+
 async function figureCount() {
   const figures = await $$(`${agentView} header [data-figure]`);
   return figures.length;
@@ -132,6 +142,19 @@ describe(`theme ${theme}`, () => {
     expect(state.heading).toContain("Shippori Mincho");
     await expect($("h1")).toHaveText("Shikigami");
     await shot("home");
+  });
+
+  it("shows the About dialog", async () => {
+    await $("button=About").click();
+    await expect($(about)).toBeDisplayed();
+    await settled(about);
+    await shot("about");
+    await $(about).$("button=Third-party notices").click();
+    await expect($('section[aria-label="Third-party notices"]')).toBeDisplayed();
+    await dialogFits(about);
+    await shot("about-notices");
+    await browser.keys("Escape");
+    await expect($(about)).not.toExist();
   });
 
   it("shows the Claude settings with the API key form", async () => {
