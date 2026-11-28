@@ -1,7 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { AboutDialog } from "@/features/about/AboutDialog";
+import { SHOW_ABOUT_EVENT } from "@/features/about/api";
 import { AgentSidebar } from "@/features/agents/AgentSidebar";
 import { AgentView } from "@/features/agents/AgentView";
 import { type Deleted, listAgents } from "@/features/agents/api";
@@ -59,7 +62,14 @@ function Workspace() {
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [groupDialogOpen, setGroupDialogOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => {
+    const stop = listen(SHOW_ABOUT_EVENT, () => setAboutOpen(true));
+    return () => {
+      void stop.then((unlisten) => unlisten());
+    };
+  }, []);
   const list = agents.data ?? [];
   const groupList = groups.data ?? [];
   const selected = list.find((agent) => agent.id === selectedId) ?? null;
@@ -153,6 +163,9 @@ function Workspace() {
             </EmptyState>
           )}
           <ClaudeSection />
+          <Button type="button" variant="ghost" size="sm" onClick={() => setAboutOpen(true)}>
+            About
+          </Button>
         </main>
       )}
       <NewAgentDialog
@@ -166,6 +179,7 @@ function Workspace() {
         onOpenChange={setGroupDialogOpen}
         onCreated={groupCreated}
       />
+      <AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} />
     </div>
   );
 }

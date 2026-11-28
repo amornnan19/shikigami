@@ -1,3 +1,4 @@
+mod about;
 mod agents;
 pub mod api_key;
 pub mod approvals;
@@ -80,6 +81,8 @@ pub fn run() {
     builder
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
+        .menu(about::build_menu)
+        .on_menu_event(about::on_menu_event)
         .setup(|app| {
             #[cfg(all(feature = "e2e", target_os = "macos"))]
             if std::env::var_os(E2E_BACKGROUND_ENV).is_some_and(|value| value == "1") {
@@ -138,6 +141,10 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            about::app_info,
+            about::third_party_notices,
+            #[cfg(feature = "e2e")]
+            about::e2e_choose_about_menu,
             commands::app_status,
             commands::reduce_motion_override,
             auth::get_claude_auth,
