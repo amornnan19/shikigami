@@ -3,6 +3,7 @@ import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -157,19 +158,25 @@ function RemoveApiKey({ provider }: { provider: string }) {
               add one or switch them to your Claude subscription.
             </DialogDescription>
           </DialogHeader>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error.message}
-            </p>
-          )}
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => changeOpen(false)}>
-              Cancel
-            </Button>
-            <Button disabled={remove.isPending} onClick={() => remove.mutate()}>
-              Remove
-            </Button>
-          </DialogFooter>
+          <DialogBody>
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error.message}
+              </p>
+            )}
+            <DialogFooter>
+              <Button variant="ghost" onClick={() => changeOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={remove.isPending}
+                onClick={() => remove.mutate()}
+              >
+                Remove
+              </Button>
+            </DialogFooter>
+          </DialogBody>
         </DialogContent>
       </Dialog>
     </>

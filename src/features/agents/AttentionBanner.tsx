@@ -26,9 +26,9 @@ export function AttentionBanner({ agent }: { agent: Agent }) {
     <div
       role="alert"
       aria-label="Shikigami problem"
-      className="flex items-center gap-3 border-b border-border bg-warning/10 px-6 py-3 text-sm text-foreground"
+      className="flex items-center gap-3 border-b border-line bg-warning/10 px-6 py-3 text-sm text-foreground"
     >
-      <TriangleAlert className="size-4 shrink-0" />
+      <TriangleAlert className="size-4 shrink-0 text-warning" />
       <div className="min-w-0 flex-1">
         <p>{message}</p>
         {recreate.isError && (

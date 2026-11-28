@@ -3,6 +3,7 @@ import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -178,17 +179,16 @@ export function NewGroupDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        aria-describedby="new-group-description"
-        className="max-h-[90vh] overflow-y-auto"
-      >
+      <DialogContent aria-describedby="new-group-description">
         <DialogHeader>
           <DialogTitle>New group</DialogTitle>
           <DialogDescription id="new-group-description">
             Shikigami in a group work together in one folder.
           </DialogDescription>
         </DialogHeader>
-        <NewGroupForm agents={agents} onOpenChange={onOpenChange} onCreated={onCreated} />
+        <DialogBody>
+          <NewGroupForm agents={agents} onOpenChange={onOpenChange} onCreated={onCreated} />
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );

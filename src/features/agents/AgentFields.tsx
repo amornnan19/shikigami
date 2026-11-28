@@ -73,7 +73,7 @@ export function ColorField({
             value={entry.name}
             aria-label={entry.label}
             className={cn(
-              "size-7 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[state=checked]:ring-2 data-[state=checked]:ring-foreground data-[state=checked]:ring-offset-2",
+              "size-7 rounded-full outline-none ring-offset-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[state=checked]:ring-2 data-[state=checked]:ring-foreground data-[state=checked]:ring-offset-2",
               entry.swatch,
             )}
           />

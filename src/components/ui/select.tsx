@@ -2,6 +2,7 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
+import { fieldClass } from "./field";
 
 const Select = SelectPrimitive.Root;
 
@@ -13,7 +14,8 @@ function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:size-4 [&_svg]:shrink-0",
+        fieldClass,
+        "flex h-9 w-full items-center justify-between gap-2 px-3 text-sm data-[placeholder]:text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0",
         className,
       )}
       {...props}
@@ -37,7 +39,7 @@ function SelectContent({
         position="popper"
         sideOffset={4}
         className={cn(
-          "z-[60] min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border border-border bg-card p-1 shadow-md",
+          "z-[60] min-w-(--radix-select-trigger-width) overflow-hidden rounded-lg bg-card p-1 text-card-foreground shadow-md",
           className,
         )}
         {...props}
@@ -56,7 +58,7 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+        "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-wash data-[highlighted]:text-foreground",
         className,
       )}
       {...props}

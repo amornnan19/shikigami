@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -10,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { type Agent, asAgentError } from "@/features/agents/api";
+import { EmptyState } from "@/features/shikigami/EmptyState";
 import {
   deleteRoutine,
   listRoutineRuns,
@@ -52,24 +54,26 @@ function DeleteRoutineDialog({
             Its run history is removed. Past messages stay in the chat.
           </DialogDescription>
         </DialogHeader>
-        {remove.isError && (
-          <p role="alert" className="text-sm text-destructive">
-            {asAgentError(remove.error).message}
-          </p>
-        )}
-        <DialogFooter>
-          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
-          </Button>
-          <Button
-            type="button"
-            variant="destructive"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate()}
-          >
-            Delete
-          </Button>
-        </DialogFooter>
+        <DialogBody>
+          {remove.isError && (
+            <p role="alert" className="text-sm text-destructive">
+              {asAgentError(remove.error).message}
+            </p>
+          )}
+          <DialogFooter>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={remove.isPending}
+              onClick={() => remove.mutate()}
+            >
+              Delete
+            </Button>
+          </DialogFooter>
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );
@@ -84,10 +88,10 @@ function History({ routine, onOpenTurn }: { routine: Routine; onOpenTurn: (id: s
     refetchInterval: REFRESH_MS,
   });
   if (runs.data?.length === 0) {
-    return <p className="text-sm text-muted-foreground">No runs yet.</p>;
+    return <EmptyState compact>No runs yet.</EmptyState>;
   }
   return (
-    <ul data-part="history" className="flex flex-col gap-1 border-t border-border pt-2">
+    <ul data-part="history" className="flex flex-col gap-1 border-t border-line pt-2">
       {runs.data?.map((run: RoutineRun) => (
         <li
           key={run.id}
@@ -151,7 +155,7 @@ function RoutineRow({
   return (
     <li
       data-routine={routine.name}
-      className="flex flex-col gap-2 rounded-md border border-border px-3 py-2"
+      className="flex flex-col gap-2 rounded-lg bg-wash px-3 py-2.5 shadow-xs"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col">
@@ -238,7 +242,7 @@ export function RoutinesSection({
         </p>
       )}
       {routines.data?.length === 0 && (
-        <p className="text-sm text-muted-foreground">This shikigami has no routines yet.</p>
+        <EmptyState compact>This shikigami has no routines yet.</EmptyState>
       )}
       <ul className="flex flex-col gap-2">
         {routines.data?.map((routine) => (

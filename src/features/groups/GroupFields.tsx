@@ -1,3 +1,4 @@
+import { checkboxClass } from "@/components/ui/choice";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -37,8 +38,8 @@ export function MembersField({
   }
   return (
     <fieldset className="flex flex-col gap-2" aria-describedby={`${idPrefix}-members-error`}>
-      <legend className="text-sm font-medium">Members</legend>
-      <ul className="flex max-h-40 flex-col gap-1 overflow-y-auto rounded-md border border-border p-2">
+      <legend className="mb-2 text-sm font-medium">Members</legend>
+      <ul className="flex max-h-40 flex-col gap-1 overflow-y-auto rounded-md border border-line bg-paper-raised p-2">
         {agents.length === 0 && (
           <li className="text-sm text-muted-foreground">Create shikigami first.</li>
         )}
@@ -47,7 +48,7 @@ export function MembersField({
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
-                className="size-4"
+                className={checkboxClass}
                 checked={memberIds.includes(agent.id)}
                 onChange={(event) => toggle(agent.id, event.target.checked)}
               />

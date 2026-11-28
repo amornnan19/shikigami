@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import type { GroupMember } from "@/features/groups/api";
+import { EmptyState } from "@/features/shikigami/EmptyState";
 import type { Turn } from "./api";
 import { TurnView } from "./TurnView";
 
@@ -68,7 +69,7 @@ export function Transcript({
           </Button>
         )}
         {loaded && turns.length === 0 && (
-          <p className="py-24 text-center text-muted-foreground">No messages yet.</p>
+          <EmptyState className="py-24">No messages yet.</EmptyState>
         )}
         {turns.map((turn) => (
           <TurnView key={turn.id} turn={turn} members={members} color={color} name={name} />

@@ -1,10 +1,10 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { $, $$, browser, expect } from "@wdio/globals";
 import { approvalStream } from "../approval-stream";
 import { fakeClaudeInvocations, scriptFakeReply, scriptFakeStream } from "../fake-providers";
 import { subagentStream } from "../subagent-stream";
-import { pickedFolder } from "../wdio.shared";
+import { pickedFolder, workspacesRoot } from "../wdio.shared";
 
 const theme = process.env.SHIKIGAMI_E2E_THEME === "dark" ? "dark" : "light";
 const artifacts = join(import.meta.dirname, "..", "artifacts");
@@ -15,6 +15,10 @@ const settings = '[role="dialog"]:has(#agent-settings-description)';
 const editor = '[role="dialog"]:has(#routine-editor-description)';
 const newAgent = '[role="dialog"]:has(#agent-name)';
 const newGroup = '[role="dialog"]:has(#new-group-description)';
+const groupSettings = '[role="dialog"]:has(#group-settings-description)';
+const deleteAgent = '[role="dialog"]:has(#delete-agent-description)';
+const deleteGroup = '[role="dialog"]:has(#delete-group-description)';
+const banner = '[aria-label="Shikigami problem"]';
 const messageBox = 'textarea[aria-label="Message"]';
 const card = 'section[aria-label="Approval request"]';
 const open = `${card}[data-status="pending"]`;
@@ -32,7 +36,12 @@ async function createAgent(name: string, color: string) {
   await $("button=New shikigami").click();
   await $("#agent-name").setValue(name);
   await $(`[role="radio"][aria-label="${color}"]`).click();
-  if (name === "Tsubame") await shot("new-shikigami");
+  if (name === "Tsubame") {
+    await dialogFits(newAgent);
+    await shot("new-shikigami");
+    await scrollDialog(newAgent, true);
+    await shot("new-shikigami-end");
+  }
   await $("button=Create").click();
   await expect($(`${agentView} h2`)).toHaveText(name);
   await expect($(newAgent)).not.toExist();
@@ -51,6 +60,27 @@ async function send(view: string, text: string) {
 
 async function turnEnded(view: string, wait = 20000) {
   await expect($(`${view} ${messageBox}`)).toHaveAttribute("placeholder", "Message", { wait });
+}
+
+async function scrollDialog(dialog: string, end: boolean) {
+  await browser.execute(
+    (selector: string, toEnd: boolean) => {
+      const body = document.querySelector(`${selector} .overflow-y-auto`);
+      if (body) body.scrollTop = toEnd ? body.scrollHeight : 0;
+    },
+    dialog,
+    end,
+  );
+}
+
+async function dialogFits(dialog: string) {
+  const box = await browser.execute((selector: string) => {
+    const rect = document.querySelector(selector)?.getBoundingClientRect();
+    return rect ? { top: rect.top, bottom: rect.bottom, height: window.innerHeight } : null;
+  }, dialog);
+  expect(box).not.toBeNull();
+  expect(box?.top).toBeGreaterThanOrEqual(0);
+  expect(box?.bottom).toBeLessThanOrEqual(box?.height ?? 0);
 }
 
 async function figureCount() {
@@ -104,11 +134,21 @@ describe(`theme ${theme}`, () => {
     await shot("home");
   });
 
+  it("shows the Claude settings with the API key form", async () => {
+    await $("button=Add API key").click();
+    await expect($("#api-key-input")).toBeDisplayed();
+    await shot("claude-api-key");
+    await $("button=Cancel").click();
+  });
+
   it("creates four shikigami", async () => {
     await createAgent("Tsubame", "Ai");
     await createAgent("Hotaru", "Kincha");
     await createAgent("Sabi", "Matcha");
     await createAgent("Fuji", "Fuji");
+    await expect($(`${agentView} h2`)).toHaveText("Fuji");
+    await expect($(agentView)).toHaveText(expect.stringContaining("No messages yet."));
+    await shot("empty-chat");
   });
 
   it("shows a chat with steps", async () => {
@@ -175,7 +215,10 @@ describe(`theme ${theme}`, () => {
     await $(newGroup).$("label*=Hotaru").click();
     await $("#group-lead").click();
     await $('[role="option"]=Tsubame').click();
+    await dialogFits(newGroup);
     await shot("new-group");
+    await scrollDialog(newGroup, true);
+    await shot("new-group-end");
     await $("button=Create").click();
     await expect($(`${groupView} h2`)).toHaveText("Team");
     scriptFakeReply(invocations() + 1, "On it.\n@Hotaru check the README");
@@ -210,6 +253,7 @@ describe(`theme ${theme}`, () => {
     await selectAgent("Tsubame");
     await $('button[aria-label="Shikigami settings"]').click();
     await expect($(settings)).toBeDisplayed();
+    await dialogFits(settings);
     await shot("settings");
     await $("button=New routine").click();
     await expect($(editor)).toBeDisplayed();
@@ -225,5 +269,51 @@ describe(`theme ${theme}`, () => {
     });
     await expect($(`${settings} li[data-routine="Morning check"]`)).toBeDisplayed();
     await shot("routines");
+  });
+
+  it("shows the settings scrolled to the end and the delete confirmation", async () => {
+    await scrollDialog(settings, true);
+    await shot("settings-end");
+    await $(settings).$("button=Delete shikigami").click();
+    await expect($(deleteAgent)).toBeDisplayed();
+    await dialogFits(deleteAgent);
+    await shot("delete-shikigami");
+    await $(deleteAgent).$("button=Cancel").click();
+    await $(settings).$('button[aria-label="Close"]').click();
+    await expect($(settings)).not.toExist();
+  });
+
+  it("shows the group settings and the delete confirmation", async () => {
+    await $(sidebar).$("button=Team").click();
+    await $('button[aria-label="Group settings"]').click();
+    await expect($(groupSettings)).toBeDisplayed();
+    await dialogFits(groupSettings);
+    await shot("group-settings");
+    await scrollDialog(groupSettings, true);
+    await shot("group-settings-end");
+    await $(groupSettings).$("button=Delete group").click();
+    await expect($(deleteGroup)).toBeDisplayed();
+    await shot("delete-group");
+    await $(deleteGroup).$("button=Cancel").click();
+    await $(groupSettings).$('button[aria-label="Close"]').click();
+    await expect($(groupSettings)).not.toExist();
+  });
+
+  it("shows the banner for a missing folder", async () => {
+    await createAgent("Kiri", "Sabi");
+    rmSync(join(workspacesRoot, "kiri"), { recursive: true, force: true });
+    await browser.execute(() => {
+      window.dispatchEvent(new Event("blur"));
+      window.dispatchEvent(new Event("focus"));
+    });
+    await expect($(banner)).toHaveText(
+      expect.stringContaining("The workspace folder is missing."),
+      {
+        wait: 10000,
+      },
+    );
+    await shot("banner");
+    await $(banner).$("button=Recreate folder").click();
+    await expect($(banner)).not.toExist({ wait: 10000 });
   });
 });

@@ -3,6 +3,7 @@ import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -137,7 +138,9 @@ export function NewAgentDialog({
             A shikigami gets its own folder and keeps its chat.
           </DialogDescription>
         </DialogHeader>
-        <NewAgentForm onOpenChange={onOpenChange} onCreated={onCreated} />
+        <DialogBody>
+          <NewAgentForm onOpenChange={onOpenChange} onCreated={onCreated} />
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );

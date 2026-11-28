@@ -64,6 +64,7 @@
   --wash: color-mix(in oklab, var(--ink) 6%, var(--paper-raised));
   --hover: color-mix(in oklab, var(--ink) 5%, transparent);
   --line-strong: color-mix(in oklab, var(--ink) 22%, var(--line));
+  --field-edge: color-mix(in oklab, var(--ink) 40%, var(--line));
   --ink-muted-side: color-mix(in oklab, var(--ink) 15%, var(--ink-muted));
   --e0: 0 0 0 1px var(--line);
   --e1: 0 0 0 1px var(--line), 0 1px 0 var(--edge);
@@ -180,6 +181,7 @@
   --color-muted-side: var(--ink-muted-side);
   --color-hover: var(--hover);
   --color-line-strong: var(--line-strong);
+  --color-field-edge: var(--field-edge);
   --color-agent-blue: var(--agent-blue);
   --color-agent-green: var(--agent-green);
   --color-agent-amber: var(--agent-amber);

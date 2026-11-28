@@ -177,7 +177,7 @@ Run the narrowest check for what changed, one at a time, narrowest first:
 
 When a change puts text or a status mark on a different surface token (paper, raised, sunk, wash, a
 tint), re-measure that pair and update docs/design/contrast.md in the same change: 4.5:1 for text,
-3:1 for marks, including hover. `bun scripts/contrast.ts` measures the sidebar pairs.
+3:1 for marks, including hover. `bun scripts/contrast.ts` measures every pair in use and fails on a miss.
 
 The pre-commit hook (`.githooks/pre-commit`) runs automatically on every commit. It checks staged
 files with Biome and, when a staged file is under `src-tauri/`, runs `cargo fmt --check` and

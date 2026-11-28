@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { radioClass } from "@/components/ui/choice";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -18,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { errorFor, FieldError } from "@/features/agents/AgentFields";
 import { type AgentError, asAgentError } from "@/features/agents/api";
 import { cn } from "@/lib/utils";
@@ -75,8 +78,10 @@ function DayToggles({
               aria-label={DAY_LONG[index]}
               onClick={() => onChange(days ^ bit)}
               className={cn(
-                "h-8 min-w-11 rounded-md border border-border px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                on ? "bg-foreground text-background" : "bg-background hover:bg-accent",
+                "h-8 min-w-11 rounded-md border px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                on
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-field-edge bg-paper-raised text-foreground hover:bg-wash",
               )}
             >
               {short}
@@ -218,23 +223,22 @@ export function RoutineEditorDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        aria-describedby="routine-editor-description"
-        className="max-h-[90vh] max-w-lg overflow-y-auto"
-      >
+      <DialogContent aria-describedby="routine-editor-description" className="max-w-lg">
         <DialogHeader>
           <DialogTitle>{routine ? "Edit routine" : "New routine"}</DialogTitle>
           <DialogDescription id="routine-editor-description">
             A routine sends its task to the shikigami on a schedule.
           </DialogDescription>
         </DialogHeader>
-        <EditorForm
-          agentId={agentId}
-          routine={routine}
-          subscription={subscription}
-          onDone={() => onOpenChange(false)}
-          onChangeSignIn={onChangeSignIn}
-        />
+        <DialogBody>
+          <EditorForm
+            agentId={agentId}
+            routine={routine}
+            subscription={subscription}
+            onDone={() => onOpenChange(false)}
+            onChangeSignIn={onChangeSignIn}
+          />
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );
@@ -290,14 +294,13 @@ function EditorForm({
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="routine-task">Task</Label>
-        <textarea
+        <Textarea
           id="routine-task"
           value={form.task}
           rows={5}
           aria-invalid={taskError !== null}
           aria-describedby="routine-task-hint routine-task-error"
           onChange={(event) => set({ task: event.target.value })}
-          className="w-full resize-y rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive"
         />
         <p id="routine-task-hint" className="text-sm text-muted-foreground">
           Each run starts from this message, so write it so it makes sense on its own.
@@ -311,11 +314,11 @@ function EditorForm({
             <label key={kind} className="flex items-center gap-2 text-sm">
               <input
                 type="radio"
+                className={radioClass}
                 name="routine-kind"
                 value={kind}
                 checked={form.kind === kind}
                 onChange={() => set({ kind })}
-                className="size-4"
               />
               {KIND_LABELS[kind]}
             </label>
@@ -334,7 +337,11 @@ function EditorForm({
         >
           Routines run without you. Anthropic expects heavy automated use to use an API key.
           Consider switching this shikigami to an API key.{" "}
-          <button type="button" onClick={onChangeSignIn} className="font-medium underline">
+          <button
+            type="button"
+            onClick={onChangeSignIn}
+            className="rounded-sm font-medium underline outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-ring"
+          >
             Change sign-in
           </button>
         </p>

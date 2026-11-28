@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -11,20 +12,12 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Section } from "@/components/ui/section";
 import { errorFor, FieldError, NAME_CODES } from "@/features/agents/AgentFields";
 import { type Agent, type AgentError, asAgentError } from "@/features/agents/api";
 import { nameProblem } from "@/features/agents/models";
 import { deleteGroup, GROUPS_KEY, type Group, updateGroup } from "./api";
 import { LeadField, leadOf, MEMBER_CODES, MembersField } from "./GroupFields";
-
-function Section({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <section aria-label={label} className="flex flex-col gap-3 border-t border-border pt-4">
-      <h3 className="text-sm font-semibold">{label}</h3>
-      {children}
-    </section>
-  );
-}
 
 function useGroupsRefresh() {
   const client = useQueryClient();
@@ -151,24 +144,26 @@ function DeleteGroupDialog({
             Its messages are removed from Shikigami. The folder is kept.
           </DialogDescription>
         </DialogHeader>
-        {remove.isError && (
-          <p role="alert" className="text-sm text-destructive">
-            {asAgentError(remove.error).message}
-          </p>
-        )}
-        <DialogFooter>
-          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
-          </Button>
-          <Button
-            type="button"
-            variant="destructive"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate()}
-          >
-            Delete
-          </Button>
-        </DialogFooter>
+        <DialogBody>
+          {remove.isError && (
+            <p role="alert" className="text-sm text-destructive">
+              {asAgentError(remove.error).message}
+            </p>
+          )}
+          <DialogFooter>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={remove.isPending}
+              onClick={() => remove.mutate()}
+            >
+              Delete
+            </Button>
+          </DialogFooter>
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );
@@ -208,23 +203,22 @@ export function GroupSettingsDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        aria-describedby="group-settings-description"
-        className="max-h-[90vh] max-w-2xl overflow-y-auto"
-      >
+      <DialogContent aria-describedby="group-settings-description" className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Group settings</DialogTitle>
           <DialogDescription id="group-settings-description">
             Changes keep the folder and its files.
           </DialogDescription>
         </DialogHeader>
-        <NameSection group={group} />
-        <MembersSection
-          key={group.members.map((member) => member.agentId).join()}
-          group={group}
-          agents={agents}
-        />
-        <DeleteSection group={group} onDeleted={onDeleted} />
+        <DialogBody className="gap-5">
+          <NameSection group={group} />
+          <MembersSection
+            key={group.members.map((member) => member.agentId).join()}
+            group={group}
+            agents={agents}
+          />
+          <DeleteSection group={group} onDeleted={onDeleted} />
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );
