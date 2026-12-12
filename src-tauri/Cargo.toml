@@ -21,16 +21,16 @@ tauri-plugin-wdio-webdriver = { version = "=1.5.1", optional = true }
 rusqlite = { version = "=0.41.1", features = ["bundled"] }
 refinery = { version = "=0.10.0", features = ["rusqlite"] }
 uuid = { version = "=1.29.3", features = ["v4", "v7"] }
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 thiserror = "=2.0.21"
 libc = "=0.2.191"
-serde_json = "=1.0.154"
+serde_json = "=1.0.157"
 tokio = { version = "=1.54.1", features = ["process", "time", "io-util", "io-std", "macros", "net", "rt", "sync"] }
 keyring = { version = "=3.6.3", features = ["apple-native"] }
 security-framework = "=3.7.0"
 zeroize = "=1.9.2"
 trash = { version = "=5.4.0", default-features = false }
-jiff = "=1.0.3"
+jiff = "=1.1.1"
 
 [features]
 e2e = ["dep:tauri-plugin-wdio-webdriver"]
